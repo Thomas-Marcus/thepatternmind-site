@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""Erzeugt index.html, energie.html und finance.html im CI V1.9."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+NAV = [
+    ("index.html", "Start", "m-core", "core"),
+    ("dialog.html", "The Pattern Dialog", "m-dialog", "dialog"),
+    ("energie.html", "TPM Energy", "m-energy", "energy"),
+    ("finance.html", "TPM Finance", "m-finance", "finance"),
+    ("index.html#profil", "Profil", "", "profil"),
+    ("#kontakt", "Kontakt", "", "kontakt"),
+]
+
+def head(title, desc, canonical):
+    return f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="author" content="Thomas Marcus Köhler">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thepatternmind.de/{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="THE PATTERN MIND">
+<meta property="og:url" content="https://thepatternmind.de/{canonical}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://thepatternmind.de/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/tpm.css">
+</head>
+"""
+
+def header(active):
+    items = []
+    for href, label, cls, key in NAV:
+        cur = ' aria-current="page"' if key == active else ""
+        c = f' class="{cls}"' if cls else ""
+        items.append(f'<li><a{c} href="{href}"{cur}>{label}</a></li>')
+    return f"""<body class="p-{active}">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="THE PATTERN MIND, zur Startseite">
+      <img src="assets/img/signet-gold-128.png" alt="" width="128" height="77">
+      <div><strong>THE PATTERN MIND</strong><span>PATTERN REVEALS GROWTH</span></div>
+    </a>
+    <nav class="haupt" aria-label="Hauptnavigation">
+      <ul>{''.join(items)}</ul>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+"""
+
+BEREICHE = """<div class="bereiche" aria-label="Bereiche">
+  <a href="dialog.html" style="--m:var(--dialog)">THE PATTERN DIALOG</a><span class="sep" aria-hidden="true"></span>
+  <a href="energie.html" style="--m:var(--energy)">TPM ENERGY</a><span class="sep" aria-hidden="true"></span>
+  <a href="finance.html" style="--m:var(--finance)">TPM FINANCE</a>
+</div>"""
+
+def logo_block():
+    return """<div class="logo">
+      <img src="assets/img/signet-gold.png" alt="Goldener Hirsch mit vernetztem Geweih, Signet von THE PATTERN MIND" width="720" height="435">
+      <p class="wortmarke">THE PATTERN MIND</p>
+      <p class="leitclaim">PATTERN REVEALS GROWTH</p>
+    </div>"""
+
+KONTAKT = """<section class="kontakt" id="kontakt">
+  <div class="container">
+    <p class="rubrik">Kontakt</p>
+    <h2>Lassen Sie uns sprechen.</h2>
+    <p class="lead">Sie suchen jemanden für Business Development mit Daten- und KI-Kompetenz, als Teil Ihres Teams oder für ein konkretes Vorhaben? Dann freue ich mich auf Ihre Nachricht.</p>
+    <a class="mail" href="mailto:thomas.koehler@thepatternmind.de">thomas.koehler@thepatternmind.de</a><br>
+    <a class="tel" href="tel:+4915754203395">+49 157 54203395</a>
+    <div class="profile">
+      <a href="https://www.linkedin.com/in/thomasmarcuskoehler">LinkedIn</a>
+      <a href="https://orcid.org/0009-0006-1808-3141">ORCID</a>
+      <a href="https://github.com/Thomas-Marcus">GitHub</a>
+    </div>
+  </div>
+</section>
+"""
+
+FOOTER = """</main>
+<footer>
+  <div class="container">
+    <div class="hirsch"><img src="assets/img/signet-gold-128.png" alt="" width="128" height="77"><span>© 2026 Thomas Marcus Köhler · THE PATTERN MIND</span></div>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+def page(active, title, desc, canonical, body):
+    return head(title, desc, canonical) + header(active) + body + KONTAKT + FOOTER
+
+# ---------------------------------------------------------------- Startseite
+INDEX = f"""
+<section class="hero" id="start">
+  <div class="container">
+    <div class="grid">
+      <div>
+        <p class="rubrik">THE PATTERN MIND · Decision Intelligence</p>
+        <h1>Thomas Marcus Köhler</h1>
+        <p class="sub">Business Development und Strategic Partnerships, verbunden mit Datenanalyse und KI für Energie, Infrastruktur und Finanzdienstleistung.</p>
+        <ul class="fakten" aria-label="Kurzprofil">
+          <li>Dipl.-Betriebswirt (FH) · Zertifizierter Data Analyst, Schwerpunkt KI</li>
+          <li>Mehr als 25 Jahre Führung, Vertrieb, Projekt- und Prozessmanagement</li>
+          <li>Branchenerfahrung in Energie, Logistik und Finanzdienstleistung</li>
+        </ul>
+        <div class="buttons">
+          <a class="btn btn-voll" href="#arbeitsfelder">Arbeitsfelder ansehen</a>
+          <a class="btn btn-linie" href="#kontakt">Gespräch vereinbaren</a>
+        </div>
+      </div>
+      {logo_block()}
+    </div>
+    {BEREICHE}
+  </div>
+</section>
+
+<section id="arbeitsfelder">
+  <div class="container">
+    <p class="rubrik">01 / Arbeitsfelder</p>
+    <h2>Eine Methode. Zwei Branchen.</h2>
+    <p class="lead">THE PATTERN MIND bündelt meine eigenständigen System- und Datenanalysen. Der kritische Dialog zwischen Mensch und KI ist die Methode, Energie und Finanzdienstleistung sind die Felder, in denen ich sie anwende.</p>
+    <div class="sparten">
+      <a class="sparte dialog" href="dialog.html">
+        <small>THE PATTERN DIALOG</small>
+        <h3>Wie kritischer Dialog Erkenntnis schafft.</h3>
+        <p>51 % Mensch, 49 % KI: vier Wissenszustände, Gegenprüfung und prüfbare Erkenntnis statt glatter Antworten.</p>
+        <span class="weiter">Zur Methode →</span>
+      </a>
+      <a class="sparte energy" href="energie.html">
+        <small>TPM ENERGY</small>
+        <h3>Wie Systemdaten profitable Energie-Entscheidungen schaffen.</h3>
+        <p>Systemanalyse des deutschen Stromsystems mit offenen Daten und ein Strategiepapier zur KI-gestützten Infrastrukturentwicklung.</p>
+        <span class="weiter">Zu den Energie-Arbeiten →</span>
+      </a>
+      <a class="sparte finance" href="finance.html">
+        <small>TPM FINANCE</small>
+        <h3>Decision Intelligence durch evidenzbasierte Risiko- und Prozessanalyse.</h3>
+        <p>18 Jahre Finanzberatung, übersetzt in einen nachvollziehbar gerechneten Business Case für KI-gestützte Beratung.</p>
+        <span class="weiter">Zu den Finance-Arbeiten →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="container">
+    <p class="rubrik">02 / Profil</p>
+    <h2>Track Record: Führung, Vertrieb, Energie und Daten.</h2>
+    <ul class="kpis" aria-label="Track Record in Zahlen">
+      <li class="kpi"><strong>25+ Jahre</strong><span>Führung, Vertrieb und Unternehmensgründung</span></li>
+      <li class="kpi"><strong>18 Jahre</strong><span>Standortleitung bei MLP mit Budget- und Personalverantwortung</span></li>
+      <li class="kpi"><strong>+40 %</strong><span>Teamumsatz im besten Jahr gesteigert</span></li>
+      <li class="kpi"><strong>220.000 DM</strong><span>vom Kunden bestätigte jährliche Einsparung (Gondrom)</span></li>
+    </ul>
+    <div class="profil-grid">
+      <div>
+        <img src="assets/img/portrait-brille.webp" alt="Thomas Marcus Köhler mit Brille am Arbeitsplatz" width="560" height="700" loading="lazy">
+        <p class="zitat">Technologie beginnt mit einer Frage. Wertschöpfung beginnt mit dem Verständnis des Problems.</p>
+      </div>
+      <div>
+        <p>Als Diplom-Betriebswirt (FH) und zertifizierter Data Analyst mit Schwerpunkt Künstliche Intelligenz verbinde ich mehr als 25 Jahre Führung, Vertrieb und Unternehmensgründung mit Datenanalyse und KI: wirtschaftliche Potenziale sichtbar machen, in prüfbare Business Cases übersetzen und Entscheidungen mit Daten absichern.</p>
+        <p>Das Thema Energie begleitet mich seit der Liberalisierung des Strommarkts Ende der 1990er-Jahre: zuerst in der Energiekostenberatung für Unternehmen, später in Photovoltaik und Projektentwicklung, heute in eigenständiger Systemanalyse des deutschen Stromsystems.</p>
+        <p>Unter THE PATTERN MIND sind meine eigenständigen Analysen zu Energie, Finanzdienstleistung, Infrastruktur und KI gebündelt. Mein Ziel ist eine Aufgabe in Senior Business Development oder Strategic Partnerships mit klarem Daten- und KI-Bezug, bevorzugt in Energie und Infrastruktur.</p>
+        <ul class="stationen" aria-label="Stationen">
+          <li><h3>THE PATTERN MIND · Eigenständiges Analyse-Portfolio</h3><p>System- und Datenanalysen zu Energie, Finanzdienstleistung, Infrastruktur und KI: Energiesystemanalyse mit offenen Daten in Python, Strategiepapiere sowie Konzepte für KI-gestützte Entscheidungs- und Prozessabläufe.</p></li>
+          <li><h3>KLM Projektentwicklung / ENERPARC</h3><p>Projektentwicklung Photovoltaik-Freiflächen, Flächenscouting und Projektpipeline.</p></li>
+          <li><h3>Enpal · Photovoltaik-Beratung</h3><p>Beratung im Bereich Dach-Photovoltaik.</p></li>
+          <li><h3>MLP Finanzberatung SE · Standortleitung Chemnitz/Erzgebirge</h3><p>18 Jahre Führungs-, Budget- und Vertriebsverantwortung: Aufbau und Führung von Beratungsteams, mehr als 14 neue Berater ausgebildet, Teamumsatz im besten Jahr um 40 % gesteigert, durch Hochschulkooperationen im Schnitt 25 % mehr qualifizierte Leads pro Jahr.</p></li>
+          <li><h3>Trust &amp; Competence · Gründungsmitglied und Finanzvorstand</h3><p>Mitgründung eines bundesweiten Beraternetzwerks mit rund 40 Firmen, mehr als zwei Jahre Finanzverantwortung.</p></li>
+          <li><h3>Silberhorn &amp; Köhler · Managing Consultant und Gesellschafter</h3><p>Energie- und Kostenoptimierung für Geschäftskunden in mehr als 15 Kostenkategorien, Begleitung der Strommarktliberalisierung.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ausbildung">
+      <div class="card"><p class="sym">HOCHSCHULABSCHLUSS</p><h3>Dipl.-Betriebswirt (FH)</h3><p>Hochschule Nürnberg Georg Simon Ohm</p></div>
+      <div class="card"><p class="sym">ZERTIFIZIERUNG</p><h3>Data Analyst · Schwerpunkt KI</h3><p>Masterschool: SQL, Python, Tableau, BigQuery, dbt, ETL, KPI- und BI-Analyse.</p></div>
+      <div class="card"><p class="sym">FÜHRUNG</p><h3>Offiziersausbildung</h3><p>Bundeswehr. Sprachen: Deutsch, Englisch C1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="weitere">
+  <div class="container">
+    <p class="rubrik">03 / Weitere Arbeitsproben</p>
+    <h2>Prozesse, Logistik und Software.</h2>
+    <div class="probe" style="margin-top:2rem">
+      <div>
+        <p class="rubrik">Logistik · Anonymisierte Arbeitsprobe</p>
+        <h3 class="titel">Operations Intelligence</h3>
+        <p>In der Zustellung entsteht Reibung oft erst am Stopp: Haltepunkte, Zugänge, Laufwege oder ein plausibler, aber falscher Zielort. Das Konzept eines Adresskontext-Agenten macht geprüftes Wissen verfügbar, bevor ein Fahrzeug losfährt, und lässt neue Beobachtungen der Fahrer in die nächste Tour einfließen.</p>
+        <div class="links"><a class="pdf" href="assets/downloads/Arbeitsprobe_Operations_Intelligence.pdf">Arbeitsprobe (7 Seiten)</a></div>
+      </div>
+      <dl class="steps">
+        <dt>Ausgangslage</dt><dd>Erfahrungswissen zu Haltepunkten, Innenhöfen und Eingängen bleibt bei einzelnen Fahrern; formal korrekte Adressen führen gelegentlich zum falschen Ort.</dd>
+        <dt>Vorgehen</dt><dd>Feldnotizen aus einer eigenständigen Feldstudie, abgeleitete Ursachenmuster und die Spezifikation eines hybriden Agenten: Regeln und Geodaten prüfen den Zielort, KI strukturiert Fahrerhinweise, bei Konflikten entscheidet ein Mensch.</dd>
+        <dt>Ergebnis</dt><dd>Sechs funktionale Anforderungen, API-Kontrakte für ein MVP, ein Datenschutz- und Governance-Konzept, eine Modellrechnung zum Zeitgewinn und ein Pilotplan.</dd>
+      </dl>
+    </div>
+    <div class="probe" style="margin-top:3.5rem">
+      <div>
+        <p class="rubrik">Software-Architektur · Prozessautomatisierung</p>
+        <h3 class="titel">ROBO · Workflow-Automatisierung</h3>
+        <p>Ein eigenes Softwareprojekt: ein mehrstufiger Dokumenten- und Freigabeprozess als Zustandsmodell mit definierten Phasen, Freigaben und Schutz produktiver Daten, umgesetzt in Google Apps Script und Google Sheets.</p>
+      </div>
+      <dl class="steps">
+        <dt>Vorgehen</dt><dd>Anforderungen formalisiert, Workflow als Zustandsautomat modelliert, getrennte Test- und Live-Umgebung, synthetische Testfälle und eine Vorabprüfung vor jeder Änderung am Produktivsystem.</dd>
+        <dt>Ergebnis</dt><dd>Statusführung, Priorisierung und Dokumentation; Schutzmechanismen verhindern, dass freigegebene Vorgänge unbeabsichtigt zurückgesetzt werden.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="nachweise">
+  <div class="container">
+    <p class="rubrik">04 / Nachweise</p>
+    <h2>Offene Quellen. Nachvollziehbare Arbeit.</h2>
+    <ul class="nachweise">
+      <li><a href="https://zenodo.org/records/24341519"><strong>DOI · Zenodo</strong><span>Studie „Vom Mengenziel zur Systemfrage“, Preprint</span></a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.24116810"><strong>DOI · Zenodo</strong><span>Forschungssoftware v1.0.0</span></a></li>
+      <li><a href="https://github.com/Thomas-Marcus/energiesystem-deutschland"><strong>GitHub</strong><span>Repository, Programme und Ergebnisse der Energiesystemanalyse</span></a></li>
+      <li><a href="https://orcid.org/0009-0006-1808-3141"><strong>ORCID</strong><span>0009-0006-1808-3141 · wissenschaftliche Kennung</span></a></li>
+    </ul>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- Energie
+ENERGIE = f"""
+<section class="hero">
+  <div class="container">
+    <div class="grid">
+      <div>
+        <p class="rubrik">TPM ENERGY</p>
+        <div class="balken"></div>
+        <h1>Wie Systemdaten profitable Energie-Entscheidungen schaffen.</h1>
+        <p class="sub">Decision Intelligence für Energie und Infrastruktur. Seit der Liberalisierung des Strommarkts Ende der 1990er-Jahre begleitet mich Energie: in der Kostenberatung für Unternehmen, in der Photovoltaik-Projektentwicklung und heute in eigenständiger Systemanalyse.</p>
+        <div class="buttons">
+          <a class="btn btn-voll" href="#systemanalyse">Zur Systemanalyse</a>
+          <a class="btn btn-linie" href="#kontakt">Gespräch vereinbaren</a>
+        </div>
+      </div>
+      {logo_block()}
+    </div>
+    {BEREICHE}
+  </div>
+</section>
+
+<section id="systemanalyse">
+  <div class="container">
+    <div class="probe">
+      <div>
+        <p class="rubrik">01 / Systemanalyse · Offene Daten</p>
+        <h3 class="titel">Energiesystem Deutschland 2015–2025</h3>
+        <p>Eine eigenständige Systemanalyse des deutschen Stromsystems auf Basis von rund 96.000 Stunden offener Daten der Bundesnetzagentur. Acht Modelle untersuchen Spitzenlast, Marktwerte, Speicher, Außenhandel und ein Szenario für 2030; 42 automatische Tests sichern die Ergebnisse ab.</p>
+        <div class="links">
+          <a href="https://zenodo.org/records/24341519">Studie · DOI (Zenodo)</a>
+          <a href="https://github.com/Thomas-Marcus/energiesystem-deutschland">GitHub-Repository</a>
+          <a href="https://doi.org/10.5281/zenodo.24116810">Programme und Daten · DOI</a>
+        </div>
+      </div>
+      <dl class="steps">
+        <dt>Ausgangslage</dt><dd>Mehr erneuerbare Erzeugung verändert die zeitlichen Muster des Stromsystems. Für Fragen zu Flexibilität und Wirtschaftlichkeit reicht der Blick auf Jahresmengen nicht aus.</dd>
+        <dt>Vorgehen</dt><dd>Auswertung offener Zeitreihen, acht Modelle, vier Robustheitsprüfungen und 42 automatische Tests. Daten, Programme und Ergebnisse sind dokumentiert.</dd>
+        <dt>Ergebnis</dt><dd>Quantifizierte Befunde zu Spitzenresiduallast, Solar-Marktwert und Speicherwirtschaftlichkeit; öffentliches Repository und zitierfähige Fassung.</dd>
+      </dl>
+    </div>
+    <ul class="kpis drei">
+      <li class="kpi"><strong>−9,5 %</strong><span>Rückgang der Spitzenresiduallast 2015–2025, trotz 81 % mehr Wind- und Solarstrom</span></li>
+      <li class="kpi"><strong>51,6 %</strong><span>Marktwert von Solarstrom 2025, gemessen am durchschnittlichen Börsenpreis</span></li>
+      <li class="kpi"><strong>231–274 €/kWh</strong><span>Investition, die ein Großbatteriespeicher mit den Erlösen von 2025 trägt</span></li>
+    </ul>
+    <p class="hinweis">Die vollständige Studie „Vom Mengenziel zur Systemfrage“ (95 Seiten) ist als Preprint auf Zenodo veröffentlicht und zitierfähig.</p>
+  </div>
+</section>
+
+<section id="strategie">
+  <div class="container">
+    <div class="probe">
+      <div>
+        <p class="rubrik">02 / Strategie · Energieinfrastruktur</p>
+        <h3 class="titel">Energy Pattern Intelligence</h3>
+        <p>Ein eigenständiges, anbieterneutrales Strategiepapier zur KI-gestützten Infrastrukturentwicklung für die Energiewende: Netzausbau, Kommunen, Industrie sowie Daten und KI in einem gemeinsamen Entscheidungsrahmen.</p>
+        <p>Die Leitthese: Nicht mehr Daten sind die Antwort, sondern die richtigen Verbindungen zwischen Daten, Erfahrung und Entscheidungen.</p>
+        <div class="links">
+          <a class="pdf" href="assets/downloads/Energy_Pattern_Intelligence_Projektexpose.pdf">Projektexposé (5 Seiten)</a>
+          <a class="pdf" href="assets/downloads/Energy_Pattern_Intelligence_Strategieauszug.pdf">Strategieauszug (6 Seiten)</a>
+        </div>
+      </div>
+      <dl class="steps">
+        <dt>Ausgangslage</dt><dd>Netzausbau, kommunale Wärmeplanung, neue Industriebedarfe und Elektrifizierung laufen zeitlich und organisatorisch nicht synchron. Gleiche Räume werden mehrfach geplant und aufgegraben.</dd>
+        <dt>Vorgehen</dt><dd>Vier Handlungsfelder: kommunale Infrastruktur, Netzanschlüsse, Netzassets und industrielle Energietransformation. Jede Aussage ist als Fakt, Hypothese, Annahme oder Entscheidungsvorschlag gekennzeichnet.</dd>
+        <dt>Ergebnis</dt><dd>Ein 30-seitiges Strategiepapier mit Wertschöpfungsmodell, Wirtschaftlichkeit, Roadmap, KPI-System, Governance und Risikobetrachtung. Die Gesamtfassung stelle ich auf Anfrage vor.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="erfahrung">
+  <div class="container">
+    <p class="rubrik">03 / Praxis</p>
+    <h2>Energie aus drei Blickwinkeln.</h2>
+    <ul class="liste">
+      <li><strong>Energiekostenberatung</strong><span>Energie- und Kostenoptimierung für Geschäftskunden seit der Strommarktliberalisierung, gemeinsam mit Spezialisten und Versorgern.</span></li>
+      <li><strong>Photovoltaik-Projektentwicklung</strong><span>Rund 120 ha Freiflächen im Raum Kabelsketal: Flächen im GIS ermittelt, Pachtverträge verhandelt und teils abgeschlossen.</span></li>
+      <li><strong>Dach-Photovoltaik</strong><span>Beratung von Privatkunden und Kenntnis der Preismodelle im Endkundenmarkt.</span></li>
+      <li><strong>Systemanalyse</strong><span>Offene Zeitreihen, Python, Modelle und Tests: Spitzenlast, Marktwerte, Speicher und Außenhandel.</span></li>
+    </ul>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- Finance
+FINANCE = f"""
+<section class="hero">
+  <div class="container">
+    <div class="grid">
+      <div>
+        <p class="rubrik">TPM FINANCE</p>
+        <div class="balken"></div>
+        <h1>Decision Intelligence durch evidenzbasierte Risiko- und Prozessanalyse.</h1>
+        <p class="sub">From Data Intelligence to Decision Intelligence · Evidenzstufen E0–E3. Grundlage sind 18 Jahre Führung in der Finanzberatung und Finanzverantwortung in einem bundesweiten Beraternetzwerk.</p>
+        <div class="buttons">
+          <a class="btn btn-voll" href="#arbeitsprobe">Zur Arbeitsprobe</a>
+          <a class="btn btn-linie" href="#kontakt">Gespräch vereinbaren</a>
+        </div>
+      </div>
+      {logo_block()}
+    </div>
+    {BEREICHE}
+  </div>
+</section>
+
+<section id="arbeitsprobe">
+  <div class="container">
+    <div class="probe">
+      <div>
+        <p class="rubrik">01 / Financial Services · Anonymisierte Arbeitsprobe</p>
+        <h3 class="titel">Decision Pattern Mapping</h3>
+        <p>Wie erkannte Kundenbedarfe in der Finanzberatung zu besserer Beratung, höherer Abschlussqualität und wirtschaftlichem Wachstum führen. Im CRM sind Einkommen, Produktbestand und Gesprächshistorie dokumentiert, die Motive hinter Entscheidungen dagegen kaum: Warum zögert jemand, warum bleibt ein Einwand offen, warum entsteht Storno?</p>
+        <div class="links"><a class="pdf" href="assets/downloads/Arbeitsprobe_Decision_Pattern_Mapping_Financial_Services.pdf">Arbeitsprobe (8 Seiten)</a></div>
+      </div>
+      <dl class="steps">
+        <dt>Evidenzkette</dt><dd>Beobachtung, Gegenprüfung, Pattern Insight, IT-Anforderung, Pilot und Wert.</dd>
+        <dt>Vier getrennte Werthebel</dt><dd>Abschlussquote, Cross-Selling, Kundenbindung und Beratungseffizienz, jeweils mit eigener Baseline und ohne Doppelzählung.</dd>
+        <dt>Architektur</dt><dd>Ein Decision Pattern Copilot als prüfbare Assistenzschicht über dem CRM: Regeln vor komplexer KI, Pattern Cards mit Evidenzgrad und Gegenindikator, Freigabe durch die Beraterin oder den Berater.</dd>
+      </dl>
+    </div>
+    <ul class="kpis">
+      <li class="kpi"><strong>90.000 €</strong><span>modellierter Ausgangsumsatz je Berater und Jahr</span></li>
+      <li class="kpi"><strong>+30 %</strong><span>relative Steigerung der Abschlussquote (50 % auf 65 %)</span></li>
+      <li class="kpi"><strong>+41,1 %</strong><span>modellierter Jahresumsatz, 127.000 € inklusive Cross-Selling</span></li>
+      <li class="kpi"><strong>100 h</strong><span>Beratungszeit pro Jahr durch weniger Vor- und Nachbereitung</span></li>
+    </ul>
+    <p class="grundsatz">Nicht die KI entscheidet, welches Produkt verkauft wird. Sie macht überprüfbare Muster sichtbar; die Beraterin oder der Berater klärt offene Punkte und trägt die fachliche Verantwortung.</p>
+    <p class="hinweis">Modellhafte Business-Case-Rechnung mit hypothetischen Werten. Keine Ist-Wirkung und keine Kundendaten.</p>
+  </div>
+</section>
+
+<section id="hintergrund">
+  <div class="container">
+    <p class="rubrik">02 / Hintergrund</p>
+    <h2>Finanzen aus der Praxis.</h2>
+    <ul class="liste">
+      <li><strong>MLP Finanzberatung · 18 Jahre Standortleitung</strong><span>Führungs-, Budget- und Vertriebsverantwortung, mehr als 14 Berater ausgebildet, Teamumsatz im besten Jahr um 40 % gesteigert.</span></li>
+      <li><strong>Trust &amp; Competence · Finanzvorstand</strong><span>Gründungsmitglied eines bundesweiten Beraternetzwerks mit rund 40 Firmen, mehr als zwei Jahre Finanzverantwortung.</span></li>
+      <li><strong>Kostenmanagement</strong><span>Gemeinkosten- und Prozesskostenmanagement in mehr als 15 Kostenkategorien, bis hin zu Treasury.</span></li>
+      <li><strong>Datenanalyse</strong><span>SQL, Python, BI und KPI-Systeme: Business Cases rechnen, Annahmen offenlegen, Wirkung messbar machen.</span></li>
+    </ul>
+  </div>
+</section>
+"""
+
+PAGES = {
+    "index.html": ("core", "Thomas Marcus Köhler · THE PATTERN MIND",
+                   "Thomas Marcus Köhler, Leipzig: Business Development und Strategic Partnerships mit Datenanalyse und KI für Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
+    "energie.html": ("energy", "TPM ENERGY · THE PATTERN MIND",
+                     "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence von Thomas Marcus Köhler.", "energie.html", ENERGIE),
+    "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
+                     "TPM FINANCE: Decision Pattern Mapping in Financial Services, eine anonymisierte Arbeitsprobe mit gerechnetem Business Case von Thomas Marcus Köhler.", "finance.html", FINANCE),
+}
+
+if __name__ == "__main__":
+    for fn, (active, title, desc, canon, body) in PAGES.items():
+        (ROOT / fn).write_text(page(active, title, desc, canon, body), encoding="utf-8")
+        print("geschrieben:", fn)
