@@ -118,7 +118,7 @@ FOOTER = """</main>
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
     if active == "core":
-        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-robo")
+        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-diagramme")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)

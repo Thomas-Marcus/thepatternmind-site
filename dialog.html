@@ -404,6 +404,25 @@
   .logo-hirsch { width:min(22rem,100%); margin:0 auto; text-align:center; }
   .logo-hirsch img { display:block; width:100% !important; height:auto; margin:0 !important; }
   @media (max-width: 820px) { .logo-hirsch { width:12rem; margin:0; } }
+
+  .reiseentscheidung { margin: 1.75rem 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #485058; border-radius: .55rem; }
+  .reiseentscheidung figcaption { font-size: 1.15rem; font-weight: 700; }
+  .reiseentscheidung p { margin: .35rem 0 1rem; }
+  .reiseentscheidung-quellen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+  .reiseentscheidung-quellen div, .reiseentscheidung-schritt { position: relative; padding: .8rem 1rem; border: 1px solid #555b66; background: #202630; border-radius: .35rem; }
+  .reiseentscheidung dt { font-weight: 700; }
+  .reiseentscheidung dd { margin: .2rem 0 0; }
+  .reiseentscheidung-schritt { margin: 1.35rem auto 0; max-width: 34rem; background: #162b2a; border-color: #3fc1b0; }
+  .reiseentscheidung-schritt span { display: block; }
+  .reiseentscheidung-schritt::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 1.35rem; border-left: 1px solid #b39158; }
+  .reiseentscheidung-quellen div::after { content: ""; position: absolute; top: 100%; left: 50%; height: .7rem; border-left: 1px solid #b39158; }
+  .reiseentscheidung-quellen { position: relative; }
+  .reiseentscheidung-quellen::after { content: ""; position: absolute; top: calc(100% + .7rem); left: 16%; right: 16%; border-top: 1px solid #b39158; }
+  .reiseentscheidung-freigabe { background: #302719; border-color: #dfbe74; }
+  @media (max-width: 650px) {
+    .reiseentscheidung-quellen { grid-template-columns: minmax(0, 1fr); }
+    .reiseentscheidung-quellen div::after, .reiseentscheidung-quellen::after { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -678,6 +697,18 @@
     Informationen und Annahmen voraussetzt. Eine KI darf diese Ebenen nicht vermischen und aus einer plausiblen
     Interpretation keine vermeintliche Tatsache machen.
   </div>
+
+  <figure class="reiseentscheidung" aria-labelledby="reiseentscheidung-titel">
+    <figcaption id="reiseentscheidung-titel">Reisebereitschaft · Vom Hinweis zur Entscheidung</figcaption>
+    <p>Illustratives Beispiel.</p>
+    <dl class="reiseentscheidung-quellen">
+      <div><dt>Fakt</dt><dd>Im Profil steht kein Hinweis zur Reisebereitschaft.</dd></div>
+      <div><dt>Hypothese</dt><dd>Die Angabe wurde möglicherweise weggelassen.</dd></div>
+      <div><dt>Annahme</dt><dd>Regelmäßige Reisen sind für die Stelle erforderlich.</dd></div>
+    </dl>
+    <div class="reiseentscheidung-schritt"><strong>Entscheidungsvorschlag</strong><span>Reisebereitschaft im Gespräch klären.</span></div>
+    <div class="reiseentscheidung-schritt reiseentscheidung-freigabe"><strong>Menschliche Entscheidung</strong><span>Rückfrage stellen und Antwort bewerten.</span></div>
+  </figure>
 
   <h3>F&#252;nf Stufen, ausdr&#252;cklich iterativ</h3>
   <p>Die Unterscheidung der Wissenszust&#228;nde durchzieht den gesamten Erkenntnisprozess: Observation &#8594; Frame &#8594; Pattern &#8594; Insight &#8594; Solution. Am Anfang steht eine
