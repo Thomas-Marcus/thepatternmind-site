@@ -84,7 +84,7 @@ KONTAKT = """<section class="kontakt" id="kontakt">
   <div class="container">
     <p class="rubrik">Kontakt</p>
     <h2>Lassen Sie uns sprechen.</h2>
-    <p class="lead">Sie suchen einen Datenanalysten, der KI-Strategie, Prozessverbesserung und Commercial Growth zusammenbringt, als Teil Ihres Teams oder für ein konkretes Vorhaben? Dann freue ich mich auf Ihre Nachricht.</p>
+    <p class="lead">Sie suchen einen Senior Business Developer, der mit Datenanalyse und Künstlicher Intelligenz Prozess- und Investitionsentscheidungen optimiert, Business Use Cases für Commercial Growth mit messbarem ROI entwickelt und umsetzt oder Ihnen mit einer Decision Map Architecture die Grundlage für Ihre KI liefert? Dann freue ich mich auf Ihre Nachricht.</p>
     <a class="mail" href="mailto:thomas.koehler@thepatternmind.de">thomas.koehler@thepatternmind.de</a><br>
     <a class="tel" href="tel:+4915754203395">+49 157 54203395</a>
     <div class="profile">
