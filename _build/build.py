@@ -393,11 +393,11 @@ FINANCE = f"""
 
 PAGES = {
     "index.html": ("core", "Thomas Marcus Köhler · THE PATTERN MIND",
-                   "Thomas Marcus Köhler, Leipzig: Datenanalyst und Decision Map Architect. KI-Strategien, KI-Anwendungen, KI-gestützte Prozessverbesserung und Mustererkennung für Commercial Growth und ROI in Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
+                   "Thomas Marcus Köhler, Leipzig: Datenanalyst und Decision Map Architect. KI-Strategien und KI-Anwendungen (AI Strategy, AI Use Cases), KI-gestützte Prozessverbesserung und Mustererkennung für Commercial Growth und ROI in Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
     "energie.html": ("energy", "TPM ENERGY · THE PATTERN MIND",
-                     "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence von Thomas Marcus Köhler.", "energie.html", ENERGIE),
+                     "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence zur KI-gestützten Infrastrukturentwicklung (AI in Energy) von Thomas Marcus Köhler.", "energie.html", ENERGIE),
     "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
-                     "TPM FINANCE: Decision Pattern Mapping in Financial Services, eine anonymisierte Arbeitsprobe mit gerechnetem Business Case von Thomas Marcus Köhler.", "finance.html", FINANCE),
+                     "TPM FINANCE: KI-gestütztes Decision Pattern Mapping in Financial Services (AI in Financial Services), eine anonymisierte Arbeitsprobe mit gerechnetem Business Case von Thomas Marcus Köhler.", "finance.html", FINANCE),
 }
 
 if __name__ == "__main__":
