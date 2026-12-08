@@ -203,3 +203,36 @@ body.p-energy footer .hirsch img, body.p-finance footer .hirsch img, body.p-dial
 .logo-rund img { display: block; width: 100%; height: auto; margin: 0; filter: drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
 footer .hirsch img.emblem-klein { width: 2rem; height: 2rem; border-radius: 50%; }
 @media (max-width: 820px) { .logo-rund { width: 11rem; padding: 0; margin: 0; justify-self: start; } }
+
+/* ===== Farbwelt Website-Version 1 (08.12.2026): ruhiger Anthrazit-Grund, Farben sparsam ===== */
+:root {
+  --paper: #1B2026; --surface: #23282E; --graphite: #171C22;
+  --ink: #EEECE7; --muted: #A9AFB6; --line: #343A42; --card: #23282E;
+  --gold: #B39158; --gold-hell: #CDAE78;
+  --dialog: #3FC1B0; --energy: #168B9F; --finance: #B39158;
+}
+body, body.p-dialog, body.p-finance { background: #1B2026; color: var(--ink); }
+body.p-finance { --accent: var(--gold); }
+body.p-dialog { --accent: #3FC1B0; }
+/* TPM ENERGY wie die Energie-Abschnitte in Version 1: tiefes Navy, feiner Farbstreifen */
+body.p-energy { background: #0D2034; color: #E7F0F8; --ink: #E7F0F8; --muted: rgba(231,240,248,.80); --line: #24476A; --card: #12304D; --surface: #12304D; --accent: #5CC0D0; }
+body.p-energy main { border-top: 6px solid transparent; border-image: linear-gradient(90deg, #102C4A, #3879B5, #168B9F) 1; }
+body.p-energy .links a { color: #8DBBE3; }
+.topbar { background: rgba(23,28,34,.94); border-bottom: 1px solid rgba(179,145,88,.25); }
+nav.haupt a { color: #C9CCD0; }
+nav.haupt a:hover { color: #fff; }
+.hero { background: radial-gradient(ellipse at 78% 35%, #2D333A 0%, #23282E 45%, #171C22 100%); }
+body.p-energy .hero { background: none; }
+.hero .sub { color: #C9CCD0; }
+.fakten { border-left: 2px solid var(--gold); padding-left: 1rem; }
+.fakten li { border-left: 0; padding: .2rem 0; margin: 0; color: #AEB3B9; font-size: .97rem; }
+.btn-voll { background: var(--gold); color: #171C22; }
+.btn-voll:hover { background: var(--gold-hell); filter: none; }
+.btn-linie:hover { border-color: var(--gold-hell); color: var(--gold-hell); }
+/* Sparten-Kacheln neutral wie die Felder in Version 1, Kennfarbe nur als Oberkante */
+.sparte, .sparte.dialog, .sparte.energy, .sparte.finance { background: var(--surface); }
+.sparte small { color: var(--muted); }
+.sparte .weiter { color: var(--gold); }
+.kpi, .card, .liste li { background: var(--surface); }
+.kpi strong { color: var(--ink); }
+.kontakt .mail { color: var(--gold-hell); }
