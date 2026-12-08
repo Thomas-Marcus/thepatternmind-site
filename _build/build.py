@@ -92,8 +92,7 @@ KONTAKT = """<section class="kontakt" id="kontakt">
     <p class="rubrik">Kontakt</p>
     <h2>Lassen Sie uns sprechen.</h2>
     <p class="lead">{kontakt_text}</p>
-    <a class="mail" href="mailto:thomas.koehler@thepatternmind.de">thomas.koehler@thepatternmind.de</a><br>
-    <a class="tel" href="tel:+4915754203395">+49 157 54203395</a>
+    <a class="mail" href="mailto:thomas.koehler@thepatternmind.de">thomas.koehler@thepatternmind.de</a>
     <div class="profile">
       <a href="https://www.linkedin.com/in/thomasmarcuskoehler">LinkedIn</a>
       <a href="https://orcid.org/0009-0006-1808-3141">ORCID</a>
@@ -119,7 +118,7 @@ FOOTER = """</main>
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
     if active == "core":
-        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-projekte")
+        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-robo")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
@@ -197,6 +196,16 @@ INDEX = f"""
         <dt>KI-Prinzip · Gegenläufigkeit</dt><dd>Zwei unterschiedliche KI-Modelle arbeiten gegeneinander: Das eine entwirft, das andere prüft auf Fakten, Quellen und Widersprüche. Darüber liegt die feste Regelprüfung von ROBO. Das letzte Wort hat der Mensch; ohne persönliche Freigabe verlässt nichts das System.</dd>
         <dt>Zielbild</dt><dd>Vorgänge erfassen, vorbewerten und fertige Dokumente im Originaldesign erzeugen, in höchstens drei Schritten. Heute läuft die KI-Arbeit noch über einen bewussten manuellen Zwischenschritt; die direkte Anbindung folgt, sobald sie bessere Ergebnisse zu vertretbaren Kosten liefert. Langfristig entsteht daraus eine eigenständige Anwendung.</dd>
       </dl>
+      <figure class="robo-ablauf" aria-labelledby="robo-ablauf-titel">
+        <figcaption id="robo-ablauf-titel">ROBO · Vom Entwurf zur Freigabe</figcaption>
+        <ol>
+          <li><strong>Entwurf</strong><span>Ein KI-Modell erstellt den Entwurf.</span></li>
+          <li><strong>Gegenprüfung</strong><span>Ein zweites Modell prüft Fakten, Quellen und Widersprüche.</span></li>
+          <li><strong>Regelprüfung</strong><span>ROBO prüft nach festen Regeln.</span></li>
+          <li><strong>Freigabe</strong><span>Der Mensch entscheidet, ob das Dokument das System verlässt.</span></li>
+        </ol>
+        <p>Die KI-Arbeit ist derzeit über einen manuellen Zwischenschritt eingebunden.</p>
+      </figure>
     </div>
   </div>
 </section>

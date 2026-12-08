@@ -312,3 +312,51 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 }
 .methodik-bruecke { border-left-color: var(--dialog); }
 .methodik-bruecke a { color: var(--dialog); }
+
+
+.robo-ablauf {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #171d26;
+  border: 1px solid #343943;
+  border-radius: .6rem;
+}
+.robo-ablauf figcaption { color: var(--gold-hell); font-weight: 700; }
+.robo-ablauf ol {
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.robo-ablauf li {
+  position: relative;
+  padding: .8rem 1rem;
+  border-top: 2px solid var(--gold);
+  background: #202630;
+}
+.robo-ablauf li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 100%;
+  width: 1rem;
+  border-top: 2px solid var(--gold);
+}
+.robo-ablauf li strong, .robo-ablauf li span { display: block; }
+.robo-ablauf li span, .robo-ablauf p { color: var(--muted); }
+.robo-ablauf p { margin: 0; font-size: .95rem; }
+@media (max-width: 760px) {
+  .robo-ablauf ol { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .robo-ablauf li { border-top: 0; border-left: 2px solid var(--gold); }
+  .robo-ablauf li:not(:last-child)::after {
+    top: 100%;
+    left: -2px;
+    width: 0;
+    height: .75rem;
+    border-top: 0;
+    border-left: 2px solid var(--gold);
+  }
+}
