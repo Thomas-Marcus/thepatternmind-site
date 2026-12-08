@@ -205,6 +205,7 @@ INDEX = f"""
           <li><strong>Freigabe</strong><span>Der Mensch entscheidet, ob das Dokument das System verlässt.</span></li>
         </ol>
         <p>Die KI-Arbeit ist derzeit über einen manuellen Zwischenschritt eingebunden.</p>
+        <p class="links"><a href="dialog.html#reiseentscheidung-titel">Wie die Gegenprüfung funktioniert · Beispiel Reisebereitschaft</a></p>
       </figure>
     </div>
   </div>
