@@ -81,7 +81,8 @@ HIRSCH_KLEIN = '<img class="hirsch-klein" src="assets/img/signet-gold-128.png" a
 EMBLEM_KLEIN = '<img class="emblem-klein" src="assets/img/emblem-rund-96.png" alt="" width="96" height="96">'
 
 KONTAKT = """<section class="kontakt" id="kontakt">
-  <div class="container">
+  <div class="container kontakt-grid">
+   <div>
     <p class="rubrik">Kontakt</p>
     <h2>Lassen Sie uns sprechen.</h2>
     <p class="lead">Sie suchen einen Senior Business Developer, der mit Datenanalyse und Künstlicher Intelligenz Prozess- und Investitionsentscheidungen optimiert, Business Use Cases für Commercial Growth mit messbarem ROI entwickelt und umsetzt oder Ihnen mit einer Decision Map Architecture die Grundlage für Ihre KI liefert? Dann freue ich mich auf Ihre Nachricht.</p>
@@ -92,6 +93,8 @@ KONTAKT = """<section class="kontakt" id="kontakt">
       <a href="https://orcid.org/0009-0006-1808-3141">ORCID</a>
       <a href="https://github.com/Thomas-Marcus">GitHub</a>
     </div>
+   </div>
+   <figure class="kontakt-foto"><img src="assets/img/augustusplatz.webp" alt="Thomas Marcus Köhler am Abend auf dem Augustusplatz in Leipzig" width="640" height="640"></figure>
   </div>
 </section>
 """
