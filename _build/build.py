@@ -214,7 +214,7 @@ INDEX = f"""
   <div class="container">
     <p class="rubrik">03 / Weitere Arbeitsproben</p>
     <h2>Prozesse, Logistik und Software.</h2>
-    <div class="probe" style="margin-top:2rem">
+    <div class="probe" id="operations-intelligence" style="margin-top:2rem">
       <div>
         <p class="rubrik">Logistik · Anonymisierte Arbeitsprobe</p>
         <h3 class="titel">Operations Intelligence</h3>
@@ -227,7 +227,7 @@ INDEX = f"""
         <dt>Ergebnis</dt><dd>Sechs funktionale Anforderungen, API-Kontrakte für ein MVP, ein Datenschutz- und Governance-Konzept, eine Modellrechnung zum Zeitgewinn und ein Pilotplan.</dd>
       </dl>
     </div>
-    <div class="probe" style="margin-top:3.5rem">
+    <div class="probe" id="robo" style="margin-top:3.5rem">
       <div>
         <p class="rubrik">Requirements Engineering · Software-Architektur</p>
         <h3 class="titel">ROBO · Von der Anforderung zur Abnahme</h3>
@@ -303,9 +303,9 @@ ENERGIE = f"""
       </dl>
     </div>
     <ul class="kpis drei">
-      <li class="kpi"><strong>−9,5 %</strong><span>Rückgang der Spitzenresiduallast 2015–2025, trotz 81 % mehr Wind- und Solarstrom</span></li>
+      <li class="kpi"><strong>−9,5 %</strong><span>Spitzenresiduallast 2015–2025 auf 68,3 GW gesunken, bei 81 % höherer Wind- und Solarstromerzeugung. Seit 2022 laut eigener Analyse überwiegend durch gesunkene Netzlast erklärt.</span></li>
       <li class="kpi"><strong>51,6 %</strong><span>Marktwert von Solarstrom 2025, gemessen am durchschnittlichen Börsenpreis</span></li>
-      <li class="kpi"><strong>231–274 €/kWh</strong><span>Investition, die ein Großbatteriespeicher mit den Erlösen von 2025 trägt</span></li>
+      <li class="kpi"><strong>231–274 €/kWh</strong><span>Modellierte Break-even-Investitionskosten für Großbatteriespeicher (Zweistundenspeicher) auf Basis der Erlöse von 2025. Nur Day-Ahead-Handel; ohne Regelleistung, Intraday, Netzentgelte und Preiswirkung des eigenen Einsatzes.</span></li>
     </ul>
     <p class="hinweis">Die vollständige Studie „Vom Mengenziel zur Systemfrage“ (95 Seiten) ist als Preprint auf Zenodo veröffentlicht und zitierfähig.</p>
   </div>
