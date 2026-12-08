@@ -288,3 +288,27 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 @media(max-width:820px) {.p-core .hero .grid{grid-template-columns:minmax(0,1fr);gap:1rem}.p-core .hero .logo{order:0}.p-core .hero .logo img{width:6.25rem}}
 @media(max-width:620px) {.projekt-grid{grid-template-columns:minmax(0,1fr)}.p-core .hero{padding-top:2rem}.p-core .hero h1{font-size:clamp(1.95rem,8vw,3rem)}}
 .methodik-bruecke{margin-top:1.75rem;padding:.3rem 0 .3rem 1.15rem;border-left:2px solid #dfbe74}.methodik-bruecke h3{margin:0 0 .5rem}.methodik-bruecke p{max-width:70ch;margin:0 0 .65rem}.methodik-bruecke a{color:#dfbe74;text-underline-offset:.2em}
+
+
+/* Bereichsfarben und Signets auf der Startseite */
+.projekt {
+  --projekt-akzent: var(--gold);
+  --projekt-text: var(--gold-hell);
+  border-top: 3px solid var(--projekt-akzent);
+}
+.projekt-energy { --projekt-akzent: var(--energy); --projekt-text: #5AC6D5; }
+.projekt-finance { --projekt-akzent: var(--finance); }
+.projekt .rubrik, .projekt a { color: var(--projekt-text); }
+.projekt-marke {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.projekt-marke img.hirsch-klein {
+  flex: none;
+  width: 2rem;
+  height: auto;
+  margin: 0;
+}
+.methodik-bruecke { border-left-color: var(--dialog); }
+.methodik-bruecke a { color: var(--dialog); }
