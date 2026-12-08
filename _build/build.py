@@ -80,12 +80,18 @@ def hirsch_block():
 HIRSCH_KLEIN = '<img class="hirsch-klein" src="assets/img/signet-gold-128.png" alt="" width="128" height="77">'
 EMBLEM_KLEIN = '<img class="emblem-klein" src="assets/img/emblem-rund-96.png" alt="" width="96" height="96">'
 
+KONTAKT_TEXTE = {
+    "core": "Sie möchten sich über meine Analysen, Methoden oder mögliche gemeinsame Projekte austauschen? Ich freue mich auf Ihre Nachricht.",
+    "energy": "Sie arbeiten an Flexibilität, Systemstabilität oder wirtschaftlichen Infrastrukturentscheidungen? Ich freue mich auf den fachlichen Austausch.",
+    "finance": "Sie beschäftigen sich mit Beratungsqualität, evidenzbasierten Entscheidungen oder Prozessverbesserung in Finanzdienstleistungen? Lassen Sie uns über konkrete Fragestellungen sprechen.",
+}
+
 KONTAKT = """<section class="kontakt" id="kontakt">
   <div class="container kontakt-grid">
    <div>
     <p class="rubrik">Kontakt</p>
     <h2>Lassen Sie uns sprechen.</h2>
-    <p class="lead">Sie suchen einen Senior Business Developer, der mit Datenanalyse und Künstlicher Intelligenz Prozess- und Investitionsentscheidungen optimiert, Business Use Cases für Commercial Growth mit messbarem ROI entwickelt und umsetzt oder Ihnen mit einer Decision Map Architecture die Grundlage für Ihre KI liefert? Dann freue ich mich auf Ihre Nachricht.</p>
+    <p class="lead">{kontakt_text}</p>
     <a class="mail" href="mailto:thomas.koehler@thepatternmind.de">thomas.koehler@thepatternmind.de</a><br>
     <a class="tel" href="tel:+4915754203395">+49 157 54203395</a>
     <div class="profile">
@@ -111,7 +117,7 @@ FOOTER = """</main>
 """
 
 def page(active, title, desc, canonical, body):
-    html = head(title, desc, canonical) + header(active) + body + KONTAKT + FOOTER
+    html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
@@ -126,16 +132,12 @@ INDEX = f"""
     <div class="grid">
       <div>
         <p class="rubrik">THE PATTERN MIND · Decision Intelligence</p>
-        <h1 class="name">Thomas Marcus Köhler</h1>
-        <p class="sub">Senior Business Developer, Datenanalyst und Decision Map Architect. Mit Datenanalyse und KI optimiere ich Prozess- und Investitionsentscheidungen und entwickle Business Use Cases für Commercial Growth mit messbarem ROI. Für Energie, Infrastruktur und Finanzdienstleistung.</p>
-        <ul class="fakten" aria-label="Kurzprofil">
-          <li>Dipl.-Betriebswirt (FH) · Zertifizierter Data Analyst, Schwerpunkt KI</li>
-          <li>KI-Strategien, KI-Anwendungen, KI-Prozessverbesserung und KI-Mustererkennung</li>
-          <li>Mehr als 25 Jahre Führung, Vertrieb, Strategie und Business Development</li>
-        </ul>
+        <h1>Komplexe Zusammenhänge erkennen. Entscheidungen verbessern.</h1>
+        <p class="sub">THE PATTERN MIND ist meine unabhängige Plattform für Forschung, Systemanalysen und die Entwicklung nachvollziehbarer Entscheidungsprozesse. Ich verbinde wirtschaftliche Erfahrung mit Datenanalyse, KI und kritischer Gegenprüfung.</p>
+        <p><strong>Thomas Marcus Köhler</strong><br>Business Development · Data Analytics · AI Strategy</p>
         <div class="buttons">
-          <a class="btn btn-voll" href="#arbeitsfelder">Arbeitsfelder ansehen</a>
-          <a class="btn btn-linie" href="#kontakt">Gespräch vereinbaren</a>
+          <a class="btn btn-voll" href="#arbeitsfelder">Forschung und Projekte</a>
+          <a class="btn btn-linie" href="#kontakt">Fachlicher Austausch</a>
         </div>
       </div>
       {logo_block()}
@@ -147,13 +149,13 @@ INDEX = f"""
 <section id="arbeitsfelder">
   <div class="container">
     <p class="rubrik">01 / Arbeitsfelder</p>
-    <h2>Eine Methode. Zwei Branchen.</h2>
-    <p class="lead">THE PATTERN MIND bündelt meine eigenständigen System- und Datenanalysen. Der kritische Dialog zwischen Mensch und KI ist die Methode, Energie und Finanzdienstleistung sind die Felder, in denen ich sie anwende.</p>
+    <h2>Eine Methodik. Unterschiedliche Anwendungsfelder.</h2>
+    <p class="lead">THE PATTERN MIND bündelt meine eigenständigen System- und Datenanalysen. Der kritische Dialog zwischen Mensch und KI unterstützt die Gegenprüfung. Die Anwendungen reichen von Energie und Finanzdienstleistungen bis zu Softwareentwicklung und operativen Prozessen.</p>
     <div class="sparten">
       <a class="sparte dialog" href="dialog.html">
         <small>THE PATTERN DIALOG</small>
         <h3>Wie kritischer Dialog Erkenntnis schafft.</h3>
-        <p>51 % Mensch, 49 % KI: vier Wissenszustände, Gegenprüfung und prüfbare Erkenntnis statt glatter Antworten.</p>
+        <p>51 % Mensch, 49 % KI steht für die Verantwortung des Menschen. KI hilft, Annahmen zu prüfen und Gegenargumente sichtbar zu machen.</p>
         <span class="weiter">Zur Methode →</span>
       </a>
       <a class="sparte energy" href="energie.html">
@@ -168,6 +170,11 @@ INDEX = f"""
         <p>18 Jahre Finanzberatung, übersetzt in einen nachvollziehbar gerechneten Business Case für KI-gestützte Beratung.</p>
         <span class="weiter">Zu den Finance-Arbeiten →</span>
       </a>
+    </div>
+    <div class="links">
+      <a href="#robo">ROBO · Anforderungen und Entscheidungsprozesse</a>
+      <a href="#operations-intelligence">Operations Intelligence · Feldstudie und Systementwurf</a>
+      <a href="#nachweise">Studien, Code und weitere Nachweise</a>
     </div>
   </div>
 </section>
@@ -189,9 +196,9 @@ INDEX = f"""
         <p class="zitat">Technologie beginnt mit einer Frage. Wertschöpfung beginnt mit dem Verständnis des Problems.</p>
       </div>
       <div>
-        <p>Als Diplom-Betriebswirt (FH) und zertifizierter Data Analyst mit Schwerpunkt Künstliche Intelligenz verbinde ich Datenanalyse mit mehr als 25 Jahren Führung, Vertrieb und Unternehmensgründung. Meine Arbeit: Muster in Daten mit KI-gestützter Mustererkennung sichtbar machen, daraus KI-Strategien, KI-Anwendungen, KI-gestützte Prozessverbesserungen und komplexe Business Use Cases entwickeln, Entscheidungswege als Decision Maps strukturieren und so Commercial Growth und einen messbaren ROI schaffen.</p>
+        <p>Als Diplom-Betriebswirt (FH) und zertifizierter Data Analyst mit Schwerpunkt Künstliche Intelligenz verbinde ich Datenanalyse mit mehr als 25 Jahren Führung, Vertrieb und Unternehmensgründung. Ich untersuche Muster in Daten, prüfe die zugrunde liegenden Annahmen und übersetze die Ergebnisse in Entscheidungsmodelle und Anforderungen für KI-gestützte Prozesse.</p>
         <p>Das Thema Energie begleitet mich seit der Liberalisierung des Strommarkts Ende der 1990er-Jahre: zuerst in der Energiekostenberatung für Unternehmen, später in Photovoltaik und Projektentwicklung, heute in eigenständiger Systemanalyse des deutschen Stromsystems.</p>
-        <p>Unter THE PATTERN MIND sind meine eigenständigen Analysen zu Energie, Finanzdienstleistung, Infrastruktur und KI gebündelt. Mein Ziel ist eine Aufgabe, in der Datenanalyse, KI-Strategie und Commercial Growth zusammenkommen: als Datenanalyst und Decision Map Architect oder in Senior Business Development, bevorzugt in Energie und Infrastruktur.</p>
+        <p>Unter THE PATTERN MIND sind meine eigenständigen Analysen zu Energie, Finanzdienstleistung, Infrastruktur und KI gebündelt. Ich bin offen für eine berufliche Aufgabe an der Schnittstelle von Business Development, Datenanalyse und KI-Strategie, insbesondere in Energie und Infrastruktur.</p>
         <ul class="stationen" aria-label="Stationen">
           <li><h3>THE PATTERN MIND · Eigenständiges Analyse-Portfolio</h3><p>System- und Datenanalysen zu Energie, Finanzdienstleistung, Infrastruktur und KI: Energiesystemanalyse mit offenen Daten in Python, Strategiepapiere sowie Konzepte für KI-gestützte Entscheidungs- und Prozessabläufe.</p></li>
           <li><h3>KLM Projektentwicklung / ENERPARC</h3><p>Projektentwicklung Photovoltaik-Freiflächen, Flächenscouting und Projektpipeline.</p></li>
@@ -412,7 +419,7 @@ FINANCE = f"""
 
 PAGES = {
     "index.html": ("core", "Thomas Marcus Köhler · THE PATTERN MIND",
-                   "Thomas Marcus Köhler, Leipzig: Senior Business Developer, Datenanalyst und Decision Map Architect. KI-Strategien und KI-Anwendungen (AI Strategy, AI Use Cases), KI-gestützte Prozessverbesserung und Mustererkennung für Commercial Growth und ROI in Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
+                   "THE PATTERN MIND: unabhängige Forschung, Systemanalysen und Entwicklung nachvollziehbarer Entscheidungsprozesse für Energie, Infrastruktur und Finanzdienstleistungen von Thomas Marcus Köhler.", "", INDEX),
     "energie.html": ("energy", "TPM ENERGY · THE PATTERN MIND",
                      "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence zur KI-gestützten Infrastrukturentwicklung (AI in Energy) von Thomas Marcus Köhler.", "energie.html", ENERGIE),
     "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
