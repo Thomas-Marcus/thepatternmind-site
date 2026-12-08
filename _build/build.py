@@ -71,6 +71,15 @@ def logo_block():
       <img src="assets/img/emblem-rund.webp" alt="Logo THE PATTERN MIND: goldener Hirschkopf mit vernetztem Geweih, Schriftzug THE PATTERN MIND und Claim Pattern reveals Growth" width="480" height="480">
     </div>"""
 
+def hirsch_block():
+    """Unterseiten: nur der Hirsch im festgelegten Gold, ohne Medaillon und Wortmarke."""
+    return """<div class="logo-hirsch">
+      <img src="assets/img/signet-gold.png" alt="Goldener Hirsch mit vernetztem Geweih, Signet von THE PATTERN MIND" width="720" height="435">
+    </div>"""
+
+HIRSCH_KLEIN = '<img class="hirsch-klein" src="assets/img/signet-gold-128.png" alt="" width="128" height="77">'
+EMBLEM_KLEIN = '<img class="emblem-klein" src="assets/img/emblem-rund-96.png" alt="" width="96" height="96">'
+
 KONTAKT = """<section class="kontakt" id="kontakt">
   <div class="container">
     <p class="rubrik">Kontakt</p>
@@ -99,7 +108,10 @@ FOOTER = """</main>
 """
 
 def page(active, title, desc, canonical, body):
-    return head(title, desc, canonical) + header(active) + body + KONTAKT + FOOTER
+    html = head(title, desc, canonical) + header(active) + body + KONTAKT + FOOTER
+    if active != "core":  # vollständiges Logo nur auf der Startseite
+        html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
+    return html
 
 # ---------------------------------------------------------------- Startseite
 INDEX = f"""
@@ -253,7 +265,7 @@ ENERGIE = f"""
           <a class="btn btn-linie" href="#kontakt">Gespräch vereinbaren</a>
         </div>
       </div>
-      {logo_block()}
+      {hirsch_block()}
     </div>
     {BEREICHE}
   </div>
@@ -339,7 +351,7 @@ FINANCE = f"""
           <a class="btn btn-linie" href="#kontakt">Gespräch vereinbaren</a>
         </div>
       </div>
-      {logo_block()}
+      {hirsch_block()}
     </div>
     {BEREICHE}
   </div>
