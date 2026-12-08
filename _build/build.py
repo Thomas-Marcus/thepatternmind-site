@@ -77,7 +77,7 @@ KONTAKT = """<section class="kontakt" id="kontakt">
   <div class="container">
     <p class="rubrik">Kontakt</p>
     <h2>Lassen Sie uns sprechen.</h2>
-    <p class="lead">Sie suchen einen Datenanalysten, der Strategie und Commercial Growth zusammenbringt, als Teil Ihres Teams oder für ein konkretes Vorhaben? Dann freue ich mich auf Ihre Nachricht.</p>
+    <p class="lead">Sie suchen einen Datenanalysten, der KI-Strategie, Prozessverbesserung und Commercial Growth zusammenbringt, als Teil Ihres Teams oder für ein konkretes Vorhaben? Dann freue ich mich auf Ihre Nachricht.</p>
     <a class="mail" href="mailto:thomas.koehler@thepatternmind.de">thomas.koehler@thepatternmind.de</a><br>
     <a class="tel" href="tel:+4915754203395">+49 157 54203395</a>
     <div class="profile">
@@ -111,10 +111,11 @@ INDEX = f"""
       <div>
         <p class="rubrik">THE PATTERN MIND · Decision Intelligence</p>
         <h1 class="name">Thomas Marcus Köhler</h1>
-        <p class="sub">Datenanalyst und Decision Map Architect: Strategien und komplexe Business Use Cases, die Commercial Growth und messbaren ROI schaffen. Für Energie, Infrastruktur und Finanzdienstleistung.</p>
+        <p class="sub">Datenanalyst und Decision Map Architect. KI-gestützte Mustererkennung, KI-Strategien, KI-Anwendungen und KI-gestützte Prozessverbesserung: daraus entstehen Strategien und komplexe Business Use Cases mit Commercial Growth und messbarem ROI. Für Energie, Infrastruktur und Finanzdienstleistung.</p>
         <ul class="fakten" aria-label="Kurzprofil">
           <li>Dipl.-Betriebswirt (FH) · Zertifizierter Data Analyst, Schwerpunkt KI</li>
-          <li>Commercial Growth und ROI: vom Datenmuster zum gerechneten Business Case</li>
+          <li>KI-Strategien, KI-Anwendungen und KI-gestützte Prozessverbesserung</li>
+          <li>Commercial Growth und ROI: vom KI-gestützt erkannten Muster zum gerechneten Business Case</li>
           <li>Mehr als 25 Jahre Führung, Vertrieb, Strategie und Business Development</li>
         </ul>
         <div class="buttons">
@@ -159,7 +160,7 @@ INDEX = f"""
 <section id="profil">
   <div class="container">
     <p class="rubrik">02 / Profil</p>
-    <h2>Track Record: Daten, Strategie und Wachstum.</h2>
+    <h2>Track Record: Daten, KI, Strategie und Wachstum.</h2>
     <ul class="kpis" aria-label="Track Record in Zahlen">
       <li class="kpi"><strong>25+ Jahre</strong><span>Führung, Vertrieb und Unternehmensgründung</span></li>
       <li class="kpi"><strong>18 Jahre</strong><span>Standortleitung bei MLP mit Budget- und Personalverantwortung</span></li>
@@ -176,9 +177,9 @@ INDEX = f"""
         <p class="zitat">Technologie beginnt mit einer Frage. Wertschöpfung beginnt mit dem Verständnis des Problems.</p>
       </div>
       <div>
-        <p>Als Diplom-Betriebswirt (FH) und zertifizierter Data Analyst mit Schwerpunkt Künstliche Intelligenz verbinde ich Datenanalyse mit mehr als 25 Jahren Führung, Vertrieb und Unternehmensgründung. Meine Arbeit: Muster in Daten erkennen, daraus Strategien und komplexe Business Use Cases entwickeln, Entscheidungswege als Decision Maps strukturieren und so Commercial Growth und einen messbaren ROI schaffen.</p>
+        <p>Als Diplom-Betriebswirt (FH) und zertifizierter Data Analyst mit Schwerpunkt Künstliche Intelligenz verbinde ich Datenanalyse mit mehr als 25 Jahren Führung, Vertrieb und Unternehmensgründung. Meine Arbeit: Muster in Daten mit KI-gestützter Mustererkennung sichtbar machen, daraus KI-Strategien, KI-Anwendungen, KI-gestützte Prozessverbesserungen und komplexe Business Use Cases entwickeln, Entscheidungswege als Decision Maps strukturieren und so Commercial Growth und einen messbaren ROI schaffen.</p>
         <p>Das Thema Energie begleitet mich seit der Liberalisierung des Strommarkts Ende der 1990er-Jahre: zuerst in der Energiekostenberatung für Unternehmen, später in Photovoltaik und Projektentwicklung, heute in eigenständiger Systemanalyse des deutschen Stromsystems.</p>
-        <p>Unter THE PATTERN MIND sind meine eigenständigen Analysen zu Energie, Finanzdienstleistung, Infrastruktur und KI gebündelt. Mein Ziel ist eine Aufgabe, in der Datenanalyse, Strategie und Commercial Growth zusammenkommen: als Datenanalyst und Decision Map Architect oder in Senior Business Development, bevorzugt in Energie und Infrastruktur.</p>
+        <p>Unter THE PATTERN MIND sind meine eigenständigen Analysen zu Energie, Finanzdienstleistung, Infrastruktur und KI gebündelt. Mein Ziel ist eine Aufgabe, in der Datenanalyse, KI-Strategie und Commercial Growth zusammenkommen: als Datenanalyst und Decision Map Architect oder in Senior Business Development, bevorzugt in Energie und Infrastruktur.</p>
         <ul class="stationen" aria-label="Stationen">
           <li><h3>THE PATTERN MIND · Eigenständiges Analyse-Portfolio</h3><p>System- und Datenanalysen zu Energie, Finanzdienstleistung, Infrastruktur und KI: Energiesystemanalyse mit offenen Daten in Python, Strategiepapiere sowie Konzepte für KI-gestützte Entscheidungs- und Prozessabläufe.</p></li>
           <li><h3>KLM Projektentwicklung / ENERPARC</h3><p>Projektentwicklung Photovoltaik-Freiflächen, Flächenscouting und Projektpipeline.</p></li>
@@ -392,7 +393,7 @@ FINANCE = f"""
 
 PAGES = {
     "index.html": ("core", "Thomas Marcus Köhler · THE PATTERN MIND",
-                   "Thomas Marcus Köhler, Leipzig: Datenanalyst und Decision Map Architect. Strategien und Business Use Cases für Commercial Growth und ROI in Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
+                   "Thomas Marcus Köhler, Leipzig: Datenanalyst und Decision Map Architect. KI-Strategien, KI-Anwendungen, KI-gestützte Prozessverbesserung und Mustererkennung für Commercial Growth und ROI in Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
     "energie.html": ("energy", "TPM ENERGY · THE PATTERN MIND",
                      "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence von Thomas Marcus Köhler.", "energie.html", ENERGIE),
     "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
