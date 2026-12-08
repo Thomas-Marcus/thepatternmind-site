@@ -183,3 +183,7 @@ footer nav { display: flex; gap: 1.2rem; }
 footer .hirsch { display: flex; align-items: center; gap: .6rem; }
 footer .hirsch img { width: 2.4rem; }
 body.p-energy footer .hirsch img, body.p-finance footer .hirsch img, body.p-dialog footer .hirsch img { opacity: .9; }
+
+/* Profilfoto wie in Website-Version 1: kleiner, Hochformat 4:5, feiner Rahmen */
+.profil-grid img.foto-gross { display: block; width: 100%; max-width: 22rem; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 1.75rem; }
+@media (max-width: 820px) { .profil-grid img.foto-gross { max-width: 16rem; } }
