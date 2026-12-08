@@ -111,6 +111,9 @@ def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT + FOOTER
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
+    if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
+        html = html.replace("assets/img/signet-gold-128.png", "assets/img/signet-energy-128.png").replace("assets/img/signet-gold.png", "assets/img/signet-energy.png")
+        html = html.replace("Goldener Hirsch mit vernetztem Geweih", "Hirsch mit vernetztem Geweih in der Energy-Farbe")
     return html
 
 # ---------------------------------------------------------------- Startseite
@@ -121,7 +124,7 @@ INDEX = f"""
       <div>
         <p class="rubrik">THE PATTERN MIND · Decision Intelligence</p>
         <h1 class="name">Thomas Marcus Köhler</h1>
-        <p class="sub">Datenanalyst und Decision Map Architect. KI-gestützte Mustererkennung, KI-Strategien, KI-Anwendungen und KI-gestützte Prozessverbesserung: daraus entstehen Strategien und komplexe Business Use Cases mit Commercial Growth und messbarem ROI. Für Energie, Infrastruktur und Finanzdienstleistung.</p>
+        <p class="sub">Senior Business Developer, Datenanalyst und Decision Map Architect. Mit Datenanalyse und KI optimiere ich Prozess- und Investitionsentscheidungen und entwickle Business Use Cases für Commercial Growth mit messbarem ROI. Für Energie, Infrastruktur und Finanzdienstleistung.</p>
         <ul class="fakten" aria-label="Kurzprofil">
           <li>Dipl.-Betriebswirt (FH) · Zertifizierter Data Analyst, Schwerpunkt KI</li>
           <li>KI-Strategien, KI-Anwendungen und KI-gestützte Prozessverbesserung</li>
@@ -400,7 +403,7 @@ FINANCE = f"""
 
 PAGES = {
     "index.html": ("core", "Thomas Marcus Köhler · THE PATTERN MIND",
-                   "Thomas Marcus Köhler, Leipzig: Datenanalyst und Decision Map Architect. KI-Strategien und KI-Anwendungen (AI Strategy, AI Use Cases), KI-gestützte Prozessverbesserung und Mustererkennung für Commercial Growth und ROI in Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
+                   "Thomas Marcus Köhler, Leipzig: Senior Business Developer, Datenanalyst und Decision Map Architect. KI-Strategien und KI-Anwendungen (AI Strategy, AI Use Cases), KI-gestützte Prozessverbesserung und Mustererkennung für Commercial Growth und ROI in Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
     "energie.html": ("energy", "TPM ENERGY · THE PATTERN MIND",
                      "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence zur KI-gestützten Infrastrukturentwicklung (AI in Energy) von Thomas Marcus Köhler.", "energie.html", ENERGIE),
     "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
