@@ -347,7 +347,7 @@ ENERGIE = f"""
     <ul class="liste">
       <li><strong>Silberhorn &amp; Köhler · Energiekostenberatung für Unternehmen</strong><span>Als Managing Consultant und Gesellschafter beriet ich Geschäftskunden nach der Strommarktliberalisierung bei der Optimierung ihrer Energiekosten. Dazu arbeitete ich mit Fachspezialisten und Energieversorgern zusammen.</span></li>
       <li><strong>KLM Projektentwicklung · Flächensicherung für Freiflächen-PV</strong><span>Im Raum Kabelsketal identifizierte ich mithilfe von Geodaten rund 120 Hektar potenzielle Projektflächen. Ich verhandelte mit Eigentümern über Pachtverträge und schloss einen Teil der Verträge ab.</span></li>
-      <li><strong>Enpal · Dach-PV-Beratung für Privatkunden</strong><span>Ich beriet Hauseigentümer zur Anschaffung einer Photovoltaikanlage. Im Kundengespräch ging es um die passende Lösung für das jeweilige Dach und die Konditionen des Angebots.</span></li>
+      <li><strong>Enpal · Energy Solutions Consultant (02/2022–09/2023)</strong><span>Ich beriet mehr als 400 Interessenten zu ganzheitlichen PV- und Energielösungen, analysierte Bedarf und Wirtschaftlichkeit und entwickelte passende Angebote. Bei mehr als 30 % der beratenen Interessenten wurde eine Anlage installiert.</span></li>
     </ul>
   </div>
 </section>
