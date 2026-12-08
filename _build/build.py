@@ -34,7 +34,7 @@ def head(title, desc, canonical):
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261208-0215">
+<link rel="stylesheet" href="assets/tpm.css?v=20261208-0220">
 </head>
 """
 

@@ -262,3 +262,7 @@ footer .hirsch img.hirsch-klein { width: 2.4rem; height: auto; }
 body.p-finance { background: #101A2B; --surface: #17243A; --card: #17243A; --line: #273956; --muted: #A9B4C6; }
 body.p-finance .hero { background: radial-gradient(ellipse at 78% 35%, #22355A 0%, #15233C 48%, #0C1524 100%); }
 body.p-finance .kontakt { background: #0C1422; }
+
+/* Kontakt im Farbton der jeweiligen Seite; Sprungmarke landet genau unter der Kopfzeile */
+body.p-energy .kontakt { background: #0A1A2B; }
+html { scroll-padding-top: 4.25rem; }
