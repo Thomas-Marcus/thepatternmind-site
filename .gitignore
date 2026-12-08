@@ -1,0 +1,3 @@
+# Python-Cache des Build-Skripts
+__pycache__/
+*.pyc
