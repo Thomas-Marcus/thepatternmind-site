@@ -118,6 +118,8 @@ FOOTER = """</main>
 
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
+    if active == "core":
+        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-projekte")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
@@ -150,13 +152,13 @@ INDEX = f"""
 <section id="projekte"><div class="container" id="arbeitsfelder">
     <h2>Ausgewählte Projekte</h2>
     <div class="projekt-grid">
-      <article class="projekt"><p class="rubrik">TPM ENERGY</p><h3>Das deutsche Stromsystem 2015–2025</h3><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><a href="energie.html">Zur Stromsystemanalyse</a></article>
-      <article class="projekt"><p class="rubrik">TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
-      <article class="projekt"><h3>ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><a href="#robo">Zur Entwicklungsfallstudie</a></article>
-      <article class="projekt"><h3>Operations Intelligence</h3><p>Wie lässt sich Erfahrungswissen zu Haltepunkten, Zugängen und Laufwegen in der Zustellung für die nächste Tour nutzen?</p><p>Feldstudie · Systementwurf und Pilotplan</p><a href="#operations-intelligence">Zur Operations-Arbeitsprobe</a></article>
+      <article class="projekt projekt-energy"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY</p><h3>Das deutsche Stromsystem 2015–2025</h3><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><a href="energie.html">Zur Stromsystemanalyse</a></article>
+      <article class="projekt projekt-finance"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
+      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><a href="#robo">Zur Entwicklungsfallstudie</a></article>
+      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}Operations Intelligence</h3><p>Wie lässt sich Erfahrungswissen zu Haltepunkten, Zugängen und Laufwegen in der Zustellung für die nächste Tour nutzen?</p><p>Feldstudie · Systementwurf und Pilotplan</p><a href="#operations-intelligence">Zur Operations-Arbeitsprobe</a></article>
     </div>
     <aside class="methodik-bruecke" aria-labelledby="methodik-titel">
-  <h3 id="methodik-titel">Eine Methodik. Unterschiedliche Anwendungsfelder.</h3>
+  <h3 id="methodik-titel" class="projekt-marke"><img class="hirsch-klein" src="assets/img/signet-dialog-128.png" alt="" width="128" height="77">Eine Methodik. Unterschiedliche Anwendungsfelder.</h3>
   <p>In allen vier Projekten werden Fakten, Hypothesen, Annahmen und Entscheidungsvorschläge getrennt. Das Prinzip <strong>51 % Mensch, 49 % KI</strong> beschreibt die Rollen bei der Gegenprüfung. KI hilft, Annahmen und Gegenargumente sichtbar zu machen. Die Entscheidung und die Verantwortung liegen beim Menschen.</p>
   <a href="dialog.html">THE PATTERN DIALOG · Methode und Field Notes</a>
 </aside>
