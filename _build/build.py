@@ -395,7 +395,11 @@ PAGES = {
                      "TPM FINANCE: KI-gestütztes Decision Pattern Mapping in Financial Services (AI in Financial Services), eine anonymisierte Arbeitsprobe mit gerechnetem Business Case von Thomas Marcus Köhler.", "finance.html", FINANCE),
 }
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).parent))
+from tpm_name import markiere
+
 if __name__ == "__main__":
     for fn, (active, title, desc, canon, body) in PAGES.items():
-        (ROOT / fn).write_text(page(active, title, desc, canon, body), encoding="utf-8")
+        (ROOT / fn).write_text(markiere(page(active, title, desc, canon, body)), encoding="utf-8")
         print("geschrieben:", fn)

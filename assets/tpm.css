@@ -236,3 +236,6 @@ body.p-energy .hero { background: none; }
 .kpi, .card, .liste li { background: var(--surface); }
 .kpi strong { color: var(--ink); }
 .kontakt .mail { color: var(--gold-hell); }
+
+/* Name THE PATTERN MIND überall in edlem Weiß */
+.tpm-name, .brand strong { color: #F2F0EB !important; }
