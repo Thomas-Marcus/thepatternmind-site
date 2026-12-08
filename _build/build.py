@@ -170,10 +170,6 @@ INDEX = f"""
     <div class="profil-grid">
       <div>
         <img class="foto-gross" src="assets/img/portrait-dunkel.webp" alt="Porträt von Thomas Marcus Köhler vor dunklem Hintergrund" width="640" height="800">
-        <div class="fotos-klein">
-          <img src="assets/img/portrait-brille.webp" alt="Thomas Marcus Köhler mit Brille am Arbeitsplatz" width="560" height="700">
-          <img src="assets/img/augustusplatz.webp" alt="Thomas Marcus Köhler am Abend auf dem Augustusplatz in Leipzig" width="640" height="640">
-        </div>
         <p class="zitat">Technologie beginnt mit einer Frage. Wertschöpfung beginnt mit dem Verständnis des Problems.</p>
       </div>
       <div>
