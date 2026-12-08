@@ -2,13 +2,13 @@
 :root {
   /* CORE */
   --core-bg: #0E1117;
-  --gold: #C8A252;          /* Gold-Akzent, Wortmarke (V1.9 vor Farbstufe 2) */
-  --signet: #C8A252;        /* Hirsch */
+  --gold: #B39158;          /* Gold aus Website-Version 1, Standard für Text, Linien, Knöpfe und Hirsch */
+  --signet: #B39158;        /* Hirsch */
   --white: #F7F5F0;
   /* Spartenfarben (Kennfarben) */
   --dialog: #7BDED4;
   --energy: #82D7EB;
-  --finance: #C8A252;
+  --finance: #B39158;
   /* Verläufe */
   --grad-core: linear-gradient(135deg, #0E1117 0%, #151A22 55%, #1B222D 100%);
   --grad-dialog: linear-gradient(135deg, #111317 0%, #161A1D 45%, #1B4D3E 100%);
