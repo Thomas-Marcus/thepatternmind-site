@@ -273,3 +273,18 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 /* Bis 900 px ist die Kopfzeile zweizeilig (117–119 px), unter 337 px bricht auch der Markenblock um (bis 136 px) */
 @media (max-width: 900px) { html { scroll-padding-top: 7.5rem; } }
 @media (max-width: 340px) { html { scroll-padding-top: 8.5rem; } }
+
+/* Projektübersicht und Methodik auf der Startseite */
+.p-core { overflow-wrap:anywhere }
+.p-core .hero .grid {grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr)}
+.p-core .hero .logo img {width:min(100%,22rem)}
+.studie {border-left:2px solid #dfbe74;padding:.6rem 1rem;margin-top:1.6rem}
+.studie a,.projekt a {color:#dfbe74;text-underline-offset:.2em}
+.projekt-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.projekt {display:flex;flex-direction:column;background:#171d26;border:1px solid #343943;border-radius:.6rem;padding:clamp(1.2rem,3vw,2rem)}
+.projekt h3 {margin:.3rem 0;font-size:clamp(1.25rem,2.4vw,1.7rem)}
+.projekt p {margin:.4rem 0 1rem}
+.projekt a {margin-top:auto;align-self:flex-start}
+@media(max-width:820px) {.p-core .hero .grid{grid-template-columns:minmax(0,1fr);gap:1rem}.p-core .hero .logo{order:0}.p-core .hero .logo img{width:6.25rem}}
+@media(max-width:620px) {.projekt-grid{grid-template-columns:minmax(0,1fr)}.p-core .hero{padding-top:2rem}.p-core .hero h1{font-size:clamp(1.95rem,8vw,3rem)}}
+.methodik-bruecke{margin-top:1.75rem;padding:.3rem 0 .3rem 1.15rem;border-left:2px solid #dfbe74}.methodik-bruecke h3{margin:0 0 .5rem}.methodik-bruecke p{max-width:70ch;margin:0 0 .65rem}.methodik-bruecke a{color:#dfbe74;text-underline-offset:.2em}
