@@ -236,6 +236,8 @@ INDEX = f"""
       <dl class="steps">
         <dt>Vorgehen</dt><dd>Anforderungen formalisiert, Workflow als Zustandsautomat modelliert, getrennte Test- und Live-Umgebung, synthetische Testfälle und eine Vorabprüfung vor jeder Änderung am Produktivsystem.</dd>
         <dt>Ergebnis</dt><dd>Statusführung, Priorisierung und Dokumentation; Schutzmechanismen verhindern, dass freigegebene Vorgänge unbeabsichtigt zurückgesetzt werden.</dd>
+        <dt>KI-Prinzip · Gegenläufigkeit</dt><dd>Zwei unterschiedliche KI-Modelle arbeiten gegeneinander: Das eine entwirft, das andere prüft auf Fakten, Quellen und Widersprüche. Darüber liegt die feste Regelprüfung von ROBO. Das letzte Wort hat der Mensch; ohne persönliche Freigabe verlässt nichts das System.</dd>
+        <dt>Zielbild</dt><dd>Vorgänge erfassen, vorbewerten und fertige Dokumente im Originaldesign erzeugen, in höchstens drei Schritten. Heute läuft die KI-Arbeit noch über einen bewussten manuellen Zwischenschritt; die direkte Anbindung folgt, sobald sie bessere Ergebnisse zu vertretbaren Kosten liefert. Langfristig entsteht daraus eine eigenständige Anwendung.</dd>
       </dl>
     </div>
   </div>
