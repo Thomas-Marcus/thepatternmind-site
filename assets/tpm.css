@@ -192,3 +192,14 @@ body.p-energy footer .hirsch img, body.p-finance footer .hirsch img, body.p-dial
 .profil-grid { grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); }
 .profil-titel { font-size: clamp(1.6rem, 3.2vw, 2.2rem); line-height: 1.15; margin: 0 0 .5rem; color: var(--ink); }
 .profil-grid .zitat { font-size: 1.3rem; line-height: 1.45; font-weight: 500; border-left: 3px solid var(--gold); padding-left: 1.25rem; margin-top: 1.5rem; }
+
+/* Logo und Kopfzeile wie Website-Version 1: rundes Medaillon */
+.brand { color: #fff; gap: .75rem; }
+.brand img.emblem-klein { width: 2.6rem; height: 2.6rem; border-radius: 50%; }
+.brand strong { color: #fff; font-size: .92rem; letter-spacing: .1em; }
+.brand span { color: var(--gold); font-size: .68rem; letter-spacing: .32em; }
+.logo-rund { justify-self: center; text-align: center; }
+.logo-rund { width: min(26rem, 100%); padding: 6%; margin: 0 auto; }
+.logo-rund img { display: block; width: 100%; height: auto; margin: 0; filter: drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
+footer .hirsch img.emblem-klein { width: 2rem; height: 2rem; border-radius: 50%; }
+@media (max-width: 820px) { .logo-rund { width: 11rem; padding: 0; margin: 0; justify-self: start; } }

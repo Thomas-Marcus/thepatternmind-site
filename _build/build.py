@@ -49,7 +49,7 @@ def header(active):
 <header class="topbar">
   <div class="container">
     <a class="brand" href="index.html" aria-label="THE PATTERN MIND, zur Startseite">
-      <img src="assets/img/signet-gold-128.png" alt="" width="128" height="77">
+      <img class="emblem-klein" src="assets/img/emblem-rund-96.png" alt="" width="96" height="96">
       <div><strong>THE PATTERN MIND</strong><span>PATTERN REVEALS GROWTH</span></div>
     </a>
     <nav class="haupt" aria-label="Hauptnavigation">
@@ -67,10 +67,8 @@ BEREICHE = """<div class="bereiche" aria-label="Bereiche">
 </div>"""
 
 def logo_block():
-    return """<div class="logo">
-      <img src="assets/img/signet-gold.png" alt="Goldener Hirsch mit vernetztem Geweih, Signet von THE PATTERN MIND" width="720" height="435">
-      <p class="wortmarke">THE PATTERN MIND</p>
-      <p class="leitclaim">PATTERN REVEALS GROWTH</p>
+    return """<div class="logo logo-rund">
+      <img src="assets/img/emblem-rund.webp" alt="Logo THE PATTERN MIND: goldener Hirschkopf mit vernetztem Geweih, Schriftzug THE PATTERN MIND und Claim Pattern reveals Growth" width="480" height="480">
     </div>"""
 
 KONTAKT = """<section class="kontakt" id="kontakt">
@@ -92,7 +90,7 @@ KONTAKT = """<section class="kontakt" id="kontakt">
 FOOTER = """</main>
 <footer>
   <div class="container">
-    <div class="hirsch"><img src="assets/img/signet-gold-128.png" alt="" width="128" height="77"><span>© 2026 Thomas Marcus Köhler · THE PATTERN MIND</span></div>
+    <div class="hirsch"><img class="emblem-klein" src="assets/img/emblem-rund-96.png" alt="" width="96" height="96"><span>© 2026 Thomas Marcus Köhler · THE PATTERN MIND</span></div>
     <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
