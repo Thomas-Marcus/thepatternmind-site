@@ -229,12 +229,15 @@ INDEX = f"""
     </div>
     <div class="probe" style="margin-top:3.5rem">
       <div>
-        <p class="rubrik">Software-Architektur · Prozessautomatisierung</p>
-        <h3 class="titel">ROBO · Workflow-Automatisierung</h3>
-        <p>Ein eigenes Softwareprojekt: ein mehrstufiger Dokumenten- und Freigabeprozess als Zustandsmodell mit definierten Phasen, Freigaben und Schutz produktiver Daten, umgesetzt in Google Apps Script und Google Sheets.</p>
+        <p class="rubrik">Requirements Engineering · Software-Architektur</p>
+        <h3 class="titel">ROBO · Von der Anforderung zur Abnahme</h3>
+        <p>Ein eigenes Softwareprojekt und zugleich mein Nachweis für Requirements Engineering: ein mehrstufiger Dokumenten- und Freigabeprozess, vom ersten Anforderungssatz über Spezifikation und Test bis zur Abnahme durchgezogen. Umgesetzt in Google Apps Script und Google Sheets.</p>
+        <p>Methodische Grundlage ist das Zertifikat Anforderungsanalyse (Ploenzke) aus dem Studium.</p>
       </div>
       <dl class="steps">
-        <dt>Vorgehen</dt><dd>Anforderungen formalisiert, Workflow als Zustandsautomat modelliert, getrennte Test- und Live-Umgebung, synthetische Testfälle und eine Vorabprüfung vor jeder Änderung am Produktivsystem.</dd>
+        <dt>Anforderungen</dt><dd>Eine schriftliche Definition of Done als verbindlicher Abnahmemaßstab. Funktionale Anforderungen je Stufe, dazu nicht-funktionale: höchstens drei Schritte bis zum fertigen Vorgang, höchstens drei Optionen je Entscheidung, Kostengrenzen je Vorgang, Schutz produktiver Daten.</dd>
+        <dt>Vorgehen</dt><dd>Stufenplan mit dokumentierten Entscheidungen, Workflow als Zustandsautomat modelliert, getrennte Test- und Live-Umgebung, synthetische Testfälle. Jede Stufe wird im Test abgenommen, bevor sie live geht.</dd>
+        <dt>Validierung</dt><dd>Anforderungen werden an der echten Nutzung gemessen und korrigiert: Eine bereits gebaute KI-Schnittstelle wurde zurückgenommen, weil sie Ergebnis und Kosten nicht verbesserte; eine zu sperrige Bedienung wurde auf Klickentscheidungen reduziert.</dd>
         <dt>Ergebnis</dt><dd>Statusführung, Priorisierung und Dokumentation; Schutzmechanismen verhindern, dass freigegebene Vorgänge unbeabsichtigt zurückgesetzt werden.</dd>
         <dt>KI-Prinzip · Gegenläufigkeit</dt><dd>Zwei unterschiedliche KI-Modelle arbeiten gegeneinander: Das eine entwirft, das andere prüft auf Fakten, Quellen und Widersprüche. Darüber liegt die feste Regelprüfung von ROBO. Das letzte Wort hat der Mensch; ohne persönliche Freigabe verlässt nichts das System.</dd>
         <dt>Zielbild</dt><dd>Vorgänge erfassen, vorbewerten und fertige Dokumente im Originaldesign erzeugen, in höchstens drei Schritten. Heute läuft die KI-Arbeit noch über einen bewussten manuellen Zwischenschritt; die direkte Anbindung folgt, sobald sie bessere Ergebnisse zu vertretbaren Kosten liefert. Langfristig entsteht daraus eine eigenständige Anwendung.</dd>
