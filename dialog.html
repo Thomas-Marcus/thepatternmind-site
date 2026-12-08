@@ -350,18 +350,18 @@
   @media (max-width: 820px) { .kontakt-foto { width: min(14rem, 60vw); } }
 
   /* ===== CI V1.9 · THE PATTERN DIALOG ===== */
-  :root, :root:root { --anthrazit:#000000; --graphite:#000000; --gold:#FFED9D; --gold-hell:#FFED9D; --tuerkis:#7EFFF2; --cyan:#7EFFF2; --blau:#7EFFF2;
-    --paper: transparent; --surface: rgba(255,255,255,.045); --ink:#FFFFFF; --muted: rgba(255,255,255,.72); --line: rgba(255,255,255,.16);
-    --gold-text:#FFED9D; --cyan-text:#7EFFF2; --blau-text:#7EFFF2; }
-  body { background: #000 linear-gradient(135deg,#000000 0%,#000000 45%,#003B23 100%) !important; color:#fff; font-family:"Avenir Next","Inter","Segoe UI",Arial,sans-serif; }
+  :root, :root:root { --anthrazit:#161A1D; --graphite:#111317; --gold:#C8A252; --gold-hell:#C8A252; --tuerkis:#7BDED4; --cyan:#7BDED4; --blau:#7BDED4;
+    --paper: transparent; --surface: rgba(255,255,255,.045); --ink:#F7F5F0; --muted: rgba(255,255,255,.72); --line: rgba(255,255,255,.16);
+    --gold-text:#C8A252; --cyan-text:#7BDED4; --blau-text:#7BDED4; }
+  body { background: #111317 linear-gradient(135deg,#111317 0%,#161A1D 45%,#1B4D3E 100%) !important; color:#F7F5F0; font-family:"Avenir Next","Inter","Segoe UI",Arial,sans-serif; }
   .hero, .dark, .kontakt, .notes, .risiken, section { background-color: transparent !important; background-image: none !important; }
-  .rubrik { color:#7EFFF2 !important; }
-  .topbar { background: rgba(0,0,0,.9) !important; border-bottom:1px solid rgba(255,237,157,.18) !important; }
-  .brand { color:#FFED9D !important; display:flex; align-items:center; gap:.8rem; }
-  .brand span { color: rgba(255,237,157,.75) !important; letter-spacing:.22em !important; font-size:.62rem !important; }
+  .rubrik { color:#7BDED4 !important; }
+  .topbar { background: rgba(14,17,23,.92) !important; border-bottom:1px solid rgba(200,162,82,.18) !important; }
+  .brand { color:#C8A252 !important; display:flex; align-items:center; gap:.8rem; }
+  .brand span { color: rgba(200,162,82,.75) !important; letter-spacing:.22em !important; font-size:.62rem !important; }
   nav.haupt a { text-decoration:none; color: rgba(255,255,255,.82); font-weight:600; padding-bottom:.3rem; border-bottom:3px solid transparent; }
-  nav.haupt a[aria-current] { border-color:#7EFFF2; color:#fff; }
-  nav.haupt a.m-energy:hover { border-color:#87F6FF; } nav.haupt a.m-finance:hover { border-color:#FFE571; } nav.haupt a.m-core:hover { border-color:#FFED9D; }
+  nav.haupt a[aria-current] { border-color:#7BDED4; color:#fff; }
+  nav.haupt a.m-energy:hover { border-color:#82D7EB; } nav.haupt a.m-finance:hover { border-color:#C8A252; } nav.haupt a.m-core:hover { border-color:#C8A252; }
   .card, .side, .fn, .kpi, .konsens { background: rgba(255,255,255,.045) !important; border-color: rgba(255,255,255,.16) !important; }
   h1, h2, h3 { color:#fff; }
   .wm::after { display:none !important; }
@@ -369,30 +369,30 @@
   /* ===== Kopfbereich DIALOG (CI V1.9) ===== */
   .dh { padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3rem, 7vw, 5rem); border-bottom: 1px solid rgba(255,255,255,.16); }
   .dh-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .dh-rubrik { font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: #7EFFF2; margin: 0 0 .9rem; }
-  .dh-balken { width: 2.8rem; height: 4px; background: #7EFFF2; margin: 0 0 1.4rem; }
-  .dh h1 { font-size: clamp(2.4rem, 5.8vw, 4.2rem); line-height: 1.04; margin: 0 0 1rem; letter-spacing: -0.02em; color: #fff; font-weight: 700; }
-  .dh-arch { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #7EFFF2; font-weight: 600; letter-spacing: .01em; margin: 0 0 1.6rem; }
+  .dh-rubrik { font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: #7BDED4; margin: 0 0 .9rem; }
+  .dh-balken { width: 2.8rem; height: 4px; background: #7BDED4; margin: 0 0 1.4rem; }
+  .dh h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.04; margin: 0 0 1rem; letter-spacing: -0.02em; color: #F7F5F0; font-weight: 700; }
+  .dh-arch { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #7BDED4; font-weight: 600; letter-spacing: .01em; margin: 0 0 1.6rem; }
   .dh-drei { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; list-style: none; padding: 0; margin: 0 0 1.8rem; font-weight: 700; letter-spacing: .04em; color: #fff; }
-  .dh-drei li:not(:last-child)::after { content: "→"; color: #7EFFF2; margin-left: .8rem; font-weight: 400; }
+  .dh-drei li:not(:last-child)::after { content: "→"; color: #7BDED4; margin-left: .8rem; font-weight: 400; }
   .dh-zustaende { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; list-style: none; padding: 0; margin: 0 0 2rem; }
-  .dh-zustaende li { border: 1px solid rgba(255,255,255,.16); border-top: 3px solid #7EFFF2; border-radius: 4px; padding: .8rem .9rem; background: rgba(255,255,255,.045); }
+  .dh-zustaende li { border: 1px solid rgba(255,255,255,.16); border-top: 3px solid #7BDED4; border-radius: 4px; padding: .8rem .9rem; background: rgba(255,255,255,.045); }
   .dh-zustaende strong { display: block; color: #fff; font-size: .98rem; margin-bottom: .2rem; }
   .dh-zustaende span { color: rgba(255,255,255,.72); font-size: .84rem; line-height: 1.4; display: block; }
   .dh-buttons { display: flex; flex-wrap: wrap; gap: .9rem; }
   .dh-btn { display: inline-block; letter-spacing: normal; line-height: 1.4; margin: 0; padding: .8rem 1.35rem; border-radius: 3px; font-weight: 700; text-decoration: none; font-size: .95rem; }
-  .dh-btn.dh-voll { background: #7EFFF2; color: #000; }
+  .dh-btn.dh-voll { background: #7BDED4; color: #111317; }
   .dh-btn.dh-linie { border: 1px solid rgba(255,255,255,.5); color: #fff; }
-  .dh-btn.dh-linie:hover { border-color: #7EFFF2; color: #7EFFF2; }
+  .dh-btn.dh-linie:hover { border-color: #7BDED4; color: #7BDED4; }
   .dh-logo { text-align: center; }
   .dh-logo img { width: min(22rem, 100%); margin: 0 auto; }
-  .dh-logo .wm1 { margin: 1rem 0 0; color: #FFED9D; font-weight: 700; letter-spacing: .12em; font-size: 1.05rem; }
-  .dh-logo .wm2 { margin: .3rem 0 0; color: rgba(255,237,157,.75); font-size: .72rem; letter-spacing: .3em; }
-  .dh-bereiche { border-top: 1px solid #fff; margin-top: 3rem; padding-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .dh-logo .wm1 { margin: 1rem 0 0; color: #C8A252; font-weight: 700; letter-spacing: .12em; font-size: 1.05rem; }
+  .dh-logo .wm2 { margin: .3rem 0 0; color: rgba(200,162,82,.75); font-size: .72rem; letter-spacing: .3em; }
+  .dh-bereiche { border-top: 1px solid rgba(247,245,240,.7); margin-top: 3rem; padding-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: flex-start; }
   .dh-bereiche a { text-decoration: none; color: #fff; font-weight: 700; font-size: .82rem; letter-spacing: .08em; display: inline-flex; flex-direction: column; gap: .5rem; }
   .dh-bereiche a::after { content: ""; width: 30px; height: 3px; background: var(--m); }
   .dh-bereiche a:hover { color: var(--m); }
-  .dh-bereiche .sep { width: 2px; height: 13px; background: #fff; margin: .15rem 1rem 0; }
+  .dh-bereiche .sep { width: 2px; height: 13px; background: rgba(247,245,240,.7); margin: .15rem 1rem 0; }
   @media (max-width: 900px) { .dh-zustaende { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 820px) { .dh-grid { grid-template-columns: 1fr; } .dh-logo { order: -1; text-align: left; } .dh-logo img { width: 12rem; margin: 0; } }
 </style>
@@ -441,9 +441,9 @@
       </div>
     </div>
     <div class="dh-bereiche" aria-label="Bereiche">
-      <a href="dialog.html" style="--m:#7EFFF2">THE PATTERN DIALOG</a><span class="sep" aria-hidden="true"></span>
-      <a href="energie.html" style="--m:#87F6FF">TPM ENERGY</a><span class="sep" aria-hidden="true"></span>
-      <a href="finance.html" style="--m:#FFE571">TPM FINANCE</a>
+      <a href="dialog.html" style="--m:#7BDED4">THE PATTERN DIALOG</a><span class="sep" aria-hidden="true"></span>
+      <a href="energie.html" style="--m:#82D7EB">TPM ENERGY</a><span class="sep" aria-hidden="true"></span>
+      <a href="finance.html" style="--m:#C8A252">TPM FINANCE</a>
     </div>
   </div>
 </section>

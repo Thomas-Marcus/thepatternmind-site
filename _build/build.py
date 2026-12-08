@@ -77,7 +77,7 @@ KONTAKT = """<section class="kontakt" id="kontakt">
   <div class="container">
     <p class="rubrik">Kontakt</p>
     <h2>Lassen Sie uns sprechen.</h2>
-    <p class="lead">Sie suchen jemanden für Business Development mit Daten- und KI-Kompetenz, als Teil Ihres Teams oder für ein konkretes Vorhaben? Dann freue ich mich auf Ihre Nachricht.</p>
+    <p class="lead">Sie suchen einen Datenanalysten, der Strategie und Commercial Growth zusammenbringt, als Teil Ihres Teams oder für ein konkretes Vorhaben? Dann freue ich mich auf Ihre Nachricht.</p>
     <a class="mail" href="mailto:thomas.koehler@thepatternmind.de">thomas.koehler@thepatternmind.de</a><br>
     <a class="tel" href="tel:+4915754203395">+49 157 54203395</a>
     <div class="profile">
@@ -110,12 +110,12 @@ INDEX = f"""
     <div class="grid">
       <div>
         <p class="rubrik">THE PATTERN MIND · Decision Intelligence</p>
-        <h1>Thomas Marcus Köhler</h1>
-        <p class="sub">Business Development und Strategic Partnerships, verbunden mit Datenanalyse und KI für Energie, Infrastruktur und Finanzdienstleistung.</p>
+        <h1 class="name">Thomas Marcus Köhler</h1>
+        <p class="sub">Datenanalyst und Decision Map Architect: Strategien und komplexe Business Use Cases, die Commercial Growth und messbaren ROI schaffen. Für Energie, Infrastruktur und Finanzdienstleistung.</p>
         <ul class="fakten" aria-label="Kurzprofil">
           <li>Dipl.-Betriebswirt (FH) · Zertifizierter Data Analyst, Schwerpunkt KI</li>
-          <li>Mehr als 25 Jahre Führung, Vertrieb, Projekt- und Prozessmanagement</li>
-          <li>Branchenerfahrung in Energie, Logistik und Finanzdienstleistung</li>
+          <li>Commercial Growth und ROI: vom Datenmuster zum gerechneten Business Case</li>
+          <li>Mehr als 25 Jahre Führung, Vertrieb, Strategie und Business Development</li>
         </ul>
         <div class="buttons">
           <a class="btn btn-voll" href="#arbeitsfelder">Arbeitsfelder ansehen</a>
@@ -159,7 +159,7 @@ INDEX = f"""
 <section id="profil">
   <div class="container">
     <p class="rubrik">02 / Profil</p>
-    <h2>Track Record: Führung, Vertrieb, Energie und Daten.</h2>
+    <h2>Track Record: Daten, Strategie und Wachstum.</h2>
     <ul class="kpis" aria-label="Track Record in Zahlen">
       <li class="kpi"><strong>25+ Jahre</strong><span>Führung, Vertrieb und Unternehmensgründung</span></li>
       <li class="kpi"><strong>18 Jahre</strong><span>Standortleitung bei MLP mit Budget- und Personalverantwortung</span></li>
@@ -168,13 +168,17 @@ INDEX = f"""
     </ul>
     <div class="profil-grid">
       <div>
-        <img src="assets/img/portrait-brille.webp" alt="Thomas Marcus Köhler mit Brille am Arbeitsplatz" width="560" height="700" loading="lazy">
+        <img class="foto-gross" src="assets/img/portrait-dunkel.webp" alt="Porträt von Thomas Marcus Köhler vor dunklem Hintergrund" width="640" height="800">
+        <div class="fotos-klein">
+          <img src="assets/img/portrait-brille.webp" alt="Thomas Marcus Köhler mit Brille am Arbeitsplatz" width="560" height="700">
+          <img src="assets/img/augustusplatz.webp" alt="Thomas Marcus Köhler am Abend auf dem Augustusplatz in Leipzig" width="640" height="640">
+        </div>
         <p class="zitat">Technologie beginnt mit einer Frage. Wertschöpfung beginnt mit dem Verständnis des Problems.</p>
       </div>
       <div>
-        <p>Als Diplom-Betriebswirt (FH) und zertifizierter Data Analyst mit Schwerpunkt Künstliche Intelligenz verbinde ich mehr als 25 Jahre Führung, Vertrieb und Unternehmensgründung mit Datenanalyse und KI: wirtschaftliche Potenziale sichtbar machen, in prüfbare Business Cases übersetzen und Entscheidungen mit Daten absichern.</p>
+        <p>Als Diplom-Betriebswirt (FH) und zertifizierter Data Analyst mit Schwerpunkt Künstliche Intelligenz verbinde ich Datenanalyse mit mehr als 25 Jahren Führung, Vertrieb und Unternehmensgründung. Meine Arbeit: Muster in Daten erkennen, daraus Strategien und komplexe Business Use Cases entwickeln, Entscheidungswege als Decision Maps strukturieren und so Commercial Growth und einen messbaren ROI schaffen.</p>
         <p>Das Thema Energie begleitet mich seit der Liberalisierung des Strommarkts Ende der 1990er-Jahre: zuerst in der Energiekostenberatung für Unternehmen, später in Photovoltaik und Projektentwicklung, heute in eigenständiger Systemanalyse des deutschen Stromsystems.</p>
-        <p>Unter THE PATTERN MIND sind meine eigenständigen Analysen zu Energie, Finanzdienstleistung, Infrastruktur und KI gebündelt. Mein Ziel ist eine Aufgabe in Senior Business Development oder Strategic Partnerships mit klarem Daten- und KI-Bezug, bevorzugt in Energie und Infrastruktur.</p>
+        <p>Unter THE PATTERN MIND sind meine eigenständigen Analysen zu Energie, Finanzdienstleistung, Infrastruktur und KI gebündelt. Mein Ziel ist eine Aufgabe, in der Datenanalyse, Strategie und Commercial Growth zusammenkommen: als Datenanalyst und Decision Map Architect oder in Senior Business Development, bevorzugt in Energie und Infrastruktur.</p>
         <ul class="stationen" aria-label="Stationen">
           <li><h3>THE PATTERN MIND · Eigenständiges Analyse-Portfolio</h3><p>System- und Datenanalysen zu Energie, Finanzdienstleistung, Infrastruktur und KI: Energiesystemanalyse mit offenen Daten in Python, Strategiepapiere sowie Konzepte für KI-gestützte Entscheidungs- und Prozessabläufe.</p></li>
           <li><h3>KLM Projektentwicklung / ENERPARC</h3><p>Projektentwicklung Photovoltaik-Freiflächen, Flächenscouting und Projektpipeline.</p></li>
@@ -311,13 +315,14 @@ ENERGIE = f"""
 
 <section id="erfahrung">
   <div class="container">
-    <p class="rubrik">03 / Praxis</p>
-    <h2>Energie aus drei Blickwinkeln.</h2>
+    <p class="rubrik">03 / Praxiserfahrung</p>
+    <h2>Meine Erfahrung in der Energiewirtschaft.</h2>
+    <p class="lead">Stationen aus meinem beruflichen Werdegang, auf denen meine Energie-Arbeiten aufbauen.</p>
     <ul class="liste">
-      <li><strong>Energiekostenberatung</strong><span>Energie- und Kostenoptimierung für Geschäftskunden seit der Strommarktliberalisierung, gemeinsam mit Spezialisten und Versorgern.</span></li>
-      <li><strong>Photovoltaik-Projektentwicklung</strong><span>Rund 120 ha Freiflächen im Raum Kabelsketal: Flächen im GIS ermittelt, Pachtverträge verhandelt und teils abgeschlossen.</span></li>
-      <li><strong>Dach-Photovoltaik</strong><span>Beratung von Privatkunden und Kenntnis der Preismodelle im Endkundenmarkt.</span></li>
-      <li><strong>Systemanalyse</strong><span>Offene Zeitreihen, Python, Modelle und Tests: Spitzenlast, Marktwerte, Speicher und Außenhandel.</span></li>
+      <li><strong>Silberhorn &amp; Köhler · Managing Consultant und Gesellschafter</strong><span>Energie- und Kostenoptimierung für Geschäftskunden seit der Strommarktliberalisierung Ende der 1990er-Jahre, gemeinsam mit Spezialisten und Versorgern.</span></li>
+      <li><strong>KLM Projektentwicklung · Photovoltaik-Freiflächen</strong><span>Rund 120 ha Flächen im Raum Kabelsketal: Flächen im GIS ermittelt, Pachtverträge verhandelt und teils abgeschlossen.</span></li>
+      <li><strong>Enpal · Dach-Photovoltaik</strong><span>Beratung von Privatkunden; dabei Einblick in die Preismodelle des Endkundenmarkts gewonnen.</span></li>
+      <li><strong>THE PATTERN MIND · Eigenständige Systemanalyse</strong><span>Offene Zeitreihen, Python, Modelle und Tests zu Spitzenlast, Marktwerten, Speichern und Außenhandel.</span></li>
     </ul>
   </div>
 </section>
@@ -372,13 +377,14 @@ FINANCE = f"""
 
 <section id="hintergrund">
   <div class="container">
-    <p class="rubrik">02 / Hintergrund</p>
-    <h2>Finanzen aus der Praxis.</h2>
+    <p class="rubrik">02 / Praxiserfahrung</p>
+    <h2>Meine Erfahrung in der Finanzbranche.</h2>
+    <p class="lead">Stationen aus meinem beruflichen Werdegang, auf denen meine Finance-Arbeiten aufbauen.</p>
     <ul class="liste">
       <li><strong>MLP Finanzberatung · 18 Jahre Standortleitung</strong><span>Führungs-, Budget- und Vertriebsverantwortung, mehr als 14 Berater ausgebildet, Teamumsatz im besten Jahr um 40 % gesteigert.</span></li>
-      <li><strong>Trust &amp; Competence · Finanzvorstand</strong><span>Gründungsmitglied eines bundesweiten Beraternetzwerks mit rund 40 Firmen, mehr als zwei Jahre Finanzverantwortung.</span></li>
-      <li><strong>Kostenmanagement</strong><span>Gemeinkosten- und Prozesskostenmanagement in mehr als 15 Kostenkategorien, bis hin zu Treasury.</span></li>
-      <li><strong>Datenanalyse</strong><span>SQL, Python, BI und KPI-Systeme: Business Cases rechnen, Annahmen offenlegen, Wirkung messbar machen.</span></li>
+      <li><strong>Trust &amp; Competence · Gründungsmitglied und Finanzvorstand</strong><span>Bundesweites Beraternetzwerk mit rund 40 Firmen, mehr als zwei Jahre Finanzverantwortung.</span></li>
+      <li><strong>Silberhorn &amp; Köhler · Managing Consultant und Gesellschafter</strong><span>Gemeinkosten- und Prozesskostenmanagement in mehr als 15 Kostenkategorien, bis hin zu Treasury.</span></li>
+      <li><strong>Masterschool · Zertifizierter Data Analyst, Schwerpunkt KI</strong><span>SQL, Python, BI und KPI-Analyse als Werkzeuge für nachvollziehbar gerechnete Business Cases.</span></li>
     </ul>
   </div>
 </section>
@@ -386,7 +392,7 @@ FINANCE = f"""
 
 PAGES = {
     "index.html": ("core", "Thomas Marcus Köhler · THE PATTERN MIND",
-                   "Thomas Marcus Köhler, Leipzig: Business Development und Strategic Partnerships mit Datenanalyse und KI für Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
+                   "Thomas Marcus Köhler, Leipzig: Datenanalyst und Decision Map Architect. Strategien und Business Use Cases für Commercial Growth und ROI in Energie, Infrastruktur und Finanzdienstleistung.", "", INDEX),
     "energie.html": ("energy", "TPM ENERGY · THE PATTERN MIND",
                      "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence von Thomas Marcus Köhler.", "energie.html", ENERGIE),
     "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
