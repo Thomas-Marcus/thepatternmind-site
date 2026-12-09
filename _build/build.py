@@ -34,7 +34,7 @@ def head(title, desc, canonical):
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261209-0945">
+<link rel="stylesheet" href="assets/tpm.css?v=20261209-1000">
 </head>
 """
 
@@ -138,7 +138,7 @@ FOOTER = """</main>
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
     if active == "core":
-        html = html.replace("assets/tpm.css?v=20261209-0945", "assets/tpm.css?v=20261209-finance-diagramm")
+        html = html.replace("assets/tpm.css?v=20261209-1000", "assets/tpm.css?v=20261209-finance-diagramm")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
@@ -181,6 +181,7 @@ INDEX = f"""
   <div class="methodik-rueckweg"><p>Bei Widerspruch zurück zur Einordnung</p></div>
 </div>
     <div class="projekt-grid">
+      <article class="projekt projekt-energy projekt-breit"><div class="projekt-text"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY · STRATEGIE</p><h3>Energy Pattern Intelligence</h3><p>Wie werden aus verstreuten Planungen von Kommunen, Netzbetreibern und Industrie prüfbare Infrastrukturentscheidungen?</p><ul class="stichworte"><li>Modellfall: 5 Mio. € koordiniertes Infrastrukturvolumen</li><li>Gestrichelte Linie: 60.000 € Pilotkosten für 12&#8209;Wochen&#8209;Pilot</li><li>Balken: vermiedene Kosten bei 0,5 %, 2 % und 5 %</li><li>Zahl über dem Balken: Nettoeffekt nach Pilotkosten</li><li>Break-even ab 1,2 % vermiedener Kosten</li></ul><a href="energie.html#strategiepapier">Zu TPM Energy · Strategiepapier</a></div><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/energy-pattern-intelligence.png" width="1278" height="684" loading="lazy" decoding="async" alt="Szenariorechnung Energy Pattern Intelligence bei 5 Millionen Euro Infrastrukturvolumen und 60.000 Euro Pilotkosten. Vorsichtig, 0,5 Prozent vermiedene Kosten: minus 35.000 Euro. Basis, 2 Prozent: plus 40.000 Euro. Optimistisch, 5 Prozent: plus 190.000 Euro. Break-even bei 1,2 Prozent. Ein negativer Fall ist ausdrücklich möglich. Erst der fachliche Abgleich macht aus einer Überlagerung eine Synergie."></button></article>
       <article class="projekt projekt-energy"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY</p><h3>Vom Mengenziel zur Systemfrage</h3><p>Eine Analyse des deutschen Stromsystems 2015–2025.</p><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/solar-marktwert-2019-2025.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Marktwert von Solarstrom in Prozent des durchschnittlichen Börsenpreises. 2019: 92,7 %. 2022: 94,4 %. 2025: 51,6 %."></button><a href="energie.html#systemanalyse">Zur Stromsystemanalyse</a></article>
       <article class="projekt projekt-finance"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/finance-umsatzmodell.png" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Jahresumsatz pro Berater. 90.000 Euro Ausgangsumsatz plus 27.000 Euro aus mehr Erstabschlüssen und 10.000 Euro aus Cross-Selling ergeben 127.000 Euro."></button><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
       <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/robo-anforderung-abnahme.png" width="1278" height="684" loading="lazy" decoding="async" alt="ROBO: von der Anforderung zur Abnahme in fünf Stufen. Anforderung mit der Definition of Done als Maßstab, Spezifikation mit Entscheidungen je Stufe, Test mit synthetischen Testfällen, Abnahme jeder Stufe im Test, Live erst nach Abnahme. Echte Nutzung misst und korrigiert die Anforderungen. Beispiel: Eine bereits gebaute KI-Schnittstelle wurde zurückgenommen, weil sie Ergebnis und Kosten nicht verbesserte."></button><a href="#robo">Zur Entwicklungsfallstudie</a></article>
@@ -347,7 +348,7 @@ ENERGIE = f"""
 
 <section id="strategie">
   <div class="container">
-    <div class="probe">
+    <div class="probe" id="strategiepapier">
       <div>
         <p class="rubrik">02 / Strategie · Energieinfrastruktur</p>
         <h3 class="titel">Energy Pattern Intelligence</h3>
