@@ -34,7 +34,7 @@ def head(title, desc, canonical):
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261209-0930">
+<link rel="stylesheet" href="assets/tpm.css?v=20261209-0935">
 </head>
 """
 
@@ -118,7 +118,7 @@ FOOTER = """</main>
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
     if active == "core":
-        html = html.replace("assets/tpm.css?v=20261209-0930", "assets/tpm.css?v=20261209-finance-diagramm")
+        html = html.replace("assets/tpm.css?v=20261209-0935", "assets/tpm.css?v=20261209-finance-diagramm")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)

@@ -526,4 +526,4 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 .p-core .methodik-schluss { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 .p-core .methodik-schluss p { max-width: 70ch; margin: 0 0 .65rem; }
 .p-core .methodik-schluss a { color: var(--dialog); text-underline-offset: .2em; }
-.p-core .methodik-schluss .dialog-link img { display: inline-block; width: 1.5rem; height: auto; vertical-align: -.1em; margin-inline-start: .5rem; }
+.p-core .methodik-schluss .dialog-link img { display: inline-block; width: 2.55rem; height: auto; vertical-align: -.35em; margin-inline-start: .5rem; }
