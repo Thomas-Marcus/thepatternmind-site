@@ -599,3 +599,8 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 .sk-projekt dd { margin: 0; color: #C9CED5; font-size: .95rem; line-height: 1.5; }
 .sk-weitere { margin: 1rem 0 .4rem; color: #C9CED5; }
 @media (max-width: 700px) { .sk-kopf { grid-template-columns: minmax(0, 1fr); } .sk-broschuere { max-width: 12rem; } .sk-projekt dl { grid-template-columns: minmax(0, 1fr); } }
+
+.p-core .teaser-streifen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.5rem; padding: .9rem 1.25rem; background: rgba(90,198,213,.07); border: 1px solid rgba(90,198,213,.25); border-left: 3px solid #5AC6D5; border-radius: 0; }
+.p-core .teaser-streifen p { margin: 0; }
+.p-core .teaser-streifen .rubrik { color: #5AC6D5; flex-basis: 100%; }
+.p-core .teaser-streifen .teaser-status { color: #A9AFB6; font-size: .92rem; }
