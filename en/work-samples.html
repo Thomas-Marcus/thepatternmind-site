@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work samples · THE PATTERN MIND</title>
+<meta name="description" content="Work samples from THE PATTERN MIND: ROBO and Operations Intelligence.">
+<meta name="author" content="Thomas Marcus Köhler">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thepatternmind.de/en/work-samples.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="THE PATTERN MIND">
+<meta property="og:url" content="https://thepatternmind.de/en/work-samples.html">
+<meta property="og:title" content="Work samples · THE PATTERN MIND">
+<meta property="og:description" content="Work samples from THE PATTERN MIND: ROBO and Operations Intelligence.">
+<meta property="og:image" content="https://thepatternmind.de/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/tpm.css?v=20261209-1230">
+<link rel="alternate" hreflang="de" href="https://thepatternmind.de/arbeitsproben.html">
+<link rel="alternate" hreflang="en" href="https://thepatternmind.de/en/work-samples.html">
+<link rel="alternate" hreflang="x-default" href="https://thepatternmind.de/arbeitsproben.html">
+<style>
+.topbar .lang-switch { white-space: nowrap; flex: 0 0 auto; font-size: .88rem; font-weight: 600; }
+.topbar .lang-switch a { color: inherit; text-decoration: none; }
+.topbar .lang-switch a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 1280px) { .topbar .container { flex-wrap: wrap; } .topbar .lang-switch { order: 1; margin-left: auto; } .topbar nav.haupt { order: 2; width: 100%; overflow-x: auto; } }
+</style>
+</head>
+<body class="p-arbeitsproben">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="THE PATTERN MIND, home page">
+      <img class="hirsch-klein" src="../assets/img/signet-gold-128.png" alt="" width="128" height="77">
+      <div><strong>THE PATTERN MIND</strong><span>PATTERN REVEALS GROWTH</span></div>
+    </a>
+    <nav class="haupt" aria-label="Main navigation">
+      <ul><li><a class="m-core" href="index.html">Home</a></li><li><a class="m-dialog" href="dialog.html">The Pattern Dialog</a></li><li><a class="m-energy" href="energy.html">TPM Energy</a></li><li><a class="m-finance" href="finance.html">TPM Finance</a></li><li><a class="m-core" href="work-samples.html" aria-current="page">Work samples</a></li><li><a href="index.html#profil">Profile</a></li><li><a href="#kontakt">Contact</a></li></ul>
+    </nav>
+    <div class="lang-switch" aria-label="Language"><a href="../arbeitsproben.html" lang="de" hreflang="de">DE</a> | <a href="work-samples.html" lang="en" hreflang="en" aria-current="page">EN</a></div>
+  </div>
+</header>
+<main id="inhalt">
+
+<section id="weitere" class="seite-oben">
+  <div class="container">
+    <p class="rubrik">Work samples in detail</p>
+    <h2>Processes, logistics, and software.</h2>
+    <div class="probe" id="operations-intelligence" style="margin-top:2rem">
+      <div>
+        <p class="rubrik">Logistics · Anonymized work sample</p>
+        <h3 class="titel">Operations Intelligence</h3>
+        <p>In delivery operations, friction often arises only at the stop: stopping points, access points, walking routes, or a plausible but incorrect destination. The concept of an address-context agent makes verified knowledge available before a vehicle sets off and incorporates drivers' new observations into the next round.</p>
+        <div class="links"><a class="pdf" href="../assets/downloads/Arbeitsprobe_Operations_Intelligence.pdf">Work sample (7 pages) (German)</a></div>
+      </div>
+      <dl class="steps">
+        <dt>Context</dt><dd>Practical knowledge of stopping points, courtyards, and entrances remains with individual drivers; formally correct addresses occasionally lead to the wrong location.</dd>
+        <dt>Approach</dt><dd>Field notes from an independent field study, derived patterns of causes, and the specification of a hybrid agent: rules and geodata verify the destination, AI structures drivers' notes, and a human decides in the event of conflict.</dd>
+        <dt>Results</dt><dd>Six functional requirements, API contracts for an MVP, a data protection and governance concept, a model calculation of time savings, and a pilot plan.</dd>
+      </dl>
+    </div>
+    <div class="probe" id="robo" style="margin-top:3.5rem">
+      <div>
+        <p class="rubrik">Requirements engineering · Software architecture</p>
+        <h3 class="titel">ROBO · From requirements to acceptance</h3>
+        <p>My own software project and evidence of my requirements engineering work: a multi-stage document and approval process carried through from the first statement of requirements to specification, testing, and acceptance. Implemented in Google Apps Script and Google Sheets.</p>
+        <p>The methodological foundation is the certificate in requirements analysis (Ploenzke) obtained during my degree.</p>
+        <div class="links"><a href="https://github.com/Thomas-Marcus/tpm-robo">ROBO on GitHub · Public project documentation</a></div>
+      </div>
+      <dl class="steps">
+        <dt>Requirements</dt><dd>A written Definition of Done as the binding acceptance benchmark. Functional requirements at each stage, together with non-functional requirements: no more than three steps to complete a case, no more than three options per decision, cost limits per case, and protection of production data.</dd>
+        <dt>Approach</dt><dd>Staged plan with documented decisions, workflow modelled as a state machine, separate test and live environments, and synthetic test cases. Each stage is accepted in testing before going live.</dd>
+        <dt>Validation</dt><dd>Requirements are measured against actual use and corrected: an AI interface already built was withdrawn because it did not improve outcomes or costs; an overly cumbersome interface was reduced to click-based decisions.</dd>
+        <dt>Results</dt><dd>Status management, prioritization, and documentation; safeguards prevent approved cases from being inadvertently reset.</dd>
+        <dt>AI principle · Opposing approaches</dt><dd>Two different AI models work against each other: one drafts, the other checks facts, sources, and contradictions. Above this sits ROBO's fixed rules-based review. The human has the final say; nothing leaves the system without personal approval.</dd>
+        <dt>Target state</dt><dd>Record cases, assess them preliminarily, and produce finished documents in the original design, in no more than three steps. At present, AI work is still handled through a deliberate manual intermediate step; direct integration will follow once it delivers better results at reasonable cost. In the longer term, this will become a standalone application.</dd>
+      </dl>
+      <figure class="robo-ablauf" aria-labelledby="robo-ablauf-titel">
+        <figcaption id="robo-ablauf-titel">ROBO · From draft to approval</figcaption>
+        <ol>
+          <li><strong>Draft</strong><span>An AI model produces the draft.</span></li>
+          <li><strong>Cross-check</strong><span>A second model checks facts, sources, and contradictions.</span></li>
+          <li><strong>Rules-based review</strong><span>ROBO checks against fixed rules.</span></li>
+          <li><strong>Approval</strong><span>The human decides whether the document leaves the system.</span></li>
+        </ol>
+        <p>AI work is currently integrated through a manual intermediate step.</p>
+        <p class="links"><a href="dialog.html#reiseentscheidung-titel"><img src="../assets/img/vorschau-dialog.png" alt="" width="112" height="50" style="vertical-align: middle; margin-inline-end: .65rem; max-width: 35%; height: auto; border: 1px solid #555b66; border-radius: .3rem">How cross-checking works · Example: willingness to travel</a></p>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="kontakt" id="kontakt">
+  <div class="container kontakt-grid">
+   <div>
+    <p class="rubrik">Contact</p>
+    <h2>Let's talk.</h2>
+    <p class="lead">Would you like to discuss processes, requirements engineering, or operations data? I look forward to the exchange.</p>
+    <a class="mail" href="mailto:thomas.koehler@thepatternmind.de">thomas.koehler@thepatternmind.de</a>
+    <div class="profile">
+      <a href="https://www.linkedin.com/in/thomasmarcuskoehler">LinkedIn</a>
+      <a href="https://orcid.org/0009-0006-1808-3141">ORCID</a>
+      <a href="https://github.com/Thomas-Marcus">GitHub</a>
+    </div>
+   </div>
+   <figure class="kontakt-foto"><img src="../assets/img/augustusplatz.webp" alt="Thomas Marcus Köhler on Augustusplatz in Leipzig in the evening" width="640" height="640"></figure>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="hirsch"><img class="hirsch-klein" src="../assets/img/signet-gold-128.png" alt="" width="128" height="77"><span>© 2026 Thomas Marcus Köhler · <span class="tpm-name">THE PATTERN MIND</span></span></div>
+    <nav aria-label="Legal"><a href="../impressum.html">Legal notice (German)</a><a href="../datenschutz.html">Privacy policy (German)</a></nav>
+  </div>
+</footer>
+<dialog id="grafik-gross" class="grafik-gross" aria-label="Enlarged chart">
+  <button type="button" class="grafik-schliessen" aria-label="Close">×</button>
+  <img src="" alt="">
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('grafik-gross');
+  if (!d || !d.showModal) return;
+  var bild = d.querySelector('img');
+  document.querySelectorAll('.projekt-diagramm').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var q = b.querySelector('img');
+      bild.src = q.currentSrc || q.src; bild.alt = q.alt;
+      d.showModal();
+    });
+  });
+  d.querySelector('.grafik-schliessen').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  document.querySelectorAll('[data-dialog]').forEach(function (b) {
+    var z = document.getElementById(b.getAttribute('data-dialog'));
+    if (!z) return;
+    b.addEventListener('click', function () { z.showModal(); });
+    z.querySelector('.grafik-schliessen').addEventListener('click', function () { z.close(); });
+    z.addEventListener('click', function (e) { if (e.target === z) z.close(); });
+  });
+})();
+</script>
+</body>
+</html>
