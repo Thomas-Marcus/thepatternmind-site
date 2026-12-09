@@ -461,3 +461,49 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
   }
   .methodik-rueckweg { display: block; }
 }
+
+/* Projektüberblick und Methodik auf der Startseite */
+.p-core .projekt-grid { gap: .75rem; }
+.p-core .projekt {
+  padding: clamp(.95rem, 2vw, 1.4rem);
+  background: #1d222a;
+  border: 1px solid #343943;
+  border-radius: .55rem;
+}
+.p-core .projekt h3 { font-size: clamp(1.1rem, 1.8vw, 1.4rem); }
+.p-core .projekt p { margin: .25rem 0 .65rem; }
+.p-core .projekt p:not(.rubrik),
+.p-core .projekt a { font-size: 1rem; line-height: 1.5; }
+.p-core .projekt p:not(.rubrik) { color: #c0c6ce; }
+.p-core .projekt .hirsch-klein { width: 1.5rem; }
+
+.p-core .methodik-bruecke {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.65rem, 3.5vw, 2.75rem) 0 0;
+  border: 0;
+  border-top: 1px solid #41454d;
+}
+.p-core .methodik-bruecke h3 { font-size: clamp(1.3rem, 2.4vw, 1.85rem); }
+.methodik-ablauf { margin-top: 1.5rem; }
+.methodik-ablauf li {
+  padding: .8rem 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid #555c67;
+  border-radius: 0;
+}
+.methodik-ablauf li strong,
+.methodik-ablauf li span {
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+.methodik-ablauf .methodik-pruefung,
+.methodik-ablauf .methodik-entscheidung { background: none; }
+.methodik-pruefung strong { color: var(--dialog); }
+.methodik-entscheidung strong { color: #dfbe74; }
+.methodik-rueckweg p { margin-top: .2rem; }
+@media (max-width: 860px) {
+  .methodik-ablauf { gap: .85rem; }
+  .methodik-ablauf li { padding: .65rem 0 .85rem; }
+}
