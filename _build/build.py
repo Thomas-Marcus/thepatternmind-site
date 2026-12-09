@@ -118,7 +118,7 @@ FOOTER = """</main>
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
     if active == "core":
-        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-robo-pfeile")
+        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-methodik")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
@@ -158,7 +158,16 @@ INDEX = f"""
     </div>
     <aside class="methodik-bruecke" aria-labelledby="methodik-titel">
   <h3 id="methodik-titel" class="projekt-marke"><img class="hirsch-klein" src="assets/img/signet-dialog-128.png" alt="" width="128" height="77">Eine Methodik. Unterschiedliche Anwendungsfelder.</h3>
-  <p>In allen vier Projekten werden Fakten, Hypothesen, Annahmen und Entscheidungsvorschläge getrennt. Das Prinzip <strong>51 % Mensch, 49 % KI</strong> beschreibt die Rollen bei der Gegenprüfung. KI hilft, Annahmen und Gegenargumente sichtbar zu machen. Die Entscheidung und die Verantwortung liegen beim Menschen.</p>
+  <ol class="methodik-ablauf">
+    <li><strong>Beobachten</strong><span>Daten, Prozesse und Feldnotizen</span></li>
+    <li><strong>Einordnen</strong><span>Fakten, Hypothesen und Annahmen trennen</span></li>
+    <li class="methodik-pruefung"><strong>Gegenprüfen</strong><span>Quellen, Widersprüche und Alternativen prüfen</span></li>
+    <li><strong>Entscheidungsvorschlag</strong><span>Handlungsoptionen und Begründung offenlegen</span></li>
+    <li class="methodik-entscheidung"><strong>Menschliche Entscheidung</strong><span>Abwägen, entscheiden und verantworten</span></li>
+  </ol>
+  <div class="methodik-rueckweg"><p>Bei Widerspruch zurück zur Einordnung</p></div>
+  <p><strong>51 % Mensch · 49 % KI</strong><br>Die KI hilft, Widersprüche und Alternativen sichtbar zu machen. Die Entscheidung und die Verantwortung liegen beim Menschen.</p>
+  <p><a href="dialog.html#reiseentscheidung-titel">Am Beispiel Reisebereitschaft nachvollziehen</a></p>
   <a href="dialog.html">THE PATTERN DIALOG · Methode und Field Notes</a>
 </aside>
   </div>
