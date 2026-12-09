@@ -565,3 +565,21 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 .p-core .stichworte li { margin: .15rem 0; }
 .p-core .stichworte li::marker { color: #5AC6D5; }
 @media (max-width: 860px) { .p-core .projekt-breit { grid-template-columns: minmax(0, 1fr); } }
+
+.kpi-link { padding: 0; transition: border-color .15s; }
+.kpi-link:hover, .kpi-link:focus-within { border-color: var(--gold); }
+.kpi-knopf { display: block; width: 100%; height: 100%; padding: 1.3rem 1.4rem; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.kpi-knopf:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.kpi .kpi-hinweis { margin-top: .55rem; font-size: .85rem; color: #CDAE78; text-decoration: underline; text-underline-offset: .2em; }
+.referenzen-dialog { width: min(52rem, 94vw); max-height: 92vh; padding: 0; overflow: visible; color: #EEECE7; background: #171D26; border: 1px solid #343943; border-radius: .6rem; }
+.referenzen-dialog::backdrop { background: rgba(8,10,14,.85); }
+.referenzen-inhalt { max-height: 92vh; overflow-y: auto; padding: clamp(1.25rem, 3vw, 2.25rem); }
+.referenzen-inhalt h2 { margin: .2rem 0 1rem; }
+.referenzliste { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .6rem; }
+.referenzliste li { padding: .7rem 1rem; background: #202630; border-top: 2px solid var(--gold); }
+.referenzliste strong, .referenzliste span { display: block; }
+.referenzliste span { color: #A9AFB6; font-size: .95rem; }
+.referenz-brief { margin: 0 0 1rem; }
+.referenz-brief img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+.referenz-brief figcaption { margin-top: .5rem; font-size: .85rem; color: #A9AFB6; }
+.referenzen-hinweis { margin: 0; color: #CDAE78; }

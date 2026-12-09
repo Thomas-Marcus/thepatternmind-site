@@ -35,7 +35,7 @@ def head(title, desc, canonical):
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261209-1015">
+<link rel="stylesheet" href="assets/tpm.css?v=20261209-1030">
 </head>
 """
 
@@ -131,6 +131,13 @@ FOOTER = """</main>
   });
   d.querySelector('.grafik-schliessen').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  document.querySelectorAll('[data-dialog]').forEach(function (b) {
+    var z = document.getElementById(b.getAttribute('data-dialog'));
+    if (!z) return;
+    b.addEventListener('click', function () { z.showModal(); });
+    z.querySelector('.grafik-schliessen').addEventListener('click', function () { z.close(); });
+    z.addEventListener('click', function (e) { if (e.target === z) z.close(); });
+  });
 })();
 </script>
 </body>
@@ -205,8 +212,26 @@ INDEX = f"""
       <li class="kpi"><strong>25+ Jahre</strong><span>Führung, Vertrieb und Unternehmensgründung</span></li>
       <li class="kpi"><strong>18 Jahre</strong><span>Standortleitung bei MLP mit Budget- und Personalverantwortung</span></li>
       <li class="kpi"><strong>+40 %</strong><span>Teamumsatz im besten Jahr gesteigert</span></li>
-      <li class="kpi"><strong>220.000 DM</strong><span>vom Kunden bestätigte jährliche Einsparung (Gondrom)</span></li>
+      <li class="kpi kpi-link"><button type="button" class="kpi-knopf" data-dialog="referenzen" aria-haspopup="dialog"><strong>220.000 DM</strong><span>vom Kunden bestätigte jährliche Einsparung (Gondrom)</span><span class="kpi-hinweis">Kundenreferenzen ansehen</span></button></li>
     </ul>
+    <dialog id="referenzen" class="referenzen-dialog" aria-labelledby="referenzen-titel">
+      <button type="button" class="grafik-schliessen" aria-label="Schließen">×</button>
+      <div class="referenzen-inhalt">
+        <p class="rubrik">Silberhorn &amp; Köhler · 1998–2003</p>
+        <h2 id="referenzen-titel">Kundenreferenzen</h2>
+        <ul class="referenzliste">
+          <li><strong>Gondrom GmbH &amp; Co. KG · Bindlach</strong><span>Gebäudereinigung und Stromversorgung für Firmensitz und 21 Filialen: über 220.000 DM Einsparung pro Jahr, schriftlich bestätigt</span></li>
+          <li><strong>KUKA Werkzeugbau Schwarzenberg GmbH</strong><span>Energiekosten: 215.900 DM wirtschaftlicher Vorteil pro Jahr</span></li>
+          <li><strong>Sächsische Staatsbäder GmbH · Bad Elster</strong><span>Stromlieferverträge: 139.227 DM Stromkostensenkung pro Jahr</span></li>
+          <li><strong>LAMILUX Heinrich Strunz GmbH &amp; Co. KG · Rehau</strong><span>Frachtkosten und Distributionslogistik, schriftliche Referenz</span></li>
+        </ul>
+        <figure class="referenz-brief">
+          <img src="assets/img/referenz-gondrom-2000.webp" width="1370" height="1810" loading="lazy" decoding="async" alt="Referenzschreiben der Gondrom GmbH &amp; Co. KG vom 28.02.2000 an Silberhorn &amp; Köhler: Durch die vorgeschlagenen und umgesetzten Maßnahmen zur Gebäudereinigung und Stromversorgung des Firmensitzes und der 21 Filialen wurden Einsparungen von über DM 220.000 pro Jahr erzielt, ohne Leistungsminderung.">
+          <figcaption>Referenzschreiben Gondrom vom 28.02.2000 · Unterschrift und Bankverbindung geschwärzt</figcaption>
+        </figure>
+        <p class="referenzen-hinweis">Weitere Referenzen und Erfolgsnachweise auf Anfrage.</p>
+      </div>
+    </dialog>
     <div class="profil-grid">
       <div>
         <img class="foto-gross" src="assets/img/portrait-dunkel.webp" alt="Porträt von Thomas Marcus Köhler vor dunklem Hintergrund" width="640" height="800">

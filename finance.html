@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261209-1015">
+<link rel="stylesheet" href="assets/tpm.css?v=20261209-1030">
 </head>
 <body class="p-finance">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -140,6 +140,13 @@
   });
   d.querySelector('.grafik-schliessen').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  document.querySelectorAll('[data-dialog]').forEach(function (b) {
+    var z = document.getElementById(b.getAttribute('data-dialog'));
+    if (!z) return;
+    b.addEventListener('click', function () { z.showModal(); });
+    z.querySelector('.grafik-schliessen').addEventListener('click', function () { z.close(); });
+    z.addEventListener('click', function (e) { if (e.target === z) z.close(); });
+  });
 })();
 </script>
 </body>
