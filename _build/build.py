@@ -151,7 +151,7 @@ INDEX = f"""
 <section id="projekte"><div class="container" id="arbeitsfelder">
     <h2>Ausgewählte Projekte</h2>
     <div class="projekt-grid">
-      <article class="projekt projekt-energy"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY</p><h3>Das deutsche Stromsystem 2015–2025</h3><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><a class="projekt-diagramm" href="energie.html#systemanalyse"><img src="assets/img/solar-marktwert-2019-2025.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Marktwert von Solarstrom in Prozent des durchschnittlichen Börsenpreises. 2019: 92,7 %. 2022: 94,4 %. 2025: 51,6 %. Zur Stromsystemanalyse."></a><a href="energie.html#systemanalyse">Zur Stromsystemanalyse</a></article>
+      <article class="projekt projekt-energy"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY</p><h3>Vom Mengenziel zur Systemfrage</h3><p>Eine Analyse des deutschen Stromsystems 2015–2025.</p><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><a class="projekt-diagramm" href="energie.html#systemanalyse"><img src="assets/img/solar-marktwert-2019-2025.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Marktwert von Solarstrom in Prozent des durchschnittlichen Börsenpreises. 2019: 92,7 %. 2022: 94,4 %. 2025: 51,6 %. Zur Stromsystemanalyse."></a><a href="energie.html#systemanalyse">Zur Stromsystemanalyse</a></article>
       <article class="projekt projekt-finance"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
       <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><a href="#robo">Zur Entwicklungsfallstudie</a></article>
       <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}Operations Intelligence</h3><p>Wie lässt sich Erfahrungswissen zu Haltepunkten, Zugängen und Laufwegen in der Zustellung für die nächste Tour nutzen?</p><p>Feldstudie · Systementwurf und Pilotplan</p><a href="#operations-intelligence">Zur Operations-Arbeitsprobe</a></article>
@@ -299,7 +299,8 @@ ENERGIE = f"""
     <div class="probe">
       <div>
         <p class="rubrik">01 / Systemanalyse · Offene Daten</p>
-        <h3 class="titel">Energiesystem Deutschland 2015–2025</h3>
+        <h3 class="titel">Vom Mengenziel zur Systemfrage</h3>
+        <p><strong>Kosten- und Systemwirkungen der deutschen Stromwende 2015–2025</strong></p>
         <p>Eine eigenständige Systemanalyse des deutschen Stromsystems auf Basis von rund 96.000 Stunden offener Daten der Bundesnetzagentur. Acht Modelle untersuchen Spitzenlast, Marktwerte, Speicher, Außenhandel und ein Szenario für 2030; 42 automatische Tests sichern die Ergebnisse ab.</p>
         <div class="links">
           <a href="https://zenodo.org/records/24341519">Studie · DOI (Zenodo)</a>
