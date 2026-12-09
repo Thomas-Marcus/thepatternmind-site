@@ -9,6 +9,7 @@ NAV = [
     ("dialog.html", "The Pattern Dialog", "m-dialog", "dialog"),
     ("energie.html", "TPM Energy", "m-energy", "energy"),
     ("finance.html", "TPM Finance", "m-finance", "finance"),
+    ("arbeitsproben.html", "Arbeitsproben", "m-core", "arbeitsproben"),
     ("index.html#profil", "Profil", "", "profil"),
     ("#kontakt", "Kontakt", "", "kontakt"),
 ]
@@ -34,7 +35,7 @@ def head(title, desc, canonical):
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261209-1000">
+<link rel="stylesheet" href="assets/tpm.css?v=20261209-1015">
 </head>
 """
 
@@ -81,6 +82,7 @@ HIRSCH_KLEIN = '<img class="hirsch-klein" src="assets/img/signet-gold-128.png" a
 EMBLEM_KLEIN = '<img class="emblem-klein" src="assets/img/emblem-rund-96.png" alt="" width="96" height="96">'
 
 KONTAKT_TEXTE = {
+    "arbeitsproben": "Sie möchten über Prozesse, Requirements Engineering oder Operations-Daten sprechen? Auf den Austausch freue ich mich.",
     "core": "Sie möchten sich über meine Analysen, Methoden oder mögliche gemeinsame Projekte austauschen? Ich freue mich auf Ihre Nachricht.",
     "energy": "Sie arbeiten an Flexibilität, Systemstabilität oder wirtschaftlichen Infrastrukturentscheidungen? Ich freue mich auf den fachlichen Austausch.",
     "finance": "Sie beschäftigen sich mit Beratungsqualität, evidenzbasierten Entscheidungen oder Prozessverbesserung in Finanzdienstleistungen? Lassen Sie uns über konkrete Fragestellungen sprechen.",
@@ -137,8 +139,6 @@ FOOTER = """</main>
 
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
-    if active == "core":
-        html = html.replace("assets/tpm.css?v=20261209-1000", "assets/tpm.css?v=20261209-finance-diagramm")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
@@ -184,8 +184,8 @@ INDEX = f"""
       <article class="projekt projekt-energy projekt-breit"><div class="projekt-text"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY · STRATEGIE</p><h3>Energy Pattern Intelligence</h3><p>Wie werden aus verstreuten Planungen von Kommunen, Netzbetreibern und Industrie prüfbare Infrastrukturentscheidungen?</p><ul class="stichworte"><li>Modellfall: 5 Mio. € koordiniertes Infrastrukturvolumen</li><li>Gestrichelte Linie: 60.000 € Pilotkosten für 12&#8209;Wochen&#8209;Pilot</li><li>Balken: vermiedene Kosten bei 0,5 %, 2 % und 5 %</li><li>Zahl über dem Balken: Nettoeffekt nach Pilotkosten</li><li>Break-even ab 1,2 % vermiedener Kosten</li></ul><a href="energie.html#strategiepapier">Zu TPM Energy · Strategiepapier</a></div><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/energy-pattern-intelligence.png" width="1278" height="684" loading="lazy" decoding="async" alt="Szenariorechnung Energy Pattern Intelligence bei 5 Millionen Euro Infrastrukturvolumen und 60.000 Euro Pilotkosten. Vorsichtig, 0,5 Prozent vermiedene Kosten: minus 35.000 Euro. Basis, 2 Prozent: plus 40.000 Euro. Optimistisch, 5 Prozent: plus 190.000 Euro. Break-even bei 1,2 Prozent. Ein negativer Fall ist ausdrücklich möglich. Erst der fachliche Abgleich macht aus einer Überlagerung eine Synergie."></button></article>
       <article class="projekt projekt-energy"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY</p><h3>Vom Mengenziel zur Systemfrage</h3><p>Eine Analyse des deutschen Stromsystems 2015–2025.</p><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/solar-marktwert-2019-2025.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Marktwert von Solarstrom in Prozent des durchschnittlichen Börsenpreises. 2019: 92,7 %. 2022: 94,4 %. 2025: 51,6 %."></button><a href="energie.html#systemanalyse">Zur Stromsystemanalyse</a></article>
       <article class="projekt projekt-finance"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/finance-umsatzmodell.png" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Jahresumsatz pro Berater. 90.000 Euro Ausgangsumsatz plus 27.000 Euro aus mehr Erstabschlüssen und 10.000 Euro aus Cross-Selling ergeben 127.000 Euro."></button><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
-      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/robo-anforderung-abnahme.png" width="1278" height="684" loading="lazy" decoding="async" alt="ROBO: von der Anforderung zur Abnahme in fünf Stufen. Anforderung mit der Definition of Done als Maßstab, Spezifikation mit Entscheidungen je Stufe, Test mit synthetischen Testfällen, Abnahme jeder Stufe im Test, Live erst nach Abnahme. Echte Nutzung misst und korrigiert die Anforderungen. Beispiel: Eine bereits gebaute KI-Schnittstelle wurde zurückgenommen, weil sie Ergebnis und Kosten nicht verbesserte."></button><a href="#robo">Zur Entwicklungsfallstudie</a></article>
-      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}Operations Intelligence</h3><p>Wie lässt sich Erfahrungswissen zu Haltepunkten, Zugängen und Laufwegen in der Zustellung für die nächste Tour nutzen?</p><p>Feldstudie · Systementwurf und Pilotplan</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/operations-nettoeffekt.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Nettoeffekt des Adresskontexts M03 pro Jahr. 118.610 Euro Lohnzeitwert plus 18.870 Euro Fahrzeugkosten, abzüglich 21.965 Euro Erfassungsaufwand und 40.000 Euro für Projekt und Betrieb, ergeben 75.515 Euro. Break-even bei 2,77 Prozent Problemstopps, das Modell rechnet mit 8 Prozent. Low-Code-Regelschicht trägt den Nettoeffekt. KI klassifiziert Fahrerhinweise und erkennt Dubletten."></button><a href="#operations-intelligence">Zur Operations-Arbeitsprobe</a></article>
+      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/robo-anforderung-abnahme.png" width="1278" height="684" loading="lazy" decoding="async" alt="ROBO: von der Anforderung zur Abnahme in fünf Stufen. Anforderung mit der Definition of Done als Maßstab, Spezifikation mit Entscheidungen je Stufe, Test mit synthetischen Testfällen, Abnahme jeder Stufe im Test, Live erst nach Abnahme. Echte Nutzung misst und korrigiert die Anforderungen. Beispiel: Eine bereits gebaute KI-Schnittstelle wurde zurückgenommen, weil sie Ergebnis und Kosten nicht verbesserte."></button><a href="arbeitsproben.html#robo">Zur Entwicklungsfallstudie</a></article>
+      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}Operations Intelligence</h3><p>Wie lässt sich Erfahrungswissen zu Haltepunkten, Zugängen und Laufwegen in der Zustellung für die nächste Tour nutzen?</p><p>Feldstudie · Systementwurf und Pilotplan</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/operations-nettoeffekt.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Nettoeffekt des Adresskontexts M03 pro Jahr. 118.610 Euro Lohnzeitwert plus 18.870 Euro Fahrzeugkosten, abzüglich 21.965 Euro Erfassungsaufwand und 40.000 Euro für Projekt und Betrieb, ergeben 75.515 Euro. Break-even bei 2,77 Prozent Problemstopps, das Modell rechnet mit 8 Prozent. Low-Code-Regelschicht trägt den Nettoeffekt. KI klassifiziert Fahrerhinweise und erkennt Dubletten."></button><a href="arbeitsproben.html#operations-intelligence">Zur Operations-Arbeitsprobe</a></article>
     </div>
     <div class="methodik-schluss">
   <p><strong>51 % Mensch · 49 % KI</strong><br>Die KI hilft, Widersprüche und Alternativen sichtbar zu machen. Die Entscheidung und die Verantwortung liegen beim Menschen.</p>
@@ -195,53 +195,7 @@ INDEX = f"""
 
   </div>
 </section>
-<section id="weitere">
-  <div class="container">
-    <p class="rubrik">Arbeitsproben im Detail</p>
-    <h2>Prozesse, Logistik und Software.</h2>
-    <div class="probe" id="operations-intelligence" style="margin-top:2rem">
-      <div>
-        <p class="rubrik">Logistik · Anonymisierte Arbeitsprobe</p>
-        <h3 class="titel">Operations Intelligence</h3>
-        <p>In der Zustellung entsteht Reibung oft erst am Stopp: Haltepunkte, Zugänge, Laufwege oder ein plausibler, aber falscher Zielort. Das Konzept eines Adresskontext-Agenten macht geprüftes Wissen verfügbar, bevor ein Fahrzeug losfährt, und lässt neue Beobachtungen der Fahrer in die nächste Tour einfließen.</p>
-        <div class="links"><a class="pdf" href="assets/downloads/Arbeitsprobe_Operations_Intelligence.pdf">Arbeitsprobe (7 Seiten)</a></div>
-      </div>
-      <dl class="steps">
-        <dt>Ausgangslage</dt><dd>Erfahrungswissen zu Haltepunkten, Innenhöfen und Eingängen bleibt bei einzelnen Fahrern; formal korrekte Adressen führen gelegentlich zum falschen Ort.</dd>
-        <dt>Vorgehen</dt><dd>Feldnotizen aus einer eigenständigen Feldstudie, abgeleitete Ursachenmuster und die Spezifikation eines hybriden Agenten: Regeln und Geodaten prüfen den Zielort, KI strukturiert Fahrerhinweise, bei Konflikten entscheidet ein Mensch.</dd>
-        <dt>Ergebnis</dt><dd>Sechs funktionale Anforderungen, API-Kontrakte für ein MVP, ein Datenschutz- und Governance-Konzept, eine Modellrechnung zum Zeitgewinn und ein Pilotplan.</dd>
-      </dl>
-    </div>
-    <div class="probe" id="robo" style="margin-top:3.5rem">
-      <div>
-        <p class="rubrik">Requirements Engineering · Software-Architektur</p>
-        <h3 class="titel">ROBO · Von der Anforderung zur Abnahme</h3>
-        <p>Ein eigenes Softwareprojekt und zugleich mein Nachweis für Requirements Engineering: ein mehrstufiger Dokumenten- und Freigabeprozess, vom ersten Anforderungssatz über Spezifikation und Test bis zur Abnahme durchgezogen. Umgesetzt in Google Apps Script und Google Sheets.</p>
-        <p>Methodische Grundlage ist das Zertifikat Anforderungsanalyse (Ploenzke) aus dem Studium.</p>
-        <div class="links"><a href="https://github.com/Thomas-Marcus/tpm-robo">ROBO auf GitHub · Öffentliche Projekt­dokumentation</a></div>
-      </div>
-      <dl class="steps">
-        <dt>Anforderungen</dt><dd>Eine schriftliche Definition of Done als verbindlicher Abnahmemaßstab. Funktionale Anforderungen je Stufe, dazu nicht-funktionale: höchstens drei Schritte bis zum fertigen Vorgang, höchstens drei Optionen je Entscheidung, Kostengrenzen je Vorgang, Schutz produktiver Daten.</dd>
-        <dt>Vorgehen</dt><dd>Stufenplan mit dokumentierten Entscheidungen, Workflow als Zustandsautomat modelliert, getrennte Test- und Live-Umgebung, synthetische Testfälle. Jede Stufe wird im Test abgenommen, bevor sie live geht.</dd>
-        <dt>Validierung</dt><dd>Anforderungen werden an der echten Nutzung gemessen und korrigiert: Eine bereits gebaute KI-Schnittstelle wurde zurückgenommen, weil sie Ergebnis und Kosten nicht verbesserte; eine zu sperrige Bedienung wurde auf Klickentscheidungen reduziert.</dd>
-        <dt>Ergebnis</dt><dd>Statusführung, Priorisierung und Dokumentation; Schutzmechanismen verhindern, dass freigegebene Vorgänge unbeabsichtigt zurückgesetzt werden.</dd>
-        <dt>KI-Prinzip · Gegenläufigkeit</dt><dd>Zwei unterschiedliche KI-Modelle arbeiten gegeneinander: Das eine entwirft, das andere prüft auf Fakten, Quellen und Widersprüche. Darüber liegt die feste Regelprüfung von ROBO. Das letzte Wort hat der Mensch; ohne persönliche Freigabe verlässt nichts das System.</dd>
-        <dt>Zielbild</dt><dd>Vorgänge erfassen, vorbewerten und fertige Dokumente im Originaldesign erzeugen, in höchstens drei Schritten. Heute läuft die KI-Arbeit noch über einen bewussten manuellen Zwischenschritt; die direkte Anbindung folgt, sobald sie bessere Ergebnisse zu vertretbaren Kosten liefert. Langfristig entsteht daraus eine eigenständige Anwendung.</dd>
-      </dl>
-      <figure class="robo-ablauf" aria-labelledby="robo-ablauf-titel">
-        <figcaption id="robo-ablauf-titel">ROBO · Vom Entwurf zur Freigabe</figcaption>
-        <ol>
-          <li><strong>Entwurf</strong><span>Ein KI-Modell erstellt den Entwurf.</span></li>
-          <li><strong>Gegenprüfung</strong><span>Ein zweites Modell prüft Fakten, Quellen und Widersprüche.</span></li>
-          <li><strong>Regelprüfung</strong><span>ROBO prüft nach festen Regeln.</span></li>
-          <li><strong>Freigabe</strong><span>Der Mensch entscheidet, ob das Dokument das System verlässt.</span></li>
-        </ol>
-        <p>Die KI-Arbeit ist derzeit über einen manuellen Zwischenschritt eingebunden.</p>
-        <p class="links"><a href="dialog.html#reiseentscheidung-titel"><img src="assets/img/vorschau-dialog.png" alt="" width="112" height="50" style="vertical-align: middle; margin-inline-end: .65rem; max-width: 35%; height: auto; border: 1px solid #555b66; border-radius: .3rem">Wie die Gegenprüfung funktioniert · Beispiel Reisebereitschaft</a></p>
-      </figure>
-    </div>
-  </div>
-</section>
+
 
 <section id="profil">
   <div class="container">
@@ -443,6 +397,56 @@ FINANCE = f"""
 </section>
 """
 
+ARBEITSPROBEN = f"""
+<section id="weitere" class="seite-oben">
+  <div class="container">
+    <p class="rubrik">Arbeitsproben im Detail</p>
+    <h2>Prozesse, Logistik und Software.</h2>
+    <div class="probe" id="operations-intelligence" style="margin-top:2rem">
+      <div>
+        <p class="rubrik">Logistik · Anonymisierte Arbeitsprobe</p>
+        <h3 class="titel">Operations Intelligence</h3>
+        <p>In der Zustellung entsteht Reibung oft erst am Stopp: Haltepunkte, Zugänge, Laufwege oder ein plausibler, aber falscher Zielort. Das Konzept eines Adresskontext-Agenten macht geprüftes Wissen verfügbar, bevor ein Fahrzeug losfährt, und lässt neue Beobachtungen der Fahrer in die nächste Tour einfließen.</p>
+        <div class="links"><a class="pdf" href="assets/downloads/Arbeitsprobe_Operations_Intelligence.pdf">Arbeitsprobe (7 Seiten)</a></div>
+      </div>
+      <dl class="steps">
+        <dt>Ausgangslage</dt><dd>Erfahrungswissen zu Haltepunkten, Innenhöfen und Eingängen bleibt bei einzelnen Fahrern; formal korrekte Adressen führen gelegentlich zum falschen Ort.</dd>
+        <dt>Vorgehen</dt><dd>Feldnotizen aus einer eigenständigen Feldstudie, abgeleitete Ursachenmuster und die Spezifikation eines hybriden Agenten: Regeln und Geodaten prüfen den Zielort, KI strukturiert Fahrerhinweise, bei Konflikten entscheidet ein Mensch.</dd>
+        <dt>Ergebnis</dt><dd>Sechs funktionale Anforderungen, API-Kontrakte für ein MVP, ein Datenschutz- und Governance-Konzept, eine Modellrechnung zum Zeitgewinn und ein Pilotplan.</dd>
+      </dl>
+    </div>
+    <div class="probe" id="robo" style="margin-top:3.5rem">
+      <div>
+        <p class="rubrik">Requirements Engineering · Software-Architektur</p>
+        <h3 class="titel">ROBO · Von der Anforderung zur Abnahme</h3>
+        <p>Ein eigenes Softwareprojekt und zugleich mein Nachweis für Requirements Engineering: ein mehrstufiger Dokumenten- und Freigabeprozess, vom ersten Anforderungssatz über Spezifikation und Test bis zur Abnahme durchgezogen. Umgesetzt in Google Apps Script und Google Sheets.</p>
+        <p>Methodische Grundlage ist das Zertifikat Anforderungsanalyse (Ploenzke) aus dem Studium.</p>
+        <div class="links"><a href="https://github.com/Thomas-Marcus/tpm-robo">ROBO auf GitHub · Öffentliche Projekt­dokumentation</a></div>
+      </div>
+      <dl class="steps">
+        <dt>Anforderungen</dt><dd>Eine schriftliche Definition of Done als verbindlicher Abnahmemaßstab. Funktionale Anforderungen je Stufe, dazu nicht-funktionale: höchstens drei Schritte bis zum fertigen Vorgang, höchstens drei Optionen je Entscheidung, Kostengrenzen je Vorgang, Schutz produktiver Daten.</dd>
+        <dt>Vorgehen</dt><dd>Stufenplan mit dokumentierten Entscheidungen, Workflow als Zustandsautomat modelliert, getrennte Test- und Live-Umgebung, synthetische Testfälle. Jede Stufe wird im Test abgenommen, bevor sie live geht.</dd>
+        <dt>Validierung</dt><dd>Anforderungen werden an der echten Nutzung gemessen und korrigiert: Eine bereits gebaute KI-Schnittstelle wurde zurückgenommen, weil sie Ergebnis und Kosten nicht verbesserte; eine zu sperrige Bedienung wurde auf Klickentscheidungen reduziert.</dd>
+        <dt>Ergebnis</dt><dd>Statusführung, Priorisierung und Dokumentation; Schutzmechanismen verhindern, dass freigegebene Vorgänge unbeabsichtigt zurückgesetzt werden.</dd>
+        <dt>KI-Prinzip · Gegenläufigkeit</dt><dd>Zwei unterschiedliche KI-Modelle arbeiten gegeneinander: Das eine entwirft, das andere prüft auf Fakten, Quellen und Widersprüche. Darüber liegt die feste Regelprüfung von ROBO. Das letzte Wort hat der Mensch; ohne persönliche Freigabe verlässt nichts das System.</dd>
+        <dt>Zielbild</dt><dd>Vorgänge erfassen, vorbewerten und fertige Dokumente im Originaldesign erzeugen, in höchstens drei Schritten. Heute läuft die KI-Arbeit noch über einen bewussten manuellen Zwischenschritt; die direkte Anbindung folgt, sobald sie bessere Ergebnisse zu vertretbaren Kosten liefert. Langfristig entsteht daraus eine eigenständige Anwendung.</dd>
+      </dl>
+      <figure class="robo-ablauf" aria-labelledby="robo-ablauf-titel">
+        <figcaption id="robo-ablauf-titel">ROBO · Vom Entwurf zur Freigabe</figcaption>
+        <ol>
+          <li><strong>Entwurf</strong><span>Ein KI-Modell erstellt den Entwurf.</span></li>
+          <li><strong>Gegenprüfung</strong><span>Ein zweites Modell prüft Fakten, Quellen und Widersprüche.</span></li>
+          <li><strong>Regelprüfung</strong><span>ROBO prüft nach festen Regeln.</span></li>
+          <li><strong>Freigabe</strong><span>Der Mensch entscheidet, ob das Dokument das System verlässt.</span></li>
+        </ol>
+        <p>Die KI-Arbeit ist derzeit über einen manuellen Zwischenschritt eingebunden.</p>
+        <p class="links"><a href="dialog.html#reiseentscheidung-titel"><img src="assets/img/vorschau-dialog.png" alt="" width="112" height="50" style="vertical-align: middle; margin-inline-end: .65rem; max-width: 35%; height: auto; border: 1px solid #555b66; border-radius: .3rem">Wie die Gegenprüfung funktioniert · Beispiel Reisebereitschaft</a></p>
+      </figure>
+    </div>
+  </div>
+</section>
+"""
+
 PAGES = {
     "index.html": ("core", "Thomas Marcus Köhler · THE PATTERN MIND",
                    "THE PATTERN MIND: unabhängige Forschung, Systemanalysen und Entwicklung nachvollziehbarer Entscheidungsprozesse für Energie, Infrastruktur und Finanzdienstleistungen von Thomas Marcus Köhler.", "", INDEX),
@@ -450,6 +454,7 @@ PAGES = {
                      "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence zur KI-gestützten Infrastrukturentwicklung (AI in Energy) von Thomas Marcus Köhler.", "energie.html", ENERGIE),
     "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
                      "TPM FINANCE: KI-gestütztes Decision Pattern Mapping in Financial Services (AI in Financial Services), eine anonymisierte Arbeitsprobe mit gerechnetem Business Case von Thomas Marcus Köhler.", "finance.html", FINANCE),
+    "arbeitsproben.html": ("arbeitsproben", "Arbeitsproben · THE PATTERN MIND", "Arbeitsproben von THE PATTERN MIND: ROBO und Operations Intelligence.", "arbeitsproben.html", ARBEITSPROBEN),
 }
 
 import sys as _sys
