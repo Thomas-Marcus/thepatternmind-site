@@ -508,10 +508,39 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
   .methodik-ablauf li { padding: .65rem 0 .85rem; }
 }
 
-.p-core .projekt a.projekt-diagramm {
+.p-core .projekt .projekt-diagramm {
+  display: block;
+  position: relative;
   width: min(100%, 25rem);
   margin: auto 0 .85rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: .4rem;
+  cursor: zoom-in;
 }
+.projekt-diagramm::after {
+  content: "Vergrößern";
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  padding: .15rem .5rem;
+  font-size: .75rem;
+  color: #EEECE7;
+  background: rgba(14,17,23,.85);
+  border: 1px solid var(--gold);
+  border-radius: .3rem;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.projekt-diagramm:hover::after, .projekt-diagramm:focus-visible::after { opacity: 1; }
+.projekt-diagramm:hover img { border-color: var(--gold); }
+.projekt-diagramm:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.grafik-gross { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; }
+.grafik-gross::backdrop { background: rgba(8,10,14,.85); }
+.grafik-gross img { display: block; width: min(96vw, 1278px); max-height: 90vh; object-fit: contain; border: 1px solid #38536d; border-radius: .5rem; }
+.grafik-schliessen { position: absolute; top: -.6rem; right: -.6rem; width: 2.4rem; height: 2.4rem; font-size: 1.5rem; line-height: 1; color: #EEECE7; background: #171D26; border: 1px solid var(--gold); border-radius: 50%; cursor: pointer; }
+.grafik-schliessen:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .p-core .projekt .projekt-diagramm + a { margin-top: 0; }
 .projekt-diagramm img {
   display: block;
@@ -527,3 +556,4 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 .p-core .methodik-schluss p { max-width: 70ch; margin: 0 0 .65rem; }
 .p-core .methodik-schluss a { color: var(--dialog); text-underline-offset: .2em; }
 .p-core .methodik-schluss .dialog-link img { display: inline-block; width: 2.55rem; height: auto; vertical-align: -.35em; margin-inline-start: .5rem; }
+@media (max-width: 700px) { .grafik-schliessen { top: .4rem; right: .4rem; } }

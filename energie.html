@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261209-0935">
+<link rel="stylesheet" href="assets/tpm.css?v=20261209-0945">
 </head>
 <body class="p-energy">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -145,5 +145,25 @@
     <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
+<dialog id="grafik-gross" class="grafik-gross" aria-label="Vergrößerte Grafik">
+  <button type="button" class="grafik-schliessen" aria-label="Schließen">×</button>
+  <img src="" alt="">
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('grafik-gross');
+  if (!d || !d.showModal) return;
+  var bild = d.querySelector('img');
+  document.querySelectorAll('.projekt-diagramm').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var q = b.querySelector('img');
+      bild.src = q.currentSrc || q.src; bild.alt = q.alt;
+      d.showModal();
+    });
+  });
+  d.querySelector('.grafik-schliessen').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
 </body>
 </html>

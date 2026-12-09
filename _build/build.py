@@ -34,7 +34,7 @@ def head(title, desc, canonical):
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261209-0935">
+<link rel="stylesheet" href="assets/tpm.css?v=20261209-0945">
 </head>
 """
 
@@ -111,6 +111,26 @@ FOOTER = """</main>
     <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
+<dialog id="grafik-gross" class="grafik-gross" aria-label="Vergrößerte Grafik">
+  <button type="button" class="grafik-schliessen" aria-label="Schließen">×</button>
+  <img src="" alt="">
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('grafik-gross');
+  if (!d || !d.showModal) return;
+  var bild = d.querySelector('img');
+  document.querySelectorAll('.projekt-diagramm').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var q = b.querySelector('img');
+      bild.src = q.currentSrc || q.src; bild.alt = q.alt;
+      d.showModal();
+    });
+  });
+  d.querySelector('.grafik-schliessen').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
 </body>
 </html>
 """
@@ -118,7 +138,7 @@ FOOTER = """</main>
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
     if active == "core":
-        html = html.replace("assets/tpm.css?v=20261209-0935", "assets/tpm.css?v=20261209-finance-diagramm")
+        html = html.replace("assets/tpm.css?v=20261209-0945", "assets/tpm.css?v=20261209-finance-diagramm")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
@@ -161,10 +181,10 @@ INDEX = f"""
   <div class="methodik-rueckweg"><p>Bei Widerspruch zurück zur Einordnung</p></div>
 </div>
     <div class="projekt-grid">
-      <article class="projekt projekt-energy"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY</p><h3>Vom Mengenziel zur Systemfrage</h3><p>Eine Analyse des deutschen Stromsystems 2015–2025.</p><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><a class="projekt-diagramm" href="energie.html#systemanalyse"><img src="assets/img/solar-marktwert-2019-2025.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Marktwert von Solarstrom in Prozent des durchschnittlichen Börsenpreises. 2019: 92,7 %. 2022: 94,4 %. 2025: 51,6 %. Zur Stromsystemanalyse."></a><a href="energie.html#systemanalyse">Zur Stromsystemanalyse</a></article>
-      <article class="projekt projekt-finance"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><a class="projekt-diagramm" href="finance.html#arbeitsprobe"><img src="assets/img/finance-umsatzmodell.png" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Jahresumsatz pro Berater. 90.000 Euro Ausgangsumsatz plus 27.000 Euro aus mehr Erstabschlüssen und 10.000 Euro aus Cross-Selling ergeben 127.000 Euro. Zur FINANCE-Arbeitsprobe."></a><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
-      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><a class="projekt-diagramm" href="#robo"><img src="assets/img/robo-anforderung-abnahme.png" width="1278" height="684" loading="lazy" decoding="async" alt="ROBO: von der Anforderung zur Abnahme in fünf Stufen. Anforderung mit der Definition of Done als Maßstab, Spezifikation mit Entscheidungen je Stufe, Test mit synthetischen Testfällen, Abnahme jeder Stufe im Test, Live erst nach Abnahme. Echte Nutzung misst und korrigiert die Anforderungen. Beispiel: Eine bereits gebaute KI-Schnittstelle wurde zurückgenommen, weil sie Ergebnis und Kosten nicht verbesserte. Zur Entwicklungsfallstudie."></a><a href="#robo">Zur Entwicklungsfallstudie</a></article>
-      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}Operations Intelligence</h3><p>Wie lässt sich Erfahrungswissen zu Haltepunkten, Zugängen und Laufwegen in der Zustellung für die nächste Tour nutzen?</p><p>Feldstudie · Systementwurf und Pilotplan</p><a class="projekt-diagramm" href="#operations-intelligence"><img src="assets/img/operations-nettoeffekt.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Nettoeffekt des Adresskontexts M03 pro Jahr. 118.610 Euro Lohnzeitwert plus 18.870 Euro Fahrzeugkosten, abzüglich 21.965 Euro Erfassungsaufwand und 40.000 Euro für Projekt und Betrieb, ergeben 75.515 Euro. Break-even bei 2,77 Prozent Problemstopps, das Modell rechnet mit 8 Prozent. Low-Code-Regelschicht trägt den Nettoeffekt. KI klassifiziert Fahrerhinweise und erkennt Dubletten. Zur Operations-Arbeitsprobe."></a><a href="#operations-intelligence">Zur Operations-Arbeitsprobe</a></article>
+      <article class="projekt projekt-energy"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY</p><h3>Vom Mengenziel zur Systemfrage</h3><p>Eine Analyse des deutschen Stromsystems 2015–2025.</p><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/solar-marktwert-2019-2025.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Marktwert von Solarstrom in Prozent des durchschnittlichen Börsenpreises. 2019: 92,7 %. 2022: 94,4 %. 2025: 51,6 %."></button><a href="energie.html#systemanalyse">Zur Stromsystemanalyse</a></article>
+      <article class="projekt projekt-finance"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/finance-umsatzmodell.png" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Jahresumsatz pro Berater. 90.000 Euro Ausgangsumsatz plus 27.000 Euro aus mehr Erstabschlüssen und 10.000 Euro aus Cross-Selling ergeben 127.000 Euro."></button><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
+      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/robo-anforderung-abnahme.png" width="1278" height="684" loading="lazy" decoding="async" alt="ROBO: von der Anforderung zur Abnahme in fünf Stufen. Anforderung mit der Definition of Done als Maßstab, Spezifikation mit Entscheidungen je Stufe, Test mit synthetischen Testfällen, Abnahme jeder Stufe im Test, Live erst nach Abnahme. Echte Nutzung misst und korrigiert die Anforderungen. Beispiel: Eine bereits gebaute KI-Schnittstelle wurde zurückgenommen, weil sie Ergebnis und Kosten nicht verbesserte."></button><a href="#robo">Zur Entwicklungsfallstudie</a></article>
+      <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}Operations Intelligence</h3><p>Wie lässt sich Erfahrungswissen zu Haltepunkten, Zugängen und Laufwegen in der Zustellung für die nächste Tour nutzen?</p><p>Feldstudie · Systementwurf und Pilotplan</p><button type="button" class="projekt-diagramm" aria-label="Grafik vergrößern"><img src="assets/img/operations-nettoeffekt.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Nettoeffekt des Adresskontexts M03 pro Jahr. 118.610 Euro Lohnzeitwert plus 18.870 Euro Fahrzeugkosten, abzüglich 21.965 Euro Erfassungsaufwand und 40.000 Euro für Projekt und Betrieb, ergeben 75.515 Euro. Break-even bei 2,77 Prozent Problemstopps, das Modell rechnet mit 8 Prozent. Low-Code-Regelschicht trägt den Nettoeffekt. KI klassifiziert Fahrerhinweise und erkennt Dubletten."></button><a href="#operations-intelligence">Zur Operations-Arbeitsprobe</a></article>
     </div>
     <div class="methodik-schluss">
   <p><strong>51 % Mensch · 49 % KI</strong><br>Die KI hilft, Widersprüche und Alternativen sichtbar zu machen. Die Entscheidung und die Verantwortung liegen beim Menschen.</p>
