@@ -520,3 +520,10 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
   border: 1px solid #38536d;
   border-radius: .4rem;
 }
+
+.p-core .methodik-oben { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); padding: 0; border-top: 0; }
+.p-core .methodik-oben h2 { margin: 0; }
+.p-core .methodik-schluss { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.p-core .methodik-schluss p { max-width: 70ch; margin: 0 0 .65rem; }
+.p-core .methodik-schluss a { color: var(--dialog); text-underline-offset: .2em; }
+.p-core .methodik-schluss .dialog-link img { display: inline-block; width: 1.5rem; height: auto; vertical-align: -.1em; margin-inline-start: .5rem; }
