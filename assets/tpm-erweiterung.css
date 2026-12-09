@@ -1,0 +1,72 @@
+/* THE PATTERN MIND · Erweiterung Konzept V2.1 (09.12.2026)
+   Nur Layout. Alle Farben stammen aus den bestehenden Variablen in tpm.css. */
+
+/* Eingang: Statement und Unterschrift */
+.statement { max-width: 36rem; margin-bottom: 1.6rem; }
+.statement p { font-size: 1.12rem; line-height: 1.55; color: #C9CCD0; margin: 0 0 .9rem; }
+.statement .signatur { margin-top: 1.4rem; }
+.signatur-name { display: block; font-style: italic; font-weight: 600; font-size: 1.45rem; color: var(--gold); letter-spacing: .01em; }
+.signatur-rolle { display: block; font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+
+/* Prüfkette in der Methodik */
+.pruefkette { margin-top: 2rem; }
+.pruefkette h3 { font-size: 1.05rem; margin-bottom: .9rem; }
+.pruefkette ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.pruefkette li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; position: relative; }
+.pruefkette li strong { display: block; margin-bottom: .3rem; }
+.pruefkette li span { color: var(--muted); font-size: .93rem; line-height: 1.45; }
+.pruefkette li:not(:last-child)::after { content: "→"; position: absolute; right: -.85rem; top: 50%; transform: translateY(-50%); color: var(--gold); }
+.pruefkette .pruefkette-freigabe { border-color: var(--gold); }
+@media (max-width: 900px) {
+  .pruefkette ol { grid-template-columns: 1fr; }
+  .pruefkette li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -1.05rem; transform: translateX(-50%); }
+}
+
+/* Menschen & Expertise im Profil */
+.team { margin-bottom: clamp(3rem, 7vw, 5rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); border-bottom: 1px solid var(--line); }
+.team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.person { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.3rem; }
+.person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }
+.person h3 { font-size: 1.25rem; margin-bottom: .2rem; }
+.person p { margin: 0 0 .6rem; }
+.person-kennzeile { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.person-rolle { color: var(--gold-hell); font-weight: 600; font-size: .95rem; }
+.person-abschluss { color: var(--muted); font-size: .92rem; }
+.person-schwerpunkte { list-style: none; padding: 0; margin: .4rem 0 .9rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.person-schwerpunkte li { font-size: .8rem; border: 1px solid var(--line); border-radius: 3px; padding: .15rem .5rem; color: var(--muted); }
+.person a { color: var(--gold-hell); font-size: .9rem; }
+.team-formel { text-align: center; margin: 2.2rem 0 0; }
+.team-formel strong { display: block; color: var(--gold); font-size: 1.15rem; }
+.team-formel span { display: block; color: var(--muted); font-size: .95rem; margin-top: .3rem; }
+.team-formel .team-claim { font-size: .72rem; letter-spacing: .3em; margin-top: .6rem; }
+@media (max-width: 1000px) { .team-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .person { grid-template-columns: 1fr; } .person img { max-width: 14rem; } }
+
+/* Energy-Seite: Forschung */
+.perspektiven { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.8rem 0 1.2rem; }
+.forschungsfeld { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem 1.2rem; margin-top: 1.2rem; max-width: 46rem; }
+.forschungsfeld .sym { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+.forschungsfeld p { color: var(--muted); }
+.team-link { margin-top: 1.4rem; }
+@media (max-width: 820px) { .perspektiven { grid-template-columns: 1fr; } }
+.pruefkette .pruefkette-optional { border-style: dashed; border-color: var(--dialog); }
+
+/* Probe: eigene Akzentfarbe für Mindo, abgeleitet vom Himbeerton ihres Oberteils, gedämpft für den dunklen Grund */
+:root { --mindo: #C2557F; }
+.pruefkette .pruefkette-mindo { border-color: var(--mindo); }
+.person-mindo { border-color: rgba(194,85,127,.55); }
+
+/* Navigation: keine Silbentrennung mitten im Wort bei mittleren Breiten */
+nav.haupt a { white-space: nowrap; }
+@media (max-width: 1180px) {
+  .topbar .container { flex-wrap: wrap; padding: .6rem 0; }
+  nav.haupt { width: 100%; overflow-x: auto; }
+  nav.haupt ul { gap: 1.1rem; padding-bottom: .3rem; }
+}
+.person-thomas { border-color: rgba(179,145,88,.55); }
+.person .person-mail { margin: 0 0 .5rem; }
+.person .person-mail a { color: var(--ink); font-size: .9rem; text-decoration: none; border-bottom: 1px solid var(--line); }
+
+/* Kontakt: E-Mail dezenter */
+.kontakt .mail { font-size: 1.1rem; font-weight: 500; color: var(--gold); border-bottom: 1px solid rgba(179,145,88,.4); }
+.kontakt .mail:hover { color: var(--gold-hell); }
