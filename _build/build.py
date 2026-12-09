@@ -118,7 +118,7 @@ FOOTER = """</main>
 def page(active, title, desc, canonical, body):
     html = head(title, desc, canonical) + header(active) + body + KONTAKT.format(kontakt_text=KONTAKT_TEXTE[active]) + FOOTER
     if active == "core":
-        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-solar-marktwert")
+        html = html.replace("assets/tpm.css?v=20261208-0220", "assets/tpm.css?v=20261209-finance-diagramm")
     if active != "core":  # vollständiges Logo nur auf der Startseite
         html = html.replace(EMBLEM_KLEIN, HIRSCH_KLEIN)
     if active == "energy":  # TPM ENERGY: Hirsch in der Energy-Farbe aus dem CI (Variante B)
@@ -152,7 +152,7 @@ INDEX = f"""
     <h2>Ausgewählte Projekte</h2>
     <div class="projekt-grid">
       <article class="projekt projekt-energy"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM ENERGY</p><h3>Vom Mengenziel zur Systemfrage</h3><p>Eine Analyse des deutschen Stromsystems 2015–2025.</p><p>Wie haben sich Spitzenresiduallast und Solar-Marktwert entwickelt, und was bedeuten die Strompreise für Großbatterien?</p><p>Preprint · offene Daten und Forschungssoftware</p><a class="projekt-diagramm" href="energie.html#systemanalyse"><img src="assets/img/solar-marktwert-2019-2025.png?v=2" width="1278" height="684" loading="lazy" decoding="async" alt="Marktwert von Solarstrom in Prozent des durchschnittlichen Börsenpreises. 2019: 92,7 %. 2022: 94,4 %. 2025: 51,6 %. Zur Stromsystemanalyse."></a><a href="energie.html#systemanalyse">Zur Stromsystemanalyse</a></article>
-      <article class="projekt projekt-finance"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
+      <article class="projekt projekt-finance"><p class="rubrik projekt-marke">{HIRSCH_KLEIN}TPM FINANCE</p><h3>Entscheidungen in der Finanzberatung</h3><p>Wie lassen sich wiederkehrende Entscheidungsmuster in der Beratung nachvollziehbar und überprüfbar machen?</p><p>Anonymisierte Arbeitsprobe · modellierter Business Case</p><a class="projekt-diagramm" href="finance.html#arbeitsprobe"><img src="assets/img/finance-umsatzmodell.png" width="1278" height="684" loading="lazy" decoding="async" alt="Modellrechnung zum Jahresumsatz pro Berater. 90.000 Euro Ausgangsumsatz plus 27.000 Euro aus mehr Erstabschlüssen und 10.000 Euro aus Cross-Selling ergeben 127.000 Euro. Zur FINANCE-Arbeitsprobe."></a><a href="finance.html#arbeitsprobe">Zur FINANCE-Arbeitsprobe</a></article>
       <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}ROBO</h3><p>Wie lassen sich Anforderungen, Tests und menschliche Freigaben in einem mehrstufigen Dokumentenprozess abbilden?</p><p>Umgesetzter Workflow · Prüf- und Freigabeschritte dokumentiert</p><a href="#robo">Zur Entwicklungsfallstudie</a></article>
       <article class="projekt"><h3 class="projekt-marke">{HIRSCH_KLEIN}Operations Intelligence</h3><p>Wie lässt sich Erfahrungswissen zu Haltepunkten, Zugängen und Laufwegen in der Zustellung für die nächste Tour nutzen?</p><p>Feldstudie · Systementwurf und Pilotplan</p><a href="#operations-intelligence">Zur Operations-Arbeitsprobe</a></article>
     </div>

@@ -510,8 +510,9 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 
 .p-core .projekt a.projekt-diagramm {
   width: min(100%, 25rem);
-  margin: .25rem 0 .85rem;
+  margin: auto 0 .85rem;
 }
+.p-core .projekt .projekt-diagramm + a { margin-top: 0; }
 .projekt-diagramm img {
   display: block;
   width: 100%;
