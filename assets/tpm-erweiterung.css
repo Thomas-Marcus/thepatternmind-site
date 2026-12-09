@@ -70,3 +70,9 @@ nav.haupt a { white-space: nowrap; }
 /* Kontakt: E-Mail dezenter */
 .kontakt .mail { font-size: 1.1rem; font-weight: 500; color: var(--gold); border-bottom: 1px solid rgba(179,145,88,.4); }
 .kontakt .mail:hover { color: var(--gold-hell); }
+
+/* Sprachumschalter DE | EN */
+.topbar .lang-switch { white-space: nowrap; flex: 0 0 auto; font-size: .88rem; font-weight: 600; }
+.topbar .lang-switch a { color: inherit; text-decoration: none; }
+.topbar .lang-switch a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 1280px) { .topbar .container { flex-wrap: wrap; } .topbar .lang-switch { order: 1; margin-left: auto; } .topbar nav.haupt { order: 2; width: 100%; overflow-x: auto; } }
