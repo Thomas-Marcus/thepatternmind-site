@@ -507,3 +507,15 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
   .methodik-ablauf { gap: .85rem; }
   .methodik-ablauf li { padding: .65rem 0 .85rem; }
 }
+
+.p-core .projekt a.projekt-diagramm {
+  width: min(100%, 25rem);
+  margin: .25rem 0 .85rem;
+}
+.projekt-diagramm img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #38536d;
+  border-radius: .4rem;
+}
