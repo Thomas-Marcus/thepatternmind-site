@@ -35,7 +35,7 @@ def head(title, desc, canonical):
 <meta property="og:image" content="https://thepatternmind.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/tpm.css?v=20261209-1030">
+<link rel="stylesheet" href="assets/tpm.css?v=20261209-1100">
 </head>
 """
 
@@ -221,7 +221,7 @@ INDEX = f"""
         <h2 id="referenzen-titel">Kundenreferenzen</h2>
         <ul class="referenzliste">
           <li><strong>Gondrom GmbH &amp; Co. KG · Bindlach</strong><span>Gebäudereinigung und Stromversorgung für Firmensitz und 21 Filialen: über 220.000 DM Einsparung pro Jahr, schriftlich bestätigt</span></li>
-          <li><strong>KUKA Werkzeugbau Schwarzenberg GmbH</strong><span>Energiekosten: 215.900 DM wirtschaftlicher Vorteil pro Jahr</span></li>
+          <li><strong>KUKA Werkzeugbau Schwarzenberg GmbH</strong><span>Energiekosten: 215.900 DM wirtschaftlicher Vorteil im Jahr 2001, davon rund 166.800 DM dauerhaft pro Jahr</span></li>
           <li><strong>Sächsische Staatsbäder GmbH · Bad Elster</strong><span>Stromlieferverträge: 139.227 DM Stromkostensenkung pro Jahr</span></li>
           <li><strong>LAMILUX Heinrich Strunz GmbH &amp; Co. KG · Rehau</strong><span>Frachtkosten und Distributionslogistik, schriftliche Referenz</span></li>
         </ul>
@@ -352,11 +352,64 @@ ENERGIE = f"""
     <p class="rubrik">03 / Praxiserfahrung</p>
     <h2>Energieberatung und Photovoltaik-Projektentwicklung</h2>
     <ul class="liste">
-      <li><strong>Silberhorn &amp; Köhler · Energiekostenberatung für Unternehmen</strong><span>Akquise und Beratung von Unternehmenskunden; Energie- und Kostenoptimierung mit Partnern unter Einbeziehung von Energieversorgern für Unternehmen, Kliniken und staatliche Einrichtungen.</span></li>
-      <li><strong>KLM Projektentwicklung · Flächensicherung für Freiflächen-PV</strong><span>Mit GIS mehr als 120 Hektar potenzielle Flächen für Freiflächen-PV im Raum Kabelsketal identifiziert. Die technische und wirtschaftliche Machbarkeit einschließlich der Netzanbindung geprüft. Pachtverträge mit Eigentümern verhandelt.</span></li>
-      <li><strong>Enpal · Energy Solutions Consultant (02/2022–09/2023)</strong><span>Über 400 Interessenten beraten, Bedarf und Wirtschaftlichkeit strukturiert analysiert und kundengerechte PV- und Energielösungen entwickelt. Umsetzungsquote über 30 Prozent.</span></li>
+      <li><strong>Silberhorn &amp; Köhler · Energiekostenberatung für Unternehmen</strong><span>Akquise und Beratung von Unternehmenskunden; Energie- und Kostenoptimierung mit Partnern unter Einbeziehung von Energieversorgern für Unternehmen, Kliniken und staatliche Einrichtungen.</span><button type="button" class="liste-link" data-dialog="sk-projekte" aria-haspopup="dialog">Projektbeispiele ansehen</button></li>
+      <li><strong>KLM Projektentwicklung · Flächensicherung für Freiflächen-PV</strong><span>Mit GIS mehr als 120 Hektar potenzielle Flächen für Freiflächen-PV im Saalekreis und im Burgenlandkreis identifiziert. Die technische und wirtschaftliche Machbarkeit einschließlich der Netzanbindung geprüft. Pachtverträge mit Eigentümern verhandelt.</span></li>
+      <li><strong>Enpal · Energy Solutions Consultant (2022–2023)</strong><span>Über 400 Interessenten beraten, Bedarf und Wirtschaftlichkeit strukturiert analysiert und kundengerechte PV- und Energielösungen entwickelt. Umsetzungsquote über 30 Prozent.</span></li>
     </ul>
   </div>
+
+<dialog id="sk-projekte" class="referenzen-dialog sk-dialog" aria-labelledby="sk-titel">
+  <button type="button" class="grafik-schliessen" aria-label="Schließen">×</button>
+  <div class="referenzen-inhalt">
+    <div class="sk-kopf">
+      <img class="sk-broschuere" src="assets/img/silberhorn-koehler-broschuere.webp" width="959" height="1354" loading="lazy" decoding="async" alt="Titelseite der Firmenbroschüre von Silberhorn &amp; Köhler, Gesellschaft für Kostenmanagement mbH, mit einem modernen Bürogebäude">
+      <div>
+        <p class="rubrik">Silberhorn &amp; Köhler · 1998–2003</p>
+        <h2 id="sk-titel">Projektbeispiele</h2>
+        <p>Gesellschaft für Kostenmanagement mbH in Hof, gegründet im Oktober 1998. Geschäftsführung: Robert Silberhorn und Thomas Köhler. Schwerpunkt waren Sach- und Dienstleistungskosten von Unternehmen und Verwaltungen, von Energie über Logistik bis Gebäudereinigung. 1999 gehörte Thomas Köhler zu den Initiatoren und Gründungsmitgliedern des bundesweiten Beraternetzwerks Trust &amp; Competence und war mehr als zwei Jahre dessen Finanzvorstand. Technische Analysen und Messungen entstanden überwiegend mit Fachpartnern aus diesem Netzwerk.</p>
+        <p class="sk-vorgehen">Vorgehen in jedem Mandat: Ist-Analyse der Verträge und Abrechnungen → Handlungsalternativen → Verhandlung und Umsetzung → Soll-Ist-Vergleich.</p>
+      </div>
+    </div>
+    <article class="sk-projekt">
+      <p class="rubrik">Energie · 2000–2001</p>
+      <h3>KUKA Werkzeugbau Schwarzenberg</h3>
+      <dl>
+        <dt>Ausgangslage</dt><dd>Werkzeugbau mit rund 550 Beschäftigten. Energiekosten 1999 rund 1,22 Mio. DM, davon drei Viertel für Strom.</dd>
+        <dt>Vorgehen</dt><dd>Verträge und Monatsabrechnungen ausgewertet, Kurzanalyse erstellt. Strommischpreis mit den Stadtwerken in mehreren Verhandlungsrunden von 12,53 auf 10,66 Pf/kWh gesenkt, dazu 2 % Bündelungsrabatt auf Strom, Gas und Dampf und Rückwirkung ab 01.07.2000. Wärmeversorgung anhand taggenauer Gasverbräuche und einer Energiekennlinie analysiert: Der neue zweite Kessel wurde verriegelt statt zusätzlich beim Versorger angemeldet.</dd>
+        <dt>Ergebnis</dt><dd>215.900 DM wirtschaftlicher Vorteil im Jahr 2001, das sind 17,6 % der Energiekosten von 1999. Davon rund 166.800 DM dauerhaft pro Jahr aus niedrigeren Tarifen und vermiedenen Leistungskosten, dazu 49.200 DM Rückvergütung für das zweite Halbjahr 2000.</dd>
+      </dl>
+    </article>
+    <article class="sk-projekt">
+      <p class="rubrik">Energie · 1999</p>
+      <h3>Sächsische Staatsbäder · Bad Elster</h3>
+      <dl>
+        <dt>Ausgangslage</dt><dd>Kur- und Badebetrieb mit mehreren Abnahmestellen in Bad Elster und Bad Brambach. Stromverbrauch rund 1,78 Mio. kWh, Stromkosten 394.449 DM, im Schnitt 22 Pf/kWh.</dd>
+        <dt>Vorgehen</dt><dd>Abnahmestellen gebündelt und Kündigungsfristen geprüft. Angebot des Versorgers envia mit einem Wettbewerbsangebot der Volkswagen Kraftwerk GmbH verglichen und auf gleiche Laufzeit umgerechnet. Zwei Nachverhandlungen mit envia.</dd>
+        <dt>Ergebnis</dt><dd>35 % niedrigere Stromkosten, im Schnitt 14 Pf/kWh: 139.227 DM pro Jahr. Dazu 12.202 DM einmalige Rückvergütung für das Badehaus.</dd>
+      </dl>
+    </article>
+    <article class="sk-projekt">
+      <p class="rubrik">Gebäudereinigung und Energie · bis 2000</p>
+      <h3>Gondrom · Bindlach</h3>
+      <dl>
+        <dt>Ausgangslage</dt><dd>Buchhandelskette mit Firmensitz in Bindlach und 21 Filialen.</dd>
+        <dt>Vorgehen</dt><dd>Kosten für Gebäudereinigung und Stromversorgung von Firmensitz und Filialen analysiert, Maßnahmen vorgeschlagen und in enger Abstimmung mit Gondrom umgesetzt.</dd>
+        <dt>Ergebnis</dt><dd>Über 220.000 DM Einsparung pro Jahr ohne Leistungsminderung, vom Kunden schriftlich bestätigt.</dd>
+      </dl>
+    </article>
+    <article class="sk-projekt">
+      <p class="rubrik">Energie · 2001</p>
+      <h3>Drews-Meerane GmbH · Textilveredelung</h3>
+      <dl>
+        <dt>Ausgangslage</dt><dd>Textilveredler mit rund 160 Beschäftigten, jährlich rund 7,9 Mio. kWh Strom und rund 50 Mio. kWh Erdgas. Wärme über zwei Dampfkessel und ein weit verzweigtes Dampfnetz.</dd>
+        <dt>Vorgehen</dt><dd>Ist-Analyse für Strom und Erdgas, Angebote mehrerer Versorger eingeholt. Befund: Die Strompreise waren bereits marktgerecht, eine Einsparung wurde deshalb nicht behauptet. Nach einer Betriebsbegehung ein Energiekonzept entwickelt: Lastgangmessungen mit eigenen Messgeräten, Dampfnetz und Kessel, Abwärmenutzung, elektrisches Lastmanagement und Druckluft.</dd>
+        <dt>Ergebnis</dt><dd>Auftrag zur Optimierung der Energieversorgung im Dezember 2001 mit einem Volumen von 70.000 DM, Projektstart mit Werksbegehung und Messungen.</dd>
+      </dl>
+    </article>
+    <p class="sk-weitere">Weitere Referenzkunden: LAMILUX, MAN Plamag, WERTBAU, DRONCO und Klinikum Coburg.</p>
+    <p class="referenzen-hinweis">Historische Projekte von Silberhorn &amp; Köhler. Weitere Unterlagen auf Anfrage.</p>
+  </div>
+</dialog>
 </section>
 """
 

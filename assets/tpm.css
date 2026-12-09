@@ -583,3 +583,19 @@ html { scroll-padding-top: 4.3125rem; } /* = 69 px Kopfzeile am Desktop */
 .referenz-brief img { display: block; width: 100%; height: auto; border-radius: .35rem; }
 .referenz-brief figcaption { margin-top: .5rem; font-size: .85rem; color: #A9AFB6; }
 .referenzen-hinweis { margin: 0; color: #CDAE78; }
+
+.liste-link { display: inline-block; margin-top: .6rem; padding: 0; font: inherit; font-size: .95rem; color: var(--accent); background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.liste-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sk-dialog { width: min(60rem, 94vw); }
+.sk-kopf { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; margin-bottom: 1.5rem; }
+.sk-broschuere { width: 100%; height: auto; border-radius: .3rem; }
+.sk-kopf p { color: #C9CED5; }
+.sk-vorgehen { padding: .7rem 1rem; background: #202630; border-left: 2px solid var(--gold); color: #EEECE7 !important; }
+.sk-projekt { padding: 1rem 1.1rem; margin-bottom: .75rem; background: #202630; border-top: 2px solid var(--gold); }
+.sk-projekt h3 { margin: .15rem 0 .6rem; }
+.sk-projekt .rubrik { margin: 0; }
+.sk-projekt dl { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .35rem 1rem; margin: 0; }
+.sk-projekt dt { color: #CDAE78; font-weight: 600; font-size: .9rem; }
+.sk-projekt dd { margin: 0; color: #C9CED5; font-size: .95rem; line-height: 1.5; }
+.sk-weitere { margin: 1rem 0 .4rem; color: #C9CED5; }
+@media (max-width: 700px) { .sk-kopf { grid-template-columns: minmax(0, 1fr); } .sk-broschuere { max-width: 12rem; } .sk-projekt dl { grid-template-columns: minmax(0, 1fr); } }
