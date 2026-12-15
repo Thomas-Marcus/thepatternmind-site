@@ -36,6 +36,7 @@ def head(title, desc, canonical):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/tpm.css?v=20261209-1230">
+<script src="assets/stats.js" defer></script>
 </head>
 """
 
