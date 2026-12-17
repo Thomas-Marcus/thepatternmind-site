@@ -529,7 +529,7 @@ ARBEITSPROBEN = f"""
 
 PAGES = {
     "index.html": ("core", "Thomas Marcus Köhler · THE PATTERN MIND",
-                   "THE PATTERN MIND: unabhängige Forschung, Systemanalysen und Entwicklung nachvollziehbarer Entscheidungsprozesse für Energie, Infrastruktur und Finanzdienstleistungen von Thomas Marcus Köhler.", "", INDEX),
+                   "THE PATTERN MIND von Thomas Marcus Köhler: Systemanalysen, Business Cases und Entscheidungsarchitektur für Energie, Infrastruktur und Finanzdienstleistungen mit Daten und KI.", "", INDEX),
     "energie.html": ("energy", "TPM ENERGY · THE PATTERN MIND",
                      "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence zur KI-gestützten Infrastrukturentwicklung (AI in Energy) von Thomas Marcus Köhler.", "energie.html", ENERGIE),
     "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
