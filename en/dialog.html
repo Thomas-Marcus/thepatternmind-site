@@ -801,9 +801,124 @@
   @media (max-width: 820px) { .belege { grid-template-columns: 1fr; } }
 </style>
 
+
+<style>
+  .tpm-di .tpm-di-map { display:grid; gap:1rem; margin:0 0 2.5rem; padding:1.5rem; background:var(--tpm-card);
+             border:1px solid var(--tpm-line); border-radius:10px; }
+  .tpm-di .di-lead, .tpm-di .di-mem { text-align:center; }
+  .tpm-di .di-lead { border:1px solid #B39158; border-radius:10px; padding:.9rem 1rem; color:#F2F2F2; font-weight:600;
+             letter-spacing:.08em; text-transform:uppercase; font-size:.9rem; }
+  .tpm-di .di-lead span, .tpm-di .di-card span, .tpm-di .di-mem span { display:block; font-weight:400; letter-spacing:0;
+             text-transform:none; color:var(--tpm-muted); font-size:.9rem; margin-top:.25rem; }
+  .tpm-di .di-row { display:grid; gap:1rem; }
+  .tpm-di .di-ki { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .tpm-di .di-human { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tpm-di .di-card { border:1px solid var(--tpm-line); border-top:3px solid var(--tpm-teal); border-radius:10px;
+             padding:.9rem 1rem; text-align:center; color:#F2F2F2; font-weight:600; }
+  .tpm-di .di-human .di-card { border-top-color:#B39158; }
+  .tpm-di .di-mem { justify-self:center; width:min(100%,22rem); border:2px solid #B39158; border-radius:999px;
+             padding:1.1rem 1.4rem; color:#F2F2F2; font-weight:600; }
+  .tpm-di .di-mem small { display:block; color:#B39158; letter-spacing:.16em; font-size:.72rem; font-weight:600; }
+  .tpm-di .di-caption { font-size:.85rem; color:var(--tpm-muted); text-align:center; margin:.25rem 0 0; }
+  .tpm-di figure.di-bild figcaption { font-size:.9rem; color:var(--tpm-muted); margin-top:.6rem; }
+  .tpm-di ol.di-grenzen { padding-left:1.3rem; line-height:1.7; margin:0 0 1rem; }
+  .tpm-di ol.di-grenzen li { margin-bottom:.5rem; }
+  .tpm-di ol.di-grenzen li::marker { color:var(--tpm-teal); font-weight:600; }
+  .tpm-di .tpm-states strong em { font-style:normal; color:var(--tpm-teal); margin-right:.35rem; }
+  .tpm-di .tpm-example p { margin:0 0 .6rem; }
+  .tpm-di .tpm-example p:last-child { margin:0; }
+  .tpm-di .di-quellen { margin-top:2rem; border-top:1px solid var(--tpm-line); padding-top:1.25rem; }
+  .tpm-di .di-quellen ul { list-style:none; padding:0; margin:.5rem 0 0; font-size:.85rem; color:var(--tpm-muted); line-height:1.6; }
+  .tpm-di .di-quellen a { color:var(--tpm-muted); }
+  .tpm-di .di-quellen a:hover { color:var(--tpm-teal); }
+  @media (max-width:700px) {
+    .tpm-di .di-ki, .tpm-di .di-human { grid-template-columns:1fr; }
+  }
+</style>
+
+<section class="tpm-epi tpm-di" id="disruptive-iteration" aria-labelledby="di-titel">
+  <p class="tpm-eyebrow">04 · Disruptive Iteration</p>
+  <h2 id="di-titel">Three AI instances. Two humans. One responsibility.</h2>
+  <p class="tpm-lead">When an AI checks its own answers, it does so with the very assumptions that produced the error. Research bears this out: without external feedback, language models rarely correct their own reasoning reliably (Huang et al. 2023; Kamoi et al. 2024). Disruptive Iteration therefore relies on separate mandates, independent evidence and human decision.</p>
+
+  <figure class="di-bild">
+    <img src="../assets/img/disruptive-iteration.webp" width="1672" height="941" loading="lazy"
+         alt="Art Deco illustration: three female androids with networked heads and two women looking in the same direction">
+    <figcaption>Five instances, one direction: three AI instances and two humans review; the human research lead decides.</figcaption>
+  </figure>
+
+  <div class="tpm-di-map" role="img" aria-label="Diagram: the human research lead decides. Below, three AI instances: AI I development, AI II counter-review, AI III control. In the centre, THE PATTERN MEMORY holding knowledge, evidence and decisions. Below, two human reviewers: review against primary data and review against open data.">
+    <div class="di-lead">Human research lead<span>decides and is accountable</span></div>
+    <div class="di-row di-ki">
+      <div class="di-card">AI I<span>Development</span></div>
+      <div class="di-card">AI II<span>Counter-review</span></div>
+      <div class="di-card">AI III<span>Control</span></div>
+    </div>
+    <div class="di-mem"><small>HIPPOCAMPUS</small>THE PATTERN MEMORY<span>Knowledge · Evidence · Decisions</span></div>
+    <div class="di-row di-human">
+      <div class="di-card">Human I<span>Review against primary data</span></div>
+      <div class="di-card">Human II<span>Review against open data</span></div>
+    </div>
+    <p class="di-caption">A concept, not yet an empirically validated procedure.</p>
+  </div>
+
+  <h3>The procedure</h3>
+  <p>Three AI instances, three different mandates: AI I develops, AI II counter-reviews, AI III controls. The differing mandates are intended to reduce the risk of mutual confirmation. Each instance first works on the research question without knowledge of the others' results, since in exchange models often switch from correct to incorrect answers (Wynn et al. 2025). Only then does the counter-review against traceable evidence follow: primary data, recomputed code, expert review. Two humans review the results; the human research lead takes the decision.</p>
+  <p>Agreement among the three instances does not trigger approval. More exchange raises consensus but does not reliably raise accuracy (Zhang et al. 2026), and debate can even make unanimously wrong answers more frequent (Batra et al. 2026). Consensus is not evidence.</p>
+
+  <h3>Where the method reaches its limits</h3>
+  <p>Every layer of review has gaps, like the slices in the Swiss cheese model (Reason 2000). The risk of an undetected error rises particularly under three conditions, and is greatest when they coincide:</p>
+  <ol class="di-grenzen">
+    <li>All three AI instances share the same mistaken prior knowledge. Capable models from different providers in particular often err alike (Kim et al. 2025); a different mandate does not change that.</li>
+    <li>There are no open data against which the claim can be checked, or the available data are themselves flawed.</li>
+    <li>The human reviewers lack expertise on precisely this question, or they adopt the AI's conclusion. One of the two human reviews is therefore to begin with the primary data, without knowledge of the AI's result.</li>
+  </ol>
+
+  <h3>Shared memory: strength and systemic risk</h3>
+  <p>THE PATTERN MEMORY is intended to reduce the loss of knowledge, yet it also creates a shared source of error: a mistake stored there can be adopted and perpetuated by every instance. In experiments, five injected texts sufficed to lead an AI knowledge system to a wrong answer in around 90 per cent of cases (Zou et al. 2024).</p>
+  <p>Every entry therefore carries its state of knowledge, its source with exact location, its provenance, its review status and its version. Primary sources are retained and never replaced by summaries, an idea supported by research on model training: where real data are retained rather than replaced, error remains bounded (Gerstgrasser et al. 2024). Corrections also capture the results that depend on them, a principle that goes back to truth maintenance systems (Doyle 1979). Only humans approve a claim as reviewed. Review status is not truth status.</p>
+
+  <h3>The method as an object of testing</h3>
+  <p>Disruptive Iteration states a falsifiable hypothesis: under defined conditions, fewer errors go undetected than with ordinary AI use. It is tested by comparing four groups working on identical questions, data and evaluation criteria:</p>
+  <ul class="tpm-states">
+    <li><strong><em>A</em>Human without AI</strong><span>Conventional research</span></li>
+    <li><strong><em>B</em>One AI</strong><span>Ordinary AI use</span></li>
+    <li><strong><em>C</em>Three AI instances</strong><span>Without role separation</span></li>
+    <li><strong><em>D</em>Pattern Dialogue</strong><span>With Disruptive Iteration</span></li>
+  </ul>
+  <p>Group C is decisive. Only if C and D receive the same tools, the same budget and the same human review time does this comparison show whether the role separation itself has an effect, or merely the greater effort. An independent, blinded evaluation records undetected errors, false objections, completeness, time, cost and reproducibility.</p>
+  <p>We set out three possible outcomes in advance. If the error rate is robustly lower, the hypothesis is provisionally supported. If it is robustly equal or higher, the hypothesis is refuted under the conditions tested. If no robust difference can be established, the result remains open. The experimental design is in place; no results are available yet.</p>
+
+  <h3>Learning from errors</h3>
+  <p>Detected errors become corrected knowledge, test cases and better review rules. Whether the system thereby works more reliably on new tasks as well has to be measured. The first two entries in the error log arose while this section was being written:</p>
+  <div class="tpm-example">
+    <p><b>ERR-001 · Reference quantity:</b> the number of models in one dataset (349) was combined with the error agreement of another (60 per cent). Detected by AI III, corrected and stored as a regression test.</p>
+    <p><b>ERR-002 · Overstatement:</b> a result obtained “with an equal number of responses” was reported as “at equal computational cost”. Detected in the counter-review by AI I, corrected.</p>
+  </div>
+
+  <p class="tpm-core">No procedure rules out error. Ours makes visible where errors can arise.</p>
+  <div class="di-quellen">
+    <p class="tpm-eyebrow">Sources</p>
+    <ul>
+      <li>Batra, A. et al. (2026): Who Convinced Whom? Tracing How LLMs Change Their Minds in Multi-Agent Systems. Preprint. <a href="https://arxiv.org/abs/2610.35930">arxiv.org/abs/2610.35930</a></li>
+      <li>Doyle, J. (1979): A Truth Maintenance System. Artificial Intelligence 12(3). <a href="https://doi.org/10.1016/0004-3702(79)90008-0">doi.org/10.1016/0004-3702(79)90008-0</a></li>
+      <li>Gerstgrasser, M. et al. (2024): Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data. <a href="https://doi.org/10.48550/arXiv.2404.01413">doi.org/10.48550/arXiv.2404.01413</a></li>
+      <li>Gou, Z. et al. (2023): CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing. ICLR 2024. <a href="https://doi.org/10.48550/arXiv.2305.11738">doi.org/10.48550/arXiv.2305.11738</a></li>
+      <li>Huang, J. et al. (2023): Large Language Models Cannot Self-Correct Reasoning Yet. ICLR 2024. <a href="https://doi.org/10.48550/arXiv.2310.01798">doi.org/10.48550/arXiv.2310.01798</a></li>
+      <li>Kamoi, R. et al. (2024): When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs. TACL. <a href="https://doi.org/10.1162/tacl_a_00713">doi.org/10.1162/tacl_a_00713</a></li>
+      <li>Kim, E. et al. (2025): Correlated Errors in Large Language Models. ICML 2025. <a href="https://doi.org/10.48550/arXiv.2506.07962">doi.org/10.48550/arXiv.2506.07962</a></li>
+      <li>Reason, J. (2000): Human Error: Models and Management. BMJ 320. <a href="https://doi.org/10.1136/bmj.320.7237.768">doi.org/10.1136/bmj.320.7237.768</a></li>
+      <li>Wynn, A. et al. (2025): Talk Isn't Always Cheap: Understanding Failure Modes in Multi-Agent Debate. <a href="https://doi.org/10.48550/arXiv.2509.05396">doi.org/10.48550/arXiv.2509.05396</a></li>
+      <li>Zhang, Q. et al. (2026): Consensus Without Verification: When Does Multi-Agent Debate Outperform Majority Voting? Preprint, AAAI 2027. <a href="https://arxiv.org/abs/2612.20577">arxiv.org/abs/2612.20577</a></li>
+      <li>Zou, W. et al. (2024): PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models. USENIX Security 2025. <a href="https://doi.org/10.48550/arXiv.2402.07867">doi.org/10.48550/arXiv.2402.07867</a></li>
+    </ul>
+  </div>
+</section>
+
+
 <section class="wm" id="anwendung" style="border-top:1px solid var(--line)">
   <div class="container">
-    <p class="rubrik">04 / FROM METHOD TO APPLICATION</p>
+    <p class="rubrik">05 / FROM METHOD TO APPLICATION</p>
     <h2>Applied, not merely conceived.</h2>
     <p class="lead">Each project on the home page implements part of the method in practice. The following examples show which part.</p>
 
@@ -849,7 +964,7 @@
     <div class="poc">
       <p class="b-tag">IN PROGRESS · PROOF OF CONCEPT</p>
       <h3>The comparative test of the metrics.</h3>
-      <p>The projects demonstrate that the method is applied. The next step demonstrates how well it works. The same tasks are performed under three conditions: <strong>without AI, with ordinary AI use, and with structured Pattern Dialogue.</strong> The metrics from Field Note 05 are used, including the proportion of premature agreements and unsupported claims.</p>
+      <p>The projects demonstrate that the method is applied. The next step demonstrates how well it works. The same tasks are performed under four conditions: <strong>without AI, with one AI, with three AI instances without role separation, and with structured Pattern Dialogue.</strong> <a href="#disruptive-iteration">See the experimental design</a> The metrics from Field Note 05 are used, including the proportion of premature agreements and unsupported claims.</p>
       <p><strong>The results will be published here, even if they contradict the thesis.</strong> In this way, the concept, idea, and philosophy evolve until they prove themselves in practice.</p>
       <p class="poc-folgen">New insights appear on LinkedIn first. <a href="https://www.linkedin.com/in/thomasmarcuskoehler">Follow on LinkedIn</a></p>
     </div>

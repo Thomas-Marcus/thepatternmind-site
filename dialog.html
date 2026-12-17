@@ -830,9 +830,124 @@
   @media (max-width: 820px) { .belege { grid-template-columns: 1fr; } }
 </style>
 
+
+<style>
+  .tpm-di .tpm-di-map { display:grid; gap:1rem; margin:0 0 2.5rem; padding:1.5rem; background:var(--tpm-card);
+             border:1px solid var(--tpm-line); border-radius:10px; }
+  .tpm-di .di-lead, .tpm-di .di-mem { text-align:center; }
+  .tpm-di .di-lead { border:1px solid #B39158; border-radius:10px; padding:.9rem 1rem; color:#F2F2F2; font-weight:600;
+             letter-spacing:.08em; text-transform:uppercase; font-size:.9rem; }
+  .tpm-di .di-lead span, .tpm-di .di-card span, .tpm-di .di-mem span { display:block; font-weight:400; letter-spacing:0;
+             text-transform:none; color:var(--tpm-muted); font-size:.9rem; margin-top:.25rem; }
+  .tpm-di .di-row { display:grid; gap:1rem; }
+  .tpm-di .di-ki { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .tpm-di .di-human { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tpm-di .di-card { border:1px solid var(--tpm-line); border-top:3px solid var(--tpm-teal); border-radius:10px;
+             padding:.9rem 1rem; text-align:center; color:#F2F2F2; font-weight:600; }
+  .tpm-di .di-human .di-card { border-top-color:#B39158; }
+  .tpm-di .di-mem { justify-self:center; width:min(100%,22rem); border:2px solid #B39158; border-radius:999px;
+             padding:1.1rem 1.4rem; color:#F2F2F2; font-weight:600; }
+  .tpm-di .di-mem small { display:block; color:#B39158; letter-spacing:.16em; font-size:.72rem; font-weight:600; }
+  .tpm-di .di-caption { font-size:.85rem; color:var(--tpm-muted); text-align:center; margin:.25rem 0 0; }
+  .tpm-di figure.di-bild figcaption { font-size:.9rem; color:var(--tpm-muted); margin-top:.6rem; }
+  .tpm-di ol.di-grenzen { padding-left:1.3rem; line-height:1.7; margin:0 0 1rem; }
+  .tpm-di ol.di-grenzen li { margin-bottom:.5rem; }
+  .tpm-di ol.di-grenzen li::marker { color:var(--tpm-teal); font-weight:600; }
+  .tpm-di .tpm-states strong em { font-style:normal; color:var(--tpm-teal); margin-right:.35rem; }
+  .tpm-di .tpm-example p { margin:0 0 .6rem; }
+  .tpm-di .tpm-example p:last-child { margin:0; }
+  .tpm-di .di-quellen { margin-top:2rem; border-top:1px solid var(--tpm-line); padding-top:1.25rem; }
+  .tpm-di .di-quellen ul { list-style:none; padding:0; margin:.5rem 0 0; font-size:.85rem; color:var(--tpm-muted); line-height:1.6; }
+  .tpm-di .di-quellen a { color:var(--tpm-muted); }
+  .tpm-di .di-quellen a:hover { color:var(--tpm-teal); }
+  @media (max-width:700px) {
+    .tpm-di .di-ki, .tpm-di .di-human { grid-template-columns:1fr; }
+  }
+</style>
+
+<section class="tpm-epi tpm-di" id="disruptive-iteration" aria-labelledby="di-titel">
+  <p class="tpm-eyebrow">04 · Disruptive Iteration</p>
+  <h2 id="di-titel">Drei KI-Instanzen. Zwei Menschen. Eine Verantwortung.</h2>
+  <p class="tpm-lead">Prüft eine KI ihre eigenen Antworten, prüft sie mit denselben Annahmen, die den Fehler erzeugt haben. Die Forschung stützt das: Ohne äußeres Feedback korrigieren Sprachmodelle ihr Schlussfolgern kaum zuverlässig (Huang et al. 2023; Kamoi et al. 2024). Disruptive Iteration setzt deshalb auf getrennte Aufträge, unabhängige Evidenz und menschliche Entscheidung.</p>
+
+  <figure class="di-bild">
+    <img src="assets/img/disruptive-iteration.webp" width="1672" height="941" loading="lazy"
+         alt="Art-déco-Illustration: drei Androidinnen mit vernetzten Köpfen und zwei Frauen blicken gemeinsam in eine Richtung">
+    <figcaption>Fünf Instanzen, eine Richtung: Drei KI-Instanzen und zwei Menschen prüfen, die menschliche Forschungsleitung entscheidet.</figcaption>
+  </figure>
+
+  <div class="tpm-di-map" role="img" aria-label="Schaubild: Die menschliche Forschungsleitung entscheidet. Darunter drei KI-Instanzen: KI I Entwicklung, KI II Gegenprüfung, KI III Kontrolle. In der Mitte THE PATTERN MEMORY mit Wissen, Evidenz und Entscheidungen. Darunter zwei menschliche Prüfer: Prüfung an Primärdaten und Prüfung an offenen Daten.">
+    <div class="di-lead">Menschliche Forschungsleitung<span>entscheidet und verantwortet</span></div>
+    <div class="di-row di-ki">
+      <div class="di-card">KI I<span>Entwicklung</span></div>
+      <div class="di-card">KI II<span>Gegenprüfung</span></div>
+      <div class="di-card">KI III<span>Kontrolle</span></div>
+    </div>
+    <div class="di-mem"><small>HIPPOCAMPUS</small>THE PATTERN MEMORY<span>Wissen · Evidenz · Entscheidungen</span></div>
+    <div class="di-row di-human">
+      <div class="di-card">Mensch I<span>Prüfung an Primärdaten</span></div>
+      <div class="di-card">Mensch II<span>Prüfung an offenen Daten</span></div>
+    </div>
+    <p class="di-caption">Konzept, noch kein empirisch validiertes Verfahren.</p>
+  </div>
+
+  <h3>Das Verfahren</h3>
+  <p>Drei KI-Instanzen, drei verschiedene Aufträge: KI I entwickelt, KI II prüft gegen, KI III kontrolliert. Die unterschiedlichen Aufträge sollen das Risiko gegenseitiger Bestätigung reduzieren. Jede Instanz bearbeitet die Forschungsfrage zunächst ohne Kenntnis der anderen Ergebnisse, denn im Austausch wechseln Modelle oft von richtigen zu falschen Antworten (Wynn et al. 2025). Erst danach folgt die Gegenprüfung an nachvollziehbarer Evidenz: Primärdaten, nachgerechneter Code, Fachprüfung. Zwei Menschen prüfen die Ergebnisse, die Entscheidung trifft die menschliche Forschungsleitung.</p>
+  <p>Übereinstimmung der drei Instanzen löst keine Freigabe aus. Mehr Austausch erhöht den Konsens, aber nicht verlässlich die Genauigkeit (Zhang et al. 2026), und Debatte kann einstimmig falsche Antworten sogar häufiger machen (Batra et al. 2026). Konsens ist kein Beleg.</p>
+
+  <h3>Wo die Methode an ihre Grenzen stößt</h3>
+  <p>Jede Prüfebene hat Lücken, wie die Scheiben im Schweizer-Käse-Modell (Reason 2000). Das Risiko eines unentdeckten Fehlers steigt insbesondere unter drei Bedingungen – am größten ist es, wenn sie zusammentreffen:</p>
+  <ol class="di-grenzen">
+    <li>Alle drei KI-Instanzen teilen dasselbe falsche Vorwissen. Gerade leistungsstarke Modelle verschiedener Anbieter irren oft gleich (Kim et al. 2025); ein anderer Auftrag ändert daran nichts.</li>
+    <li>Es gibt keine offenen Daten, an denen sich die Aussage prüfen lässt – oder die verfügbaren Daten sind selbst fehlerhaft.</li>
+    <li>Den menschlichen Prüfern fehlt Fachwissen zu genau dieser Frage, oder sie übernehmen das Fazit der KI. Deshalb soll eine der beiden menschlichen Prüfungen mit den Primärdaten beginnen, ohne das Ergebnis der KI zu kennen.</li>
+  </ol>
+
+  <h3>Gemeinsames Gedächtnis: Stärke und systemisches Risiko</h3>
+  <p>THE PATTERN MEMORY soll Wissensverluste reduzieren, schafft aber zugleich eine gemeinsame Fehlerquelle: Ein dort hinterlegter Irrtum kann von allen Instanzen übernommen und fortgeschrieben werden. In Versuchen genügten fünf eingeschleuste Texte, um ein KI-Wissenssystem in rund 90 % der Fälle zu einer falschen Antwort zu führen (Zou et al. 2024).</p>
+  <p>Deshalb trägt jeder Eintrag Wissenszustand, Quelle mit Fundstelle, Herkunft, Prüfstatus und Version. Primärquellen bleiben erhalten und werden nie durch Zusammenfassungen ersetzt – ein Gedanke, den die Forschung zum Modelltraining stützt: Wo echte Daten erhalten bleiben, statt ersetzt zu werden, bleibt der Fehler begrenzt (Gerstgrasser et al. 2024). Korrekturen erfassen auch die davon abhängigen Ergebnisse, ein Prinzip, das auf Truth-Maintenance-Systeme zurückgeht (Doyle 1979). Nur Menschen geben Aussagen als geprüft frei. Prüfstatus ist kein Wahrheitsstatus.</p>
+
+  <h3>Die Methode als Prüfgegenstand</h3>
+  <p>Disruptive Iteration formuliert eine widerlegbare Hypothese: Unter definierten Bedingungen bleiben weniger Fehler unentdeckt als bei gewöhnlicher KI-Nutzung. Geprüft wird sie im Vergleich von vier Gruppen mit identischen Fragen, Daten und Bewertungskriterien:</p>
+  <ul class="tpm-states">
+    <li><strong><em>A</em>Mensch ohne KI</strong><span>Klassische Recherche</span></li>
+    <li><strong><em>B</em>Eine KI</strong><span>Gewöhnliche KI-Nutzung</span></li>
+    <li><strong><em>C</em>Drei KI-Instanzen</strong><span>Ohne Rollentrennung</span></li>
+    <li><strong><em>D</em>Pattern Dialogue</strong><span>Mit Disruptive Iteration</span></li>
+  </ul>
+  <p>Gruppe C ist entscheidend. Erhalten C und D dieselben Werkzeuge, dasselbe Budget und dieselbe menschliche Prüfzeit, zeigt erst dieser Vergleich, ob die Rollentrennung selbst wirkt oder nur der höhere Aufwand. Eine unabhängige, verblindete Bewertung erfasst unentdeckte Fehler, falsche Beanstandungen, Vollständigkeit, Zeit, Kosten und Reproduzierbarkeit.</p>
+  <p>Drei mögliche Ergebnisse legen wir vorab fest: Ist die Fehlerquote belastbar geringer, gilt die Hypothese als vorläufig gestützt. Ist sie belastbar gleich hoch oder höher, gilt sie unter den untersuchten Bedingungen als widerlegt. Lässt sich kein belastbarer Unterschied feststellen, bleibt das Ergebnis offen. Der Versuchsaufbau ist konzipiert; Ergebnisse liegen noch nicht vor.</p>
+
+  <h3>Lernen aus Fehlern</h3>
+  <p>Erkannte Fehler werden zu korrigiertem Wissen, zu Testfällen und zu besseren Prüfregeln. Ob das System dadurch auch bei neuen Aufgaben verlässlicher arbeitet, muss gemessen werden. Die ersten beiden Einträge im Fehlerprotokoll stammen aus der Entstehung dieses Abschnitts:</p>
+  <div class="tpm-example">
+    <p><b>ERR-001 · Bezugsgröße:</b> Die Modellzahl eines Datensatzes (349) wurde mit der Fehlerübereinstimmung eines anderen (60 %) verbunden. Entdeckt durch KI III, korrigiert und als Regressionstest gespeichert.</p>
+    <p><b>ERR-002 · Überdehnung:</b> Ein Ergebnis „bei gleicher Zahl an Antworten“ wurde als „bei gleichem Rechenaufwand“ wiedergegeben. Entdeckt in der Gegenprüfung durch KI I, korrigiert.</p>
+  </div>
+
+  <p class="tpm-core">Kein Verfahren schließt Fehler aus. Unseres macht sichtbar, wo sie entstehen können.</p>
+  <div class="di-quellen">
+    <p class="tpm-eyebrow">Quellen</p>
+    <ul>
+      <li>Batra, A. et al. (2026): Who Convinced Whom? Tracing How LLMs Change Their Minds in Multi-Agent Systems. Preprint. <a href="https://arxiv.org/abs/2610.35930">arxiv.org/abs/2610.35930</a></li>
+      <li>Doyle, J. (1979): A Truth Maintenance System. Artificial Intelligence 12(3). <a href="https://doi.org/10.1016/0004-3702(79)90008-0">doi.org/10.1016/0004-3702(79)90008-0</a></li>
+      <li>Gerstgrasser, M. et al. (2024): Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data. <a href="https://doi.org/10.48550/arXiv.2404.01413">doi.org/10.48550/arXiv.2404.01413</a></li>
+      <li>Gou, Z. et al. (2023): CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing. ICLR 2024. <a href="https://doi.org/10.48550/arXiv.2305.11738">doi.org/10.48550/arXiv.2305.11738</a></li>
+      <li>Huang, J. et al. (2023): Large Language Models Cannot Self-Correct Reasoning Yet. ICLR 2024. <a href="https://doi.org/10.48550/arXiv.2310.01798">doi.org/10.48550/arXiv.2310.01798</a></li>
+      <li>Kamoi, R. et al. (2024): When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs. TACL. <a href="https://doi.org/10.1162/tacl_a_00713">doi.org/10.1162/tacl_a_00713</a></li>
+      <li>Kim, E. et al. (2025): Correlated Errors in Large Language Models. ICML 2025. <a href="https://doi.org/10.48550/arXiv.2506.07962">doi.org/10.48550/arXiv.2506.07962</a></li>
+      <li>Reason, J. (2000): Human Error: Models and Management. BMJ 320. <a href="https://doi.org/10.1136/bmj.320.7237.768">doi.org/10.1136/bmj.320.7237.768</a></li>
+      <li>Wynn, A. et al. (2025): Talk Isn't Always Cheap: Understanding Failure Modes in Multi-Agent Debate. <a href="https://doi.org/10.48550/arXiv.2509.05396">doi.org/10.48550/arXiv.2509.05396</a></li>
+      <li>Zhang, Q. et al. (2026): Consensus Without Verification: When Does Multi-Agent Debate Outperform Majority Voting? Preprint, AAAI 2027. <a href="https://arxiv.org/abs/2612.20577">arxiv.org/abs/2612.20577</a></li>
+      <li>Zou, W. et al. (2024): PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models. USENIX Security 2025. <a href="https://doi.org/10.48550/arXiv.2402.07867">doi.org/10.48550/arXiv.2402.07867</a></li>
+    </ul>
+  </div>
+</section>
+
+
 <section class="wm" id="anwendung" style="border-top:1px solid var(--line)">
   <div class="container">
-    <p class="rubrik">04 / VON DER METHODE ZUR ANWENDUNG</p>
+    <p class="rubrik">05 / VON DER METHODE ZUR ANWENDUNG</p>
     <h2>Angewendet, nicht nur gedacht.</h2>
     <p class="lead">Jedes Projekt auf der Startseite setzt einen Teil der Methode praktisch um. Welcher Teil das ist, zeigen die folgenden Beispiele.</p>
 
@@ -878,7 +993,7 @@
     <div class="poc">
       <p class="b-tag">IN ARBEIT · PROOF OF CONCEPT</p>
       <h3>Der Vergleichstest der Messgrößen.</h3>
-      <p>Die Projekte zeigen, dass die Methode angewendet wird. Der nächste Schritt zeigt, wie gut sie wirkt. Dieselben Aufgaben laufen unter drei Bedingungen: <strong>ohne KI, mit gewöhnlicher KI-Nutzung und mit strukturiertem Pattern Dialogue.</strong> Gemessen wird mit den Messgrößen aus Field Note 05, etwa dem Anteil vorschneller Zustimmungen und unbelegter Behauptungen.</p>
+      <p>Die Projekte zeigen, dass die Methode angewendet wird. Der nächste Schritt zeigt, wie gut sie wirkt. Dieselben Aufgaben laufen unter vier Bedingungen: <strong>ohne KI, mit einer KI, mit drei KI-Instanzen ohne Rollentrennung und mit strukturiertem Pattern Dialogue.</strong> <a href="#disruptive-iteration">Zum Versuchsaufbau</a> Gemessen wird mit den Messgrößen aus Field Note 05, etwa dem Anteil vorschneller Zustimmungen und unbelegter Behauptungen.</p>
       <p><strong>Die Ergebnisse erscheinen hier, auch wenn sie der These widersprechen.</strong> So entwickeln sich Konzept, Idee und Philosophie weiter, bis sie in der Praxis tragen.</p>
       <p class="poc-folgen">Neue Erkenntnisse erscheinen zuerst auf LinkedIn. <a href="https://www.linkedin.com/in/thomasmarcuskoehler">Auf LinkedIn folgen</a></p>
     </div>
