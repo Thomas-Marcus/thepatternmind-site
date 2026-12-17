@@ -534,7 +534,7 @@ PAGES = {
                      "TPM ENERGY: Systemanalyse des deutschen Stromsystems mit offenen Daten und das Strategiepapier Energy Pattern Intelligence zur KI-gestützten Infrastrukturentwicklung (AI in Energy) von Thomas Marcus Köhler.", "energie.html", ENERGIE),
     "finance.html": ("finance", "TPM FINANCE · THE PATTERN MIND",
                      "TPM FINANCE: KI-gestütztes Decision Pattern Mapping in Financial Services (AI in Financial Services), eine anonymisierte Arbeitsprobe mit gerechnetem Business Case von Thomas Marcus Köhler.", "finance.html", FINANCE),
-    "arbeitsproben.html": ("arbeitsproben", "Arbeitsproben · THE PATTERN MIND", "Arbeitsproben von THE PATTERN MIND: ROBO und Operations Intelligence.", "arbeitsproben.html", ARBEITSPROBEN),
+    "arbeitsproben.html": ("arbeitsproben", "Arbeitsproben · THE PATTERN MIND", "Arbeitsproben von Thomas Marcus Köhler: ROBO, ein mehrstufiger Dokumentenprozess mit Definition of Done, Tests und menschlicher Freigabe, und Operations Intelligence, eine Feldstudie zur Zustellung mit gerechnetem Business Case.", "arbeitsproben.html", ARBEITSPROBEN),
 }
 
 import sys as _sys
