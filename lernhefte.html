@@ -32,10 +32,14 @@
 .heft-paar figure { margin: 0; }
 .heft-paar img { border-radius: 3px; border: 1px solid var(--line); }
 .heft-paar figcaption { margin-top: .6rem; font-size: .9rem; color: var(--muted); }
-.kpis.drei + .hinweis { margin-top: -1.4rem; }
+.kpis.drei { margin-bottom: 2rem; }
+.ablauf { list-style: none; counter-reset: s; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.ablauf li { counter-increment: s; border-top: 2px solid var(--accent); padding-top: .9rem; }
+.ablauf strong { display: block; } .ablauf strong::before { content: counter(s) ". "; color: var(--accent); }
+.ablauf span { color: var(--muted); font-size: .97rem; }
 .ua { margin-top: 2.5rem; padding: 1.5rem 1.8rem; border-left: 3px solid var(--accent); background: var(--card); }
 .ua p { margin: 0 0 .6rem; } .ua p:last-child { margin: 0; }
-@media (max-width: 820px) { .heft-cover { order: 0; width: 15rem; justify-self: start; } .kpis.drei { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .heft-cover { order: 0; width: 15rem; justify-self: start; } .kpis.drei, .ablauf { grid-template-columns: 1fr; } }
 </style>
 <script src="assets/stats.js" defer></script>
 </head>
@@ -108,7 +112,7 @@
         <dt>Überspringen erlaubt</dt><dd>Die Kästen „Für Neugierige“ gehen tiefer. Beim ersten Lesen darf man sie auslassen und später zurückkommen.</dd>
         <dt>Ein Rätsel auf dem Deckblatt</dt><dd>Dort versteckt sich eine Jahreszahl. Wer Seite 4 gelesen hat, kann sie ausrechnen.</dd>
         <dt>Belegt</dt><dd>19 Quellen mit QR-Codes zum Nachlesen.</dd>
-        <dt>Umfang</dt><dd>A4, 20 Seiten, Deutsch oder Ukrainisch. Dazu ein Lösungsheft für Lehrkräfte.</dd>
+        <dt>Umfang</dt><dd>A4, 20 Seiten, Deutsch oder Ukrainisch. Das Lösungsheft (2 Seiten) ist dabei.</dd>
       </dl>
     </div>
   </div>
@@ -118,17 +122,21 @@
   <div class="container">
     <p class="rubrik">03 / Preis und Bestellung</p>
     <h2>7,90 € für eine Lehrkraft und ihre Klassen.</h2>
-    <p class="lead">Mit dem Kauf darf eine Lehrkraft das Heft für die eigenen Klassen kopieren, unverändert und mit Quellenangabe. Das Lösungsheft gibt es auf Anfrage dazu.</p>
+    <p class="lead">Mit dem Kauf darf eine Lehrkraft das Heft für die eigenen Klassen kopieren, unverändert und mit Quellenangabe. Das Lösungsheft ist immer dabei.</p>
     <ul class="kpis drei">
-      <li class="kpi"><strong>7,90 €</strong><span>Heft 1 als PDF, Deutsch oder Ukrainisch</span></li>
-      <li class="kpi"><strong>Kostenfrei</strong><span>für ukrainische Schulen</span></li>
+      <li class="kpi"><strong>7,90 €</strong><span>Heft und Lösungsheft als PDF, Deutsch oder Ukrainisch</span></li>
+      <li class="kpi"><strong>Kostenfrei</strong><span>für ukrainische Schulen, mit Lösungsheft</span></li>
       <li class="kpi"><strong>Auf Anfrage</strong><span>Lizenzen für ganze Schulen, Kursanbieter und Verlage</span></li>
     </ul>
-    <p class="hinweis">Das Heft wird zurzeit fachlich gegengelesen. Vorbestellungen nehmen wir per E-Mail an, der Versand folgt nach der Durchsicht.</p>
-    <div class="buttons"><a class="btn btn-voll" href="mailto:info@thepatternmind.de?subject=Lernheft%201%20Leibniz%20und%20Transistoren">Per E-Mail vorbestellen</a><a class="btn btn-linie" href="assets/downloads/Leipzig_Leibniz_Transistoren_V15_Leseprobe_DE.pdf">Leseprobe (PDF)</a></div>
+    <ol class="ablauf">
+      <li><strong>Bestellen</strong><span>Knopf drücken und die fertige E-Mail abschicken.</span></li>
+      <li><strong>Mit PayPal bezahlen</strong><span>Die Zahlungsaufforderung über 7,90 € kommt per E-Mail.</span></li>
+      <li><strong>Loslegen</strong><span>Nach der Zahlung kommen Heft und Lösungsheft als PDF per E-Mail.</span></li>
+    </ol>
+    <div class="buttons"><a class="btn btn-voll" href="mailto:info@thepatternmind.de?subject=Bestellung%20Lernheft%201&amp;body=Guten%20Tag%2C%0D%0A%0D%0Ahiermit%20bestelle%20ich%20Heft%201%20%22Leipzig%2C%20Leibniz%20und%20die%20Milliarden%20Transistoren%22%20mit%20L%C3%B6sungsheft%20als%20PDF%20f%C3%BCr%207%2C90%20%E2%82%AC.%0D%0A%0D%0AAusgabe%3A%20Deutsch%20/%20Ukrainisch%20%28Nichtzutreffendes%20bitte%20l%C3%B6schen%29%0D%0AMeine%20PayPal-E-Mail-Adresse%3A%20%0D%0A%0D%0AName%3A%20%0D%0A">Heft bestellen</a><a class="btn btn-linie" href="assets/downloads/Leipzig_Leibniz_Transistoren_V15_Leseprobe_DE.pdf">Leseprobe (PDF)</a></div>
     <div class="ua" lang="uk">
       <p><strong>Для українських шкіл — безкоштовно</strong></p>
-      <p>Посібник «Лейпциг, Лейбніц і мільярди транзисторів» доступний українською мовою. Українські школи отримують його безкоштовно й можуть копіювати для своїх уроків.</p>
+      <p>Посібник «Лейпциг, Лейбніц і мільярди транзисторів» доступний українською мовою. Українські школи отримують його разом із відповідями безкоштовно й можуть копіювати для своїх уроків.</p>
       <p>Напишіть нам: <a href="mailto:info@thepatternmind.de?subject=%D0%9F%D0%BE%D1%81%D1%96%D0%B1%D0%BD%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%88%D0%BA%D0%BE%D0%BB%D0%B8">info@thepatternmind.de</a></p>
     </div>
   </div>
