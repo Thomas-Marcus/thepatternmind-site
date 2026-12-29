@@ -61,11 +61,12 @@
 <style>.wf{display:grid;gap:1rem;max-width:32rem;margin:1.2rem 0 3rem}.wf label{display:grid;gap:.35rem;font-weight:600}.wf input{font:inherit;padding:.7rem .8rem;border-radius:3px;border:1px solid rgba(247,245,240,.35);background:#0E1117;color:var(--ink)}.wf button{font:inherit;font-weight:700;border:0;cursor:pointer;justify-self:start}.text h3{margin:2rem 0 .6rem}</style>
 <section class="seite-oben"><div class="container text">
 <p class="rubrik">Lernhefte</p><h2>Vertrag widerrufen</h2>
-<p>Name, Bestellung und E-Mail-Adresse eintragen und auf „Widerruf bestätigen“ drücken. Es öffnet sich eine fertige E-Mail, die nur noch abgeschickt wird. Den Eingang bestätigen wir per E-Mail.</p>
-<form class="wf" id="wf">
-<label>Name<input name="n" required autocomplete="name"></label>
-<label>Bestellung (z. B. PayPal-Transaktionscode oder Bestelldatum)<input name="b" required></label>
+<p>Name, Bestellung und E-Mail-Adresse eintragen und auf „Widerruf bestätigen“ drücken. Die Eingangsbestätigung mit Datum und Uhrzeit kommt sofort per E-Mail.</p>
+<form class="wf" id="wf" method="post" action="https://stats.thepatternmind.de/lernheft/widerruf.php" accept-charset="utf-8">
+<label>Name<input name="n" maxlength="80" required autocomplete="name"></label>
+<label>Bestellung (z. B. PayPal-Transaktionscode oder Bestelldatum)<input name="b" maxlength="80" required></label>
 <label>E-Mail-Adresse für die Bestätigung<input name="e" type="email" required autocomplete="email"></label>
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <button class="btn btn-voll" type="submit">Widerruf bestätigen</button>
 </form>
 <h2>Widerrufsbelehrung</h2>
@@ -78,13 +79,6 @@
 <h3>Muster-Widerrufsformular</h3>
 <p>An Thomas Marcus Köhler, THE PATTERN MIND, Gustav-Adolf-Straße 30, 04105 Leipzig, info@thepatternmind.de:<br>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)<br>Bestellt am (*)/erhalten am (*)<br>Name des/der Verbraucher(s)<br>Anschrift des/der Verbraucher(s)<br>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>Datum<br>(*) Unzutreffendes streichen.</p>
 </div></section>
-<script>
-document.getElementById('wf').addEventListener('submit', function (ev) {
-  ev.preventDefault();
-  var f = ev.target, t = 'Hiermit widerrufe ich den Vertrag über den Kauf des Lernhefts.\r\n\r\nName: ' + f.n.value + '\r\nBestellung: ' + f.b.value + '\r\nE-Mail für die Bestätigung: ' + f.e.value + '\r\nZeitpunkt: ' + new Date().toLocaleString('de-DE');
-  location.href = 'mailto:info@thepatternmind.de?subject=' + encodeURIComponent('Widerruf Lernheft') + '&body=' + encodeURIComponent(t);
-});
-</script>
 </main>
 <footer>
   <div class="container">
