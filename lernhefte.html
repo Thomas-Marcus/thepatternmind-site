@@ -33,6 +33,9 @@
 .heft-paar img { border-radius: 3px; border: 1px solid var(--line); }
 .heft-paar figcaption { margin-top: .6rem; font-size: .9rem; color: var(--muted); }
 .kpis.drei { margin-bottom: 2rem; }
+.verzicht { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; max-width: 46rem; margin: 0 0 1.4rem; font-size: .97rem; color: var(--muted); cursor: pointer; }
+.verzicht input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--accent); }
+.kauf button { font: inherit; font-weight: 700; font-size: .95rem; border: 0; cursor: pointer; }
 .ablauf { list-style: none; counter-reset: s; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .ablauf li { counter-increment: s; border-top: 2px solid var(--accent); padding-top: .9rem; }
 .ablauf strong { display: block; } .ablauf strong::before { content: counter(s) ". "; color: var(--accent); }
@@ -129,12 +132,27 @@
       <li class="kpi"><strong>Auf Anfrage</strong><span>Lizenzen für ganze Schulen, Kursanbieter und Verlage</span></li>
     </ul>
     <ol class="ablauf">
-      <li><strong>Sprache wählen</strong><span>Der Knopf führt direkt zur Kasse bei PayPal.</span></li>
+      <li><strong>Sprache wählen</strong><span>Häkchen setzen, Ausgabe wählen. Der Knopf führt direkt zur Kasse bei PayPal.</span></li>
       <li><strong>Bezahlen</strong><span>Mit PayPal. Je nach Anzeige geht es auch mit Karte, ohne PayPal-Konto.</span></li>
       <li><strong>Loslegen</strong><span>Heft und Lösungsheft kommen als PDF an die bei PayPal hinterlegte E-Mail-Adresse, spätestens nach zwei Werktagen.</span></li>
     </ol>
-    <div class="buttons"><a class="btn btn-voll" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=exxxpress%40gmail.com&amp;item_name=Lernheft+1+%E2%80%9ELeipzig%2C+Leibniz+und+die+Milliarden+Transistoren%E2%80%9C+mit+L%C3%B6sungsheft%2C+PDF%2C+Deutsch&amp;item_number=LH1-DE&amp;amount=7.90&amp;currency_code=EUR&amp;no_shipping=1&amp;no_note=1&amp;charset=utf-8&amp;lc=DE&amp;notify_url=https%3A%2F%2Fstats.thepatternmind.de%2Flernheft%2Fipn.php&amp;return=https%3A%2F%2Fthepatternmind.de%2Fdanke.html&amp;cancel_return=https%3A%2F%2Fthepatternmind.de%2Flernhefte.html%23bestellen">Deutsch kaufen · 7,90 €</a><a class="btn btn-voll" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=exxxpress%40gmail.com&amp;item_name=Lernheft+1+%E2%80%9ELeipzig%2C+Leibniz+und+die+Milliarden+Transistoren%E2%80%9C+mit+L%C3%B6sungsheft%2C+PDF%2C+Ukrainisch&amp;item_number=LH1-UA&amp;amount=7.90&amp;currency_code=EUR&amp;no_shipping=1&amp;no_note=1&amp;charset=utf-8&amp;lc=DE&amp;notify_url=https%3A%2F%2Fstats.thepatternmind.de%2Flernheft%2Fipn.php&amp;return=https%3A%2F%2Fthepatternmind.de%2Fdanke.html&amp;cancel_return=https%3A%2F%2Fthepatternmind.de%2Flernhefte.html%23bestellen">Ukrainisch kaufen · 7,90 €</a><a class="btn btn-linie" href="assets/downloads/Leipzig_Leibniz_Transistoren_V15_Leseprobe_DE.pdf">Leseprobe (PDF)</a></div>
-    <p class="hinweis">7,90 € ist der Endpreis, es kommen keine Versandkosten dazu. Verkäufer: Thomas Marcus Köhler, <a href="impressum.html">Impressum</a> · <a href="widerruf.html">Widerrufsrecht: 14 Tage</a> · <a href="datenschutz.html#paypal">Datenschutz</a>. Lieber ohne PayPal? <a href="mailto:info@thepatternmind.de?subject=Bestellung%20Lernheft%201">Schreiben Sie uns</a>.</p>
+    <form class="kauf" method="post" action="https://www.paypal.com/cgi-bin/webscr" accept-charset="utf-8">
+      <input type="hidden" name="cmd" value="_xclick">
+      <input type="hidden" name="business" value="exxxpress@gmail.com">
+      <input type="hidden" name="item_name" value="Lernheft 1 „Leipzig, Leibniz und die Milliarden Transistoren“ mit Lösungsheft (PDF)">
+      <input type="hidden" name="amount" value="7.90">
+      <input type="hidden" name="currency_code" value="EUR">
+      <input type="hidden" name="no_shipping" value="1">
+      <input type="hidden" name="no_note" value="1">
+      <input type="hidden" name="charset" value="utf-8">
+      <input type="hidden" name="lc" value="DE">
+      <input type="hidden" name="notify_url" value="https://stats.thepatternmind.de/lernheft/ipn.php">
+      <input type="hidden" name="return" value="https://thepatternmind.de/danke.html">
+      <input type="hidden" name="cancel_return" value="https://thepatternmind.de/lernhefte.html#bestellen">
+      <label class="verzicht"><input type="checkbox" name="custom" value="WIDERRUF-ZUSTIMMUNG-1" required><span>Ich stimme ausdrücklich zu, dass THE PATTERN MIND vor Ablauf der Widerrufsfrist mit der Ausführung des Vertrags beginnt und mir die PDF-Dateien sofort schickt. Mir ist bekannt, dass ich dadurch mit Beginn der Ausführung mein <a href="widerruf.html">Widerrufsrecht</a> verliere.</span></label>
+      <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH1-DE">Deutsch kaufen · 7,90 €</button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-UA">Ukrainisch kaufen · 7,90 €</button><a class="btn btn-linie" href="assets/downloads/Leipzig_Leibniz_Transistoren_V15_Leseprobe_DE.pdf">Leseprobe (PDF)</a></div>
+    </form>
+    <p class="hinweis">7,90 € ist der Endpreis, es kommen keine Versandkosten dazu. Verkäufer: Thomas Marcus Köhler, <a href="impressum.html">Impressum</a> · <a href="widerruf.html">Widerrufsbelehrung</a> · <a href="datenschutz.html#paypal">Datenschutz</a>. Lieber ohne PayPal? <a href="mailto:info@thepatternmind.de?subject=Bestellung%20Lernheft%201">Schreiben Sie uns</a>.</p>
     <div class="ua" lang="uk">
       <p><strong>Для українських шкіл — безкоштовно</strong></p>
       <p>Посібник «Лейпциг, Лейбніц і мільярди транзисторів» доступний українською мовою. Українські школи отримують його разом із відповідями безкоштовно й можуть копіювати для своїх уроків.</p>
