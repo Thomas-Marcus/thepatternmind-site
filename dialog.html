@@ -423,6 +423,12 @@
     .reiseentscheidung-quellen { grid-template-columns: minmax(0, 1fr); }
     .reiseentscheidung-quellen div::after, .reiseentscheidung-quellen::after { display: none; }
   }
+/* Kopfzeile bei mittlerer Breite: Menü in eigener Zeile, kein Umbruch in den Menüpunkten (wie Startseite) */
+nav.haupt a, .topbar .lang-switch { white-space: nowrap; }
+.topbar .lang-switch { flex: 0 0 auto; font-size: .88rem; font-weight: 600; }
+.topbar .lang-switch a { color: inherit; text-decoration: none; }
+.topbar .lang-switch a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 1280px) { .topbar .container { flex-wrap: wrap; padding: .6rem 0; } .topbar .lang-switch { order: 1; margin-left: auto; } .topbar nav.haupt { order: 2; width: 100%; overflow-x: auto; } }
 </style>
 <link rel="alternate" hreflang="de" href="https://thepatternmind.de/dialog.html">
 <link rel="alternate" hreflang="en" href="https://thepatternmind.de/en/dialog.html">
