@@ -47,6 +47,7 @@
 .heft-cover.zwei { width: min(27rem, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .kaufheft { border-top: 2px solid var(--accent); padding: 1.1rem 0 1.5rem; max-width: 52rem; }
 .kaufheft h3 { margin: 0 0 .2rem; font-size: 1.2rem; } .kaufheft p { margin: 0 0 .9rem; color: var(--muted); font-size: .97rem; }
+.schule ul { margin: 0 0 1.2rem; padding-left: 1.2rem; } .schule li { margin-bottom: .4rem; } .schule { margin-top: 2.2rem; scroll-margin-top: 6rem; }
 .proben { font-size: .97rem; margin: .8rem 0 0 !important; }
 .kpis.drei { margin-bottom: 2rem; }
 .verzicht { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; max-width: 46rem; margin: 0 0 1.4rem; font-size: .97rem; color: var(--muted); cursor: pointer; }
@@ -178,12 +179,13 @@
 <section id="bestellen">
   <div class="container">
     <p class="rubrik">05 / Preis und Bestellung</p>
-    <h2>7,90 € je Heft, für eine Lehrkraft und ihre Klassen.</h2>
-    <p class="lead">Mit dem Kauf darf eine Lehrkraft das Heft für die eigenen Klassen kopieren, unverändert und mit Quellenangabe. Das Lösungsheft ist immer dabei.</p>
-    <ul class="kpis drei">
+    <h2>7,90 € für eine Lehrkraft. 99 € für die ganze Schule.</h2>
+    <p class="lead">Beide Preise gelten je Heft. Eine Lehrkraft darf das Heft für die eigenen Klassen kopieren, mit der Schullizenz darf es das ganze Kollegium. Immer unverändert und mit Quellenangabe. Das Lösungsheft ist dabei.</p>
+    <ul class="kpis">
       <li class="kpi"><strong>7,90 €</strong><span>je Heft mit Lösungsheft als PDF, Deutsch, Englisch oder Ukrainisch</span></li>
+      <li class="kpi"><strong>99 €</strong><span>Schullizenz je Heft, für alle Lehrkräfte einer Schule, auf Rechnung. <a href="#schullizenz">Zur Schullizenz</a></span></li>
       <li class="kpi"><strong>Kostenfrei</strong><span>für ukrainische Schulen, mit Lösungsheft</span></li>
-      <li class="kpi"><strong>Auf Anfrage</strong><span>Lizenzen für ganze Schulen, Kursanbieter und Verlage</span></li>
+      <li class="kpi"><strong>Auf Anfrage</strong><span>Lizenzen für Kursanbieter und Verlage</span></li>
     </ul>
     <ol class="ablauf">
       <li><strong>Heft und Sprache wählen</strong><span>Häkchen setzen, Ausgabe wählen. Der Knopf führt direkt zur Kasse bei PayPal.</span></li>
@@ -201,6 +203,10 @@
         <p class="proben">Kostenlose Leseprobe (PDF, 8 Seiten): <a href="assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_DE.pdf">Deutsch</a> · <a href="assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_EN.pdf">Englisch</a> · <a href="assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_UA.pdf">Ukrainisch</a></p></div>
     </form>
     <p class="hinweis">7,90 € je Heft ist der Endpreis, es kommen keine Versandkosten dazu. Verkäufer: Thomas Marcus Köhler, <a href="impressum.html">Impressum</a> · <a href="widerruf.html">Widerrufsbelehrung</a> · <a href="datenschutz.html#paypal">Datenschutz</a>. Lieber ohne PayPal? <a href="mailto:info@thepatternmind.de?subject=Bestellung%20Lernheft">Schreiben Sie uns</a>.</p>
+    <div class="kaufheft schule" id="schullizenz"><h3>Schullizenz · 99 € je Heft</h3><p>Ein Kauf für die ganze Schule, bezahlt wird auf Rechnung.</p>
+      <ul><li>Alle Lehrkräfte einer Schule kopieren das Heft für ihre Klassen, so oft sie es brauchen und ohne zeitliche Begrenzung.</li><li>Das Heft darf auf die Lernplattform der Schule, wenn der Zugang mit Passwort geschützt ist.</li><li>Alle drei Sprachen sind dabei: Deutsch, Englisch und Ukrainisch.</li><li>Das Lösungsheft gehört dazu, für Lehrkräfte.</li></ul>
+      <div class="buttons"><a class="btn btn-voll" href="mailto:info@thepatternmind.de?subject=Bestellung%20Schullizenz%20Lernheft&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20bestellen%20die%20Schullizenz%20%2899%20%E2%82%AC%20je%20Heft%29%20auf%20Rechnung.%0D%0A%0D%0AHeft%20%281%2C%202%20oder%20beide%29%3A%20%0D%0AName%20der%20Schule%3A%20%0D%0ARechnungsanschrift%3A%20%0D%0AAnsprechperson%3A%20%0D%0AE-Mail-Adresse%20f%C3%BCr%20PDFs%20und%20Rechnung%3A%20%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen%0D%0A">Schullizenz bestellen · 99 €</a></div>
+      <p class="proben">Der Knopf öffnet eine vorbereitete E-Mail an <a href="mailto:info@thepatternmind.de">info@thepatternmind.de</a>. Der Vertrag kommt mit unserer Bestätigung zustande. PDF-Dateien und Rechnung kommen per E-Mail, spätestens nach zwei Werktagen. 99 € je Heft ist der Endpreis.</p></div>
     <div class="ua" lang="uk">
       <p><strong>Для українських шкіл — безкоштовно</strong></p>
       <p>Посібники «Лейпциг, Лейбніц і мільярди транзисторів» та «Машина, яка вчиться на помилках» доступні українською мовою. Українські школи отримують їх разом із відповідями безкоштовно й можуть копіювати для своїх уроків.</p>

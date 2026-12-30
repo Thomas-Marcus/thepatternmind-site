@@ -47,6 +47,7 @@
 .heft-cover.zwei { width: min(27rem, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .kaufheft { border-top: 2px solid var(--accent); padding: 1.1rem 0 1.5rem; max-width: 52rem; }
 .kaufheft h3 { margin: 0 0 .2rem; font-size: 1.2rem; } .kaufheft p { margin: 0 0 .9rem; color: var(--muted); font-size: .97rem; }
+.schule ul { margin: 0 0 1.2rem; padding-left: 1.2rem; } .schule li { margin-bottom: .4rem; } .schule { margin-top: 2.2rem; scroll-margin-top: 6rem; }
 .proben { font-size: .97rem; margin: .8rem 0 0 !important; }
 .kpis.drei { margin-bottom: 2rem; }
 .verzicht { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; max-width: 46rem; margin: 0 0 1.4rem; font-size: .97rem; color: var(--muted); cursor: pointer; }
@@ -177,12 +178,13 @@
 <section id="order">
   <div class="container">
     <p class="rubrik">05 / Price and ordering</p>
-    <h2>€7.90 per booklet, for one teacher and their classes.</h2>
-    <p class="lead">With the purchase, one teacher may copy the booklet for their own classes, unchanged and with the source named. The answer booklet is always included.</p>
-    <ul class="kpis drei">
+    <h2>€7.90 for one teacher. €99 for the whole school.</h2>
+    <p class="lead">Both prices are per booklet. One teacher may copy the booklet for their own classes; with the school licence, the entire teaching staff may do so. Always unchanged and with the source named. The answer booklet is included.</p>
+    <ul class="kpis">
       <li class="kpi"><strong>€7.90</strong><span>per booklet with answer booklet as PDFs, in English, German or Ukrainian</span></li>
+      <li class="kpi"><strong>€99</strong><span>School licence per booklet, for all teachers at one school, by invoice. <a href="#school-licence">See the school licence</a></span></li>
       <li class="kpi"><strong>Free of charge</strong><span>for schools in Ukraine, including the answer booklet</span></li>
-      <li class="kpi"><strong>On request</strong><span>Licences for whole schools, course providers and publishers</span></li>
+      <li class="kpi"><strong>On request</strong><span>Licences for course providers and publishers</span></li>
     </ul>
     <ol class="ablauf">
       <li><strong>Choose booklet and language</strong><span>Tick the box and choose your edition. The button takes you straight to PayPal.</span></li>
@@ -200,6 +202,10 @@
         <p class="proben">Free sample (PDF, 8 pages): <a href="../assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_EN.pdf">English</a> · <a href="../assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_DE.pdf">German</a> · <a href="../assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_UA.pdf">Ukrainian</a></p></div>
     </form>
     <p class="hinweis">€7.90 per booklet is the final price, with no delivery costs. Seller: Thomas Marcus Köhler, <a href="../impressum.html">legal notice (German)</a> · <a href="withdrawal.html">right of withdrawal</a> · <a href="../datenschutz.html#paypal">privacy policy (German)</a>. Prefer not to use PayPal? <a href="mailto:info@thepatternmind.de?subject=Order%20Booklet">Write to us</a>.</p>
+    <div class="kaufheft schule" id="school-licence"><h3>School licence · €99 per booklet</h3><p>One purchase for the whole school, paid by invoice.</p>
+      <ul><li>All teachers at one school may copy the booklet for their classes, as often as they need and with no time limit.</li><li>The booklet may be placed on the school’s learning platform, provided that access is password-protected.</li><li>All three languages are included: English, German and Ukrainian.</li><li>The answer booklet is part of the licence, for teachers.</li></ul>
+      <div class="buttons"><a class="btn btn-voll" href="mailto:info@thepatternmind.de?subject=Order%3A%20school%20licence&amp;body=Dear%20Mr%20K%C3%B6hler%2C%0D%0A%0D%0AWe%20should%20like%20to%20order%20the%20school%20licence%20%28%E2%82%AC99%20per%20booklet%29%20by%20invoice.%0D%0A%0D%0ABooklet%20%281%2C%202%20or%20both%29%3A%20%0D%0AName%20of%20the%20school%3A%20%0D%0AInvoice%20address%3A%20%0D%0AContact%20person%3A%20%0D%0AEmail%20address%20for%20the%20PDFs%20and%20the%20invoice%3A%20%0D%0A%0D%0AYours%20sincerely%2C%0D%0A">Order a school licence · €99</a></div>
+      <p class="proben">The button opens a prepared email to <a href="mailto:info@thepatternmind.de">info@thepatternmind.de</a>. The contract is concluded when we confirm your order. The PDFs and the invoice follow by email, within two working days at the latest. €99 per booklet is the final price.</p></div>
     <div class="ua" lang="uk">
       <p><strong>Для українських шкіл — безкоштовно</strong></p>
       <p>Посібники «Лейпциг, Лейбніц і мільярди транзисторів» та «Машина, яка вчиться на помилках» доступні українською мовою. Українські школи отримують їх разом із відповідями безкоштовно й можуть копіювати для своїх уроків.</p>
