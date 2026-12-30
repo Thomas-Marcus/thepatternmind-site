@@ -48,6 +48,11 @@
 .kaufheft { border-top: 2px solid var(--accent); padding: 1.1rem 0 1.5rem; max-width: 52rem; }
 .kaufheft h3 { margin: 0 0 .2rem; font-size: 1.2rem; } .kaufheft p { margin: 0 0 .9rem; color: var(--muted); font-size: .97rem; }
 .schule ul { margin: 0 0 1.2rem; padding-left: 1.2rem; } .schule li { margin-bottom: .4rem; } .schule { margin-top: 2.2rem; scroll-margin-top: 6rem; }
+.wahl { border: 0; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 52rem; } .wahl legend { font-weight: 700; font-size: 1.2rem; padding: 0; margin-bottom: .7rem; }
+.wahl label { display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); cursor: pointer; } .wahl label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.wahl input { grid-row: span 2; width: 1.2rem; height: 1.2rem; margin: .2rem 0 0; accent-color: var(--accent); } .wahl span { color: var(--muted); font-size: .95rem; }
+.kauf .pl, .kauf:has([name=stufe][value=L]:checked) .pe { display: none; } .kauf:has([name=stufe][value=L]:checked) .pl { display: inline; }
+@media (max-width: 620px) { .wahl { grid-template-columns: 1fr; } }
 .proben { font-size: .97rem; margin: .8rem 0 0 !important; }
 .kpis.drei { margin-bottom: 2rem; }
 .verzicht { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; max-width: 46rem; margin: 0 0 1.4rem; font-size: .97rem; color: var(--muted); cursor: pointer; }
@@ -179,30 +184,31 @@
 <section id="bestellen">
   <div class="container">
     <p class="rubrik">05 / Preis und Bestellung</p>
-    <h2>7,90 € für eine Lehrkraft. 99 € für die ganze Schule.</h2>
-    <p class="lead">Beide Preise gelten je Heft. Eine Lehrkraft darf das Heft für die eigenen Klassen kopieren, mit der Schullizenz darf es das ganze Kollegium. Immer unverändert und mit Quellenangabe. Das Lösungsheft ist dabei.</p>
+    <h2>Für eine Person, für die eigenen Klassen oder für die ganze Schule.</h2>
+    <p class="lead">Alle Preise gelten je Heft als PDF, mit Lösungsheft. Kopien bleiben immer unverändert und nennen die Quelle.</p>
     <ul class="kpis">
-      <li class="kpi"><strong>7,90 €</strong><span>je Heft mit Lösungsheft als PDF, Deutsch, Englisch oder Ukrainisch</span></li>
-      <li class="kpi"><strong>99 €</strong><span>Schullizenz je Heft, für alle Lehrkräfte einer Schule, auf Rechnung. <a href="#schullizenz">Zur Schullizenz</a></span></li>
+      <li class="kpi"><strong>7,90 €</strong><span><b>Einzelheft.</b> Für eine Person: Schülerinnen und Schüler, Eltern, Selbststudium.</span></li>
+      <li class="kpi"><strong>24,90 €</strong><span><b>Lehrerlizenz.</b> Eine Lehrkraft kopiert das Heft für die eigenen Klassen. Bei 25 Lernenden ist das rund 1 € pro Kopf.</span></li>
+      <li class="kpi"><strong>99 €</strong><span><b>Schullizenz.</b> Für alle Lehrkräfte einer Schule, auf Rechnung. <a href="#schullizenz">Zur Schullizenz</a></span></li>
       <li class="kpi"><strong>Kostenfrei</strong><span>für ukrainische Schulen, mit Lösungsheft</span></li>
-      <li class="kpi"><strong>Auf Anfrage</strong><span>Lizenzen für Kursanbieter und Verlage</span></li>
     </ul>
     <ol class="ablauf">
-      <li><strong>Heft und Sprache wählen</strong><span>Häkchen setzen, Ausgabe wählen. Der Knopf führt direkt zur Kasse bei PayPal.</span></li>
+      <li><strong>Umfang, Heft und Sprache wählen</strong><span>Einzelheft oder Lehrerlizenz, dann Häkchen setzen und Ausgabe wählen. Der Knopf führt direkt zur Kasse bei PayPal.</span></li>
       <li><strong>Bezahlen</strong><span>Mit PayPal. Je nach Anzeige geht es auch mit Karte, ohne PayPal-Konto.</span></li>
       <li><strong>Loslegen</strong><span>Heft und Lösungsheft kommen als PDF an die bei PayPal hinterlegte E-Mail-Adresse, spätestens nach zwei Werktagen.</span></li>
     </ol>
     <form class="kauf" method="post" action="https://stats.thepatternmind.de/lernheft/kauf.php" accept-charset="utf-8">
       <input type="hidden" name="lang" value="de">
+      <fieldset class="wahl"><legend>Für wen ist das Heft?</legend><label><input type="radio" name="stufe" value="E" checked><strong>Einzelheft · 7,90 €</strong><span>Für eine Person</span></label><label><input type="radio" name="stufe" value="L"><strong>Lehrerlizenz · 24,90 €</strong><span>Eine Lehrkraft kopiert für ihre eigenen Klassen</span></label></fieldset>
       <label class="verzicht"><input type="checkbox" name="custom" value="WIDERRUF-ZUSTIMMUNG-1" required><span>Ich stimme ausdrücklich zu, dass THE PATTERN MIND vor Ablauf der Widerrufsfrist mit der Ausführung des Vertrags beginnt und mir die PDF-Dateien sofort schickt. Mir ist bekannt, dass ich dadurch mit Beginn der Ausführung mein <a href="widerruf.html">Widerrufsrecht</a> verliere.</span></label>
       <div class="kaufheft"><h3>Heft 1 · Leipzig, Leibniz und die Milliarden Transistoren</h3><p>Von 0 und 1 bis zum Chip. Mit Lösungsheft, als PDF.</p>
-        <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH1-DE">Deutsch kaufen · 7,90 €</button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-EN">Englisch kaufen · 7,90 €</button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-UA">Ukrainisch kaufen · 7,90 €</button></div>
+        <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH1-DE">Deutsch kaufen · <span class="pe">7,90 €</span><span class="pl">24,90 €</span></button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-EN">Englisch kaufen · <span class="pe">7,90 €</span><span class="pl">24,90 €</span></button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-UA">Ukrainisch kaufen · <span class="pe">7,90 €</span><span class="pl">24,90 €</span></button></div>
         <p class="proben">Kostenlose Leseprobe (PDF, 8 Seiten): <a href="assets/downloads/Leipzig_Leibniz_Transistoren_V16_Leseprobe_DE.pdf">Deutsch</a> · <a href="assets/downloads/Leipzig_Leibniz_Transistoren_V16_Leseprobe_EN.pdf">Englisch</a> · <a href="assets/downloads/Leipzig_Leibniz_Transistoren_V16_Leseprobe_UA.pdf">Ukrainisch</a></p></div>
       <div class="kaufheft"><h3>Heft 2 · Die Maschine, die aus Fehlern lernt</h3><p>Wie künstliche Intelligenz lernt. Mit Lösungsheft, als PDF.</p>
-        <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH2-DE">Deutsch kaufen · 7,90 €</button><button class="btn btn-voll" type="submit" name="item_number" value="LH2-EN">Englisch kaufen · 7,90 €</button><button class="btn btn-voll" type="submit" name="item_number" value="LH2-UA">Ukrainisch kaufen · 7,90 €</button></div>
+        <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH2-DE">Deutsch kaufen · <span class="pe">7,90 €</span><span class="pl">24,90 €</span></button><button class="btn btn-voll" type="submit" name="item_number" value="LH2-EN">Englisch kaufen · <span class="pe">7,90 €</span><span class="pl">24,90 €</span></button><button class="btn btn-voll" type="submit" name="item_number" value="LH2-UA">Ukrainisch kaufen · <span class="pe">7,90 €</span><span class="pl">24,90 €</span></button></div>
         <p class="proben">Kostenlose Leseprobe (PDF, 8 Seiten): <a href="assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_DE.pdf">Deutsch</a> · <a href="assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_EN.pdf">Englisch</a> · <a href="assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_UA.pdf">Ukrainisch</a></p></div>
     </form>
-    <p class="hinweis">7,90 € je Heft ist der Endpreis, es kommen keine Versandkosten dazu. Verkäufer: Thomas Marcus Köhler, <a href="impressum.html">Impressum</a> · <a href="widerruf.html">Widerrufsbelehrung</a> · <a href="datenschutz.html#paypal">Datenschutz</a>. Lieber ohne PayPal? <a href="mailto:info@thepatternmind.de?subject=Bestellung%20Lernheft">Schreiben Sie uns</a>.</p>
+    <p class="hinweis">Alle Preise sind Endpreise, es kommen keine Versandkosten dazu. Lizenzen für Kursanbieter und Verlage gibt es <a href="mailto:info@thepatternmind.de?subject=Lizenzanfrage%20Lernhefte">auf Anfrage</a>. Verkäufer: Thomas Marcus Köhler, <a href="impressum.html">Impressum</a> · <a href="widerruf.html">Widerrufsbelehrung</a> · <a href="datenschutz.html#paypal">Datenschutz</a>. Lieber ohne PayPal? <a href="mailto:info@thepatternmind.de?subject=Bestellung%20Lernheft">Schreiben Sie uns</a>.</p>
     <div class="kaufheft schule" id="schullizenz"><h3>Schullizenz · 99 € je Heft</h3><p>Ein Kauf für die ganze Schule, bezahlt wird auf Rechnung.</p>
       <ul><li>Alle Lehrkräfte einer Schule kopieren das Heft für ihre Klassen, so oft sie es brauchen und ohne zeitliche Begrenzung.</li><li>Das Heft darf auf die Lernplattform der Schule, wenn der Zugang mit Passwort geschützt ist.</li><li>Alle drei Sprachen sind dabei: Deutsch, Englisch und Ukrainisch.</li><li>Das Lösungsheft gehört dazu, für Lehrkräfte.</li></ul>
       <div class="buttons"><a class="btn btn-voll" href="mailto:info@thepatternmind.de?subject=Bestellung%20Schullizenz%20Lernheft&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20bestellen%20die%20Schullizenz%20%2899%20%E2%82%AC%20je%20Heft%29%20auf%20Rechnung.%0D%0A%0D%0AHeft%20%281%2C%202%20oder%20beide%29%3A%20%0D%0AName%20der%20Schule%3A%20%0D%0ARechnungsanschrift%3A%20%0D%0AAnsprechperson%3A%20%0D%0AE-Mail-Adresse%20f%C3%BCr%20PDFs%20und%20Rechnung%3A%20%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen%0D%0A">Schullizenz bestellen · 99 €</a></div>

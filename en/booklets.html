@@ -48,6 +48,11 @@
 .kaufheft { border-top: 2px solid var(--accent); padding: 1.1rem 0 1.5rem; max-width: 52rem; }
 .kaufheft h3 { margin: 0 0 .2rem; font-size: 1.2rem; } .kaufheft p { margin: 0 0 .9rem; color: var(--muted); font-size: .97rem; }
 .schule ul { margin: 0 0 1.2rem; padding-left: 1.2rem; } .schule li { margin-bottom: .4rem; } .schule { margin-top: 2.2rem; scroll-margin-top: 6rem; }
+.wahl { border: 0; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 52rem; } .wahl legend { font-weight: 700; font-size: 1.2rem; padding: 0; margin-bottom: .7rem; }
+.wahl label { display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); cursor: pointer; } .wahl label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.wahl input { grid-row: span 2; width: 1.2rem; height: 1.2rem; margin: .2rem 0 0; accent-color: var(--accent); } .wahl span { color: var(--muted); font-size: .95rem; }
+.kauf .pl, .kauf:has([name=stufe][value=L]:checked) .pe { display: none; } .kauf:has([name=stufe][value=L]:checked) .pl { display: inline; }
+@media (max-width: 620px) { .wahl { grid-template-columns: 1fr; } }
 .proben { font-size: .97rem; margin: .8rem 0 0 !important; }
 .kpis.drei { margin-bottom: 2rem; }
 .verzicht { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; max-width: 46rem; margin: 0 0 1.4rem; font-size: .97rem; color: var(--muted); cursor: pointer; }
@@ -178,30 +183,31 @@
 <section id="order">
   <div class="container">
     <p class="rubrik">05 / Price and ordering</p>
-    <h2>€7.90 for one teacher. €99 for the whole school.</h2>
-    <p class="lead">Both prices are per booklet. One teacher may copy the booklet for their own classes; with the school licence, the entire teaching staff may do so. Always unchanged and with the source named. The answer booklet is included.</p>
+    <h2>For one person, for one teacher’s classes or for the whole school.</h2>
+    <p class="lead">All prices are per booklet as a PDF, including the answer booklet. Copies always remain unchanged and name the source.</p>
     <ul class="kpis">
-      <li class="kpi"><strong>€7.90</strong><span>per booklet with answer booklet as PDFs, in English, German or Ukrainian</span></li>
-      <li class="kpi"><strong>€99</strong><span>School licence per booklet, for all teachers at one school, by invoice. <a href="#school-licence">See the school licence</a></span></li>
+      <li class="kpi"><strong>€7.90</strong><span><b>Single copy.</b> For one person: pupils, parents, private study.</span></li>
+      <li class="kpi"><strong>€24.90</strong><span><b>Teacher licence.</b> One teacher copies the booklet for their own classes. With 25 pupils, that is about €1 each.</span></li>
+      <li class="kpi"><strong>€99</strong><span><b>School licence.</b> For all teachers at one school, by invoice. <a href="#school-licence">See the school licence</a></span></li>
       <li class="kpi"><strong>Free of charge</strong><span>for schools in Ukraine, including the answer booklet</span></li>
-      <li class="kpi"><strong>On request</strong><span>Licences for course providers and publishers</span></li>
     </ul>
     <ol class="ablauf">
-      <li><strong>Choose booklet and language</strong><span>Tick the box and choose your edition. The button takes you straight to PayPal.</span></li>
+      <li><strong>Choose licence, booklet and language</strong><span>Single copy or teacher licence, then tick the box and choose your edition. The button takes you straight to PayPal.</span></li>
       <li><strong>Pay</strong><span>With PayPal. Depending on what PayPal offers you, a card without a PayPal account works too.</span></li>
       <li><strong>Get started</strong><span>Both PDFs are sent to the email address registered with PayPal, within two working days at the latest.</span></li>
     </ol>
     <form class="kauf" method="post" action="https://stats.thepatternmind.de/lernheft/kauf.php" accept-charset="utf-8">
       <input type="hidden" name="lang" value="en">
+      <fieldset class="wahl"><legend>Who is the booklet for?</legend><label><input type="radio" name="stufe" value="E" checked><strong>Single copy · €7.90</strong><span>For one person</span></label><label><input type="radio" name="stufe" value="L"><strong>Teacher licence · €24.90</strong><span>One teacher copies it for their own classes</span></label></fieldset>
       <label class="verzicht"><input type="checkbox" name="custom" value="WIDERRUF-ZUSTIMMUNG-1-EN" required><span>I expressly agree that THE PATTERN MIND begins performing the contract before the withdrawal period ends and sends me the PDF files. I acknowledge that I thereby lose my <a href="withdrawal.html">right of withdrawal</a> once performance has begun.</span></label>
       <div class="kaufheft"><h3>Booklet 1 · Leipzig, Leibniz and Billions of Transistors</h3><p>From 0 and 1 to the chip. With answer booklet, as PDFs.</p>
-        <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH1-EN">Buy in English · €7.90</button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-DE">Buy in German · €7.90</button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-UA">Buy in Ukrainian · €7.90</button></div>
+        <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH1-EN">Buy in English · <span class="pe">€7.90</span><span class="pl">€24.90</span></button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-DE">Buy in German · <span class="pe">€7.90</span><span class="pl">€24.90</span></button><button class="btn btn-voll" type="submit" name="item_number" value="LH1-UA">Buy in Ukrainian · <span class="pe">€7.90</span><span class="pl">€24.90</span></button></div>
         <p class="proben">Free sample (PDF, 8 pages): <a href="../assets/downloads/Leipzig_Leibniz_Transistoren_V16_Leseprobe_EN.pdf">English</a> · <a href="../assets/downloads/Leipzig_Leibniz_Transistoren_V16_Leseprobe_DE.pdf">German</a> · <a href="../assets/downloads/Leipzig_Leibniz_Transistoren_V16_Leseprobe_UA.pdf">Ukrainian</a></p></div>
       <div class="kaufheft"><h3>Booklet 2 · The Machine That Learns from Its Mistakes</h3><p>How artificial intelligence learns. With answer booklet, as PDFs.</p>
-        <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH2-EN">Buy in English · €7.90</button><button class="btn btn-voll" type="submit" name="item_number" value="LH2-DE">Buy in German · €7.90</button><button class="btn btn-voll" type="submit" name="item_number" value="LH2-UA">Buy in Ukrainian · €7.90</button></div>
+        <div class="buttons"><button class="btn btn-voll" type="submit" name="item_number" value="LH2-EN">Buy in English · <span class="pe">€7.90</span><span class="pl">€24.90</span></button><button class="btn btn-voll" type="submit" name="item_number" value="LH2-DE">Buy in German · <span class="pe">€7.90</span><span class="pl">€24.90</span></button><button class="btn btn-voll" type="submit" name="item_number" value="LH2-UA">Buy in Ukrainian · <span class="pe">€7.90</span><span class="pl">€24.90</span></button></div>
         <p class="proben">Free sample (PDF, 8 pages): <a href="../assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_EN.pdf">English</a> · <a href="../assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_DE.pdf">German</a> · <a href="../assets/downloads/Die_Maschine_die_aus_Fehlern_lernt_Leseprobe_UA.pdf">Ukrainian</a></p></div>
     </form>
-    <p class="hinweis">€7.90 per booklet is the final price, with no delivery costs. Seller: Thomas Marcus Köhler, <a href="../impressum.html">legal notice (German)</a> · <a href="withdrawal.html">right of withdrawal</a> · <a href="../datenschutz.html#paypal">privacy policy (German)</a>. Prefer not to use PayPal? <a href="mailto:info@thepatternmind.de?subject=Order%20Booklet">Write to us</a>.</p>
+    <p class="hinweis">All prices are final, with no delivery costs. Licences for course providers and publishers are available <a href="mailto:info@thepatternmind.de?subject=Licence%20enquiry">on request</a>. Seller: Thomas Marcus Köhler, <a href="../impressum.html">legal notice (German)</a> · <a href="withdrawal.html">right of withdrawal</a> · <a href="../datenschutz.html#paypal">privacy policy (German)</a>. Prefer not to use PayPal? <a href="mailto:info@thepatternmind.de?subject=Order%20Booklet">Write to us</a>.</p>
     <div class="kaufheft schule" id="school-licence"><h3>School licence · €99 per booklet</h3><p>One purchase for the whole school, paid by invoice.</p>
       <ul><li>All teachers at one school may copy the booklet for their classes, as often as they need and with no time limit.</li><li>The booklet may be placed on the school’s learning platform, provided that access is password-protected.</li><li>All three languages are included: English, German and Ukrainian.</li><li>The answer booklet is part of the licence, for teachers.</li></ul>
       <div class="buttons"><a class="btn btn-voll" href="mailto:info@thepatternmind.de?subject=Order%3A%20school%20licence&amp;body=Dear%20Mr%20K%C3%B6hler%2C%0D%0A%0D%0AWe%20should%20like%20to%20order%20the%20school%20licence%20%28%E2%82%AC99%20per%20booklet%29%20by%20invoice.%0D%0A%0D%0ABooklet%20%281%2C%202%20or%20both%29%3A%20%0D%0AName%20of%20the%20school%3A%20%0D%0AInvoice%20address%3A%20%0D%0AContact%20person%3A%20%0D%0AEmail%20address%20for%20the%20PDFs%20and%20the%20invoice%3A%20%0D%0A%0D%0AYours%20sincerely%2C%0D%0A">Order a school licence · €99</a></div>
