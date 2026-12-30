@@ -22,9 +22,16 @@
 <link rel="alternate" hreflang="de" href="https://thepatternmind.de/lernhefte.html">
 <link rel="alternate" hreflang="x-default" href="https://thepatternmind.de/lernhefte.html">
 <style>
+.p-lernhefte .hero { padding: 2.4rem 0 2.8rem; }
+.p-lernhefte .hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.p-lernhefte .hero .sub { font-size: 1.08rem; margin-bottom: 1.3rem; }
+.warum { margin: 0 0 1.6rem; padding: .2rem 0 .2rem 1.3rem; border-left: 3px solid var(--accent); max-width: 40rem; }
+.warum h2 { font-size: 1.15rem; margin: 0 0 .4rem; color: var(--accent); }
+.warum p { margin: 0 0 .5rem; font-size: 1.05rem; line-height: 1.55; }
+.warum .signatur-name { font-size: 1.15rem; margin-right: 1rem; }
 .signatur { margin-top: 1.4rem; }
 .signatur-name { font-style: italic; font-weight: 600; font-size: 1.45rem; color: var(--gold); }
-.heft-cover { justify-self: center; width: min(21rem, 100%); }
+.heft-cover { justify-self: center; width: min(19rem, 100%); }
 .heft-cover img { width: 100%; border-radius: 4px; box-shadow: 0 24px 50px rgba(0,0,0,.5); }
 .text { max-width: 44rem; }
 .text p { font-size: 1.1rem; line-height: 1.65; }
@@ -42,7 +49,7 @@
 .ablauf span { color: var(--muted); font-size: .97rem; }
 .ua { margin-top: 2.5rem; padding: 1.5rem 1.8rem; border-left: 3px solid var(--accent); background: var(--card); }
 .ua p { margin: 0 0 .6rem; } .ua p:last-child { margin: 0; }
-@media (max-width: 820px) { .heft-cover { order: 0; width: 15rem; justify-self: start; } .kpis.drei, .ablauf { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .heft-cover { order: 0; width: 15rem; justify-self: start; } .kpis.drei, .ablauf { grid-template-columns: 1fr; } .warum .signatur-name { display: block; margin: 0 0 .3rem; } }
 </style>
 <script src="assets/stats.js" defer></script>
 </head>
@@ -70,6 +77,11 @@
         <div class="balken"></div>
         <h1>Lernhefte für alle, die es wirklich verstehen wollen.</h1>
         <p class="sub">Heft 1 zeigt, wie aus 0 und 1 Computer und künstliche Intelligenz entstehen: Schritt für Schritt erklärt und mit Quellen belegt. Empfohlen ab Jahrgangsstufe 9.</p>
+        <div class="warum">
+          <h2>Warum es dieses Heft gibt</h2>
+          <p>In der Schule habe ich häufig Dinge übersprungen und konnte sie mir später nicht erklären. Manche Lehrer haben mich erreicht, ihnen bin ich bis heute dankbar. Anderen konnte ich nicht folgen. Aus dieser Motivation ist dieses Heft entstanden: Es soll Schülerinnen und Schüler fesseln und sie Schritt für Schritt nachvollziehen lassen, wie die Dinge zusammenhängen.</p>
+          <p><span class="signatur-name">Thomas Marcus Köhler</span> <a href="#motivation">Ganze Geschichte lesen</a></p>
+        </div>
         <div class="buttons">
           <a class="btn btn-voll" href="assets/downloads/Leipzig_Leibniz_Transistoren_V15_Leseprobe_DE.pdf">Leseprobe ansehen (PDF, 6 Seiten)</a>
           <a class="btn btn-linie" href="#bestellen">Heft bestellen</a>
