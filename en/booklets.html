@@ -90,15 +90,15 @@
 .marke { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; padding: .15rem .6rem; font-size: .85rem; font-weight: 700; margin: 0 0 .9rem; }
 .themen li.extra { list-style: none; }
 @media (max-width: 820px) { .heft { grid-template-columns: 1fr; } .heft .deck { width: 11rem; } .punkte { grid-template-columns: 1fr; } }
-.ausblick ul { grid-template-columns: repeat(2, 1fr); } @media (max-width: 820px) { .ausblick ul { grid-template-columns: 1fr; } }
+.ausblick ul { grid-template-columns: repeat(3, 1fr); } @media (max-width: 820px) { .ausblick ul { grid-template-columns: 1fr; } }
 .stufen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin: 1.8rem 0 2rem; }
 .stufe { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 6px; padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; }
 .stufe.klein { border-top-color: #3FC1B0; } .stufe h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0; line-height: 1.15; } .stufe.klein h2 { color: #7FD0CE; } .stufe.gross h2 { color: var(--gold-hell); }
 .stufe > p { margin: .35rem 0 1.1rem; color: var(--muted); }
-.stufe .inhalt { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.3rem; align-items: start; margin-bottom: 1.3rem; } .stufe .bilder { display: grid; gap: .5rem; } .stufe.gross .bilder { grid-template-columns: 1fr 1fr; } .stufe img { width: 100%; height: auto; display: block; border-radius: 3px; border: 1px solid var(--line); }
+.stufe .inhalt { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.3rem; align-items: start; margin-bottom: 1.3rem; } .stufe .bilder { display: grid; gap: .5rem; } .stufe .bilder { grid-template-columns: 1fr 1fr; } .stufe img { width: 100%; height: auto; display: block; border-radius: 3px; border: 1px solid var(--line); }
 .stufe ul { list-style: none; margin: 0; padding: 0; } .stufe li { margin: 0 0 .75rem; line-height: 1.35; } .stufe li b { display: block; font-size: .82rem; letter-spacing: .06em; color: var(--muted); } .stufe li a { text-decoration: none; font-weight: 600; } .stufe li a:hover { text-decoration: underline; }
 .stufe .buttons { margin-top: auto; } .p-lernhefte .hero .sub { max-width: 46rem; margin-bottom: 0; } .p-lernhefte .hero .warum { margin-bottom: 0; max-width: 56rem; }
-@media (max-width: 820px) { .stufen { grid-template-columns: 1fr; } } @media (max-width: 480px) { .stufe .inhalt { grid-template-columns: 8.5rem 1fr; gap: 1rem; } }
+@media (min-width: 481px) { .stufe.klein .inhalt { grid-template-columns: 17rem 1fr; } } @media (max-width: 820px) { .stufen { grid-template-columns: 1fr; } } @media (max-width: 480px) { .stufe .inhalt { grid-template-columns: 8.5rem 1fr; gap: 1rem; } }
 </style>
 <script src="../assets/stats.js" defer></script>
 </head>
@@ -125,7 +125,7 @@
         <p class="sub">Explained step by step and solved with pencil and paper. For primary school with the Zorgs, for ages 14 and up backed by sources and ready to be checked by hand.</p>
     <div class="stufen">
       <div class="stufe klein"><h2>Ages 8 to 10</h2><p>The Zorgs: play, cut out, puzzle</p>
-        <div class="inhalt"><div class="bilder"><img src="../assets/img/zorgs-01-en-v1.webp" width="900" height="1273" alt="Cover of volume 1 of the Zorgs: Byte and Ping sit on their letterboxes while a letter with a heart flies towards Ping."></div><ul><li><b>Volume 1 · new</b><a href="#zorgs-volume-1">Why Does Byte’s Post End Up with Ping?</a></li><li><b>Volume 2 · in progress</b><a href="#ausblick">Why Does Ping’s Lamp Stay Dark?</a></li></ul></div>
+        <div class="inhalt"><div class="bilder"><img src="../assets/img/zorgs-01-en-v1.webp" width="900" height="1273" alt="Cover of volume 1 of the Zorgs: Byte and Ping sit on their letterboxes while a letter with a heart flies towards Ping."><img src="../assets/img/zorgs-02-en-v1.webp" width="900" height="1273" alt="Cover of volume 2 of the Zorgs: in the dark, Ping presses the yellow doorbell button instead of the red light button, and the red circuit to the lamp is open."></div><ul><li><b>Volume 1 · new</b><a href="#zorgs-volume-1">Why Does Byte’s Post End Up with Ping?</a></li><li><b>Volume 2 · new</b><a href="#zorgs-volume-2">Why Does Ping’s Lamp Stay Dark?</a></li></ul></div>
         <div class="buttons"><a class="btn btn-voll" href="#zorgs-volume-1">Meet the Zorgs</a><a class="btn btn-linie" href="../assets/downloads/Zorgs_Band_1_Leseprobe_EN.pdf">Free sample (PDF)</a></div></div>
       <div class="stufe gross"><h2>Ages 14 and up</h2><p>Technology and AI from the ground up, to work out yourself</p>
         <div class="inhalt"><div class="bilder"><img src="../assets/img/lernheft-01-en-v6.webp" width="900" height="1273" alt="Cover of booklet 1 with a drawing of Gottfried Wilhelm Leibniz in a white curly wig and orange headphones in front of a city skyline."><img src="../assets/img/lernheft-02-en-v1.webp" width="900" height="1273" alt="Cover of booklet 2: a boy in a cap rides a skateboard down a curve marked with the numbers 4, 2 and 1 and a question mark."><img src="../assets/img/lernheft-03-en-v1.webp" width="900" height="1273" alt="Cover of the English edition of booklet 3: Master Ohm, a figure made of copper wire, and a small green creature inside a glowing LED"><img src="../assets/img/lernheft-04-en-v1.webp" width="900" height="1273" alt="Cover of the English edition of booklet 4: a girl with headphones sits on a wall charging her phone, with pylons and wind turbines behind her"></div><ul><li><b>Booklet 1</b><a href="#booklet-1">Leipzig, Leibniz and Billions of Transistors</a></li><li><b>Booklet 2</b><a href="#booklet-2">The Machine That Learns from Its Mistakes</a></li><li><b>Booklet 3</b><a href="#booklet-3">Electricity: How It Flows and Who Holds It Back</a></li><li><b>Booklet 4</b><a href="#booklet-4">Electricity: Where It Comes From and Why It Never Rests</a></li></ul></div>
@@ -191,7 +191,7 @@
     <div class="heft">
       <img class="deck" src="../assets/img/zorgs-01-en-v1.webp" width="900" height="1273" loading="lazy" alt="Cover of volume 1 of the Zorgs: Byte and Ping sit on their letterboxes while a letter with a heart flies towards Ping.">
       <div>
-        <p class="rubrik">02 / The Zorgs · ages 8 to 10</p>
+        <p class="rubrik">02 / The Zorgs, volume 1 · ages 8 to 10</p>
         <h3 class="titel">Why Does Byte’s Post End Up with Ping?</h3>
         <p class="marke">New · €7.90</p>
         <p>Byte is waiting for Grandma’s cake recipe, but the letter lands with Ping. Ada’s sorting machine has looked at the wrong feature. Volume 1 of the new series shows children how a machine learns and why it gets things wrong.</p>
@@ -207,6 +207,31 @@
       <div><dt>By train to the letter A</dt><dd>Railway points show what bits and bytes are: up is 1, down is 0. Eight sets of points lead to 256 stations.</dd></div>
       <div><dt>For grown-ups</dt><dd>A guide with lesson plan, curriculum links and all the answers is included.</dd></div>
       <div><dt>Format</dt><dd>A4, 16 pages, as a PDF to print. Guide: 3 pages.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="zorgs-volume-2">
+  <div class="container">
+    <div class="heft">
+      <img class="deck" src="../assets/img/zorgs-02-en-v1.webp" width="900" height="1273" loading="lazy" alt="Cover of volume 2 of the Zorgs: in the dark, Ping presses the yellow doorbell button instead of the red light button, and the red circuit to the lamp is open.">
+      <div>
+        <p class="rubrik">02 / The Zorgs, volume 2 · ages 8 to 10</p>
+        <h3 class="titel">Why Does Ping’s Lamp Stay Dark?</h3>
+        <p class="marke">New · €7.90</p>
+        <p>The last letter of the day still has to go out, but the Zorgs’ post office stays dark. And Ping did press the button! Volume 2 shows children how electricity flows, what stops it and how to give a machine commands.</p>
+        <p class="sprachen" data-b2><b>Editions:</b> English and German. Ukrainian will follow.</p>
+        <div class="buttons"><a class="btn btn-voll" href="../assets/downloads/Zorgs_Band_2_Leseprobe_EN.pdf">Free sample (PDF, 6 pages)</a></div>
+        <p class="proben">Sample also in <a href="../assets/downloads/Zorgs_Band_2_Leseprobe_DE.pdf">German</a>.</p>
+      </div>
+    </div>
+    <dl class="steps punkte">
+      <div><dt>The path of the current</dt><dd>Where is the gap? Children trace the circuit, draw their first circuit diagram and find out what conducts electricity.</dd></div>
+      <div><dt>Steering the post cart</dt><dd>16 cards and a game board: card by card, a program takes shape. When the cart runs into the wall, children look for the mistake.</dd></div>
+      <div><dt>Build your own experiment box</dt><dd>With a shopping list for about 10 to 20 euros and four experiments to match the booklet. No need to buy an expensive kit.</dd></div>
+      <div><dt>Two craft projects</dt><dd>Post by light sends secret messages in Morse code. The quiz board lights up when the answer is right.</dd></div>
+      <div><dt>Only with a grown-up</dt><dd>Children never build alone, and only with a flat 4.5-volt battery, never at a mains socket. The safety rules come before the first experiment. You build at your own responsibility.</dd></div>
+      <div><dt>Format</dt><dd>A4, 16 pages, as a PDF to print. Guide with answers and building instructions: 7 pages.</dd></div>
     </dl>
   </div>
 </section>
@@ -319,8 +344,8 @@
       <li class="kpi"><strong>Booklet 3</strong><span><b>Electricity: How It Flows and Who Holds It Back.</b> From the battery to the light-emitting diode. <a href="#order">Available now</a></span></li>
       <li class="kpi"><strong>Booklet 4</strong><span><b>Electricity: Where It Comes From and Why It Never Rests.</b> From the magnet to the charging socket. <a href="#order">Available now</a></span></li>
     </ul>
-    <div class="ausblick" id="ausblick"><h3>Coming next</h3><p>Four booklets are being planned. Titles and order may still change.</p>
-      <ul><li><i>The Zorgs, volume 2</i><b>Why Does Ping’s Lamp Stay Dark?</b><span>How electricity flows, what stops it and how to give a machine commands. For ages 8 to 10.</span></li><li><i>Booklet 5</i><b>Radio and the Internet</b><span>How does a video reach your phone without a cable?</span></li><li><i>Special issue</i><b>Cryptography</b><span>How do you send a secret when everyone is reading along?</span></li><li><i>Booklet 6</i><b>The Grid of Tomorrow</b><span>Who keeps the grid in time when sun and wind supply the power?</span></li></ul></div>
+    <div class="ausblick" id="ausblick"><h3>Coming next</h3><p>Three booklets are being planned. Titles and order may still change.</p>
+      <ul><li><i>Booklet 5</i><b>Radio and the Internet</b><span>How does a video reach your phone without a cable?</span></li><li><i>Special issue</i><b>Cryptography</b><span>How do you send a secret when everyone is reading along?</span></li><li><i>Booklet 6</i><b>The Grid of Tomorrow</b><span>Who keeps the grid in time when sun and wind supply the power?</span></li></ul></div>
   </div>
 </section>
 
