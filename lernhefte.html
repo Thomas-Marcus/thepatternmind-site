@@ -90,6 +90,14 @@
 .themen li.extra { list-style: none; }
 @media (max-width: 820px) { .heft { grid-template-columns: 1fr; } .heft .deck { width: 11rem; } .punkte { grid-template-columns: 1fr; } }
 .ausblick ul { grid-template-columns: repeat(2, 1fr); } @media (max-width: 820px) { .ausblick ul { grid-template-columns: 1fr; } }
+.stufen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin: 1.8rem 0 2rem; }
+.stufe { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 6px; padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; }
+.stufe.klein { border-top-color: #3FC1B0; } .stufe h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0; line-height: 1.15; } .stufe.klein h2 { color: #7FD0CE; } .stufe.gross h2 { color: var(--gold-hell); }
+.stufe > p { margin: .35rem 0 1.1rem; color: var(--muted); }
+.stufe .inhalt { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.3rem; align-items: start; margin-bottom: 1.3rem; } .stufe .bilder { display: grid; gap: .5rem; } .stufe.gross .bilder { grid-template-columns: 1fr 1fr; } .stufe img { width: 100%; height: auto; display: block; border-radius: 3px; border: 1px solid var(--line); }
+.stufe ul { list-style: none; margin: 0; padding: 0; } .stufe li { margin: 0 0 .75rem; line-height: 1.35; } .stufe li b { display: block; font-size: .82rem; letter-spacing: .06em; color: var(--muted); } .stufe li a { text-decoration: none; font-weight: 600; } .stufe li a:hover { text-decoration: underline; }
+.stufe .buttons { margin-top: auto; } .p-lernhefte .hero .sub { max-width: 46rem; margin-bottom: 0; } .p-lernhefte .hero .warum { margin-bottom: 0; max-width: 56rem; }
+@media (max-width: 820px) { .stufen { grid-template-columns: 1fr; } } @media (max-width: 480px) { .stufe .inhalt { grid-template-columns: 8.5rem 1fr; gap: 1rem; } }
 </style>
 <script src="assets/stats.js" defer></script>
 </head>
@@ -111,25 +119,23 @@
 
 <section class="hero">
   <div class="container">
-    <div class="grid">
-      <div>
         <p class="rubrik"><span class="tpm-name">THE PATTERN MIND</span> · Lernhefte</p>
         <div class="balken"></div>
         <h1>Lernhefte für alle, die es wirklich verstehen wollen.</h1>
-        <p class="sub">Heft 1 zeigt, wie aus 0 und 1 Computer werden. Heft 2 zeigt, wie künstliche Intelligenz lernt. Heft 3 und 4 zeigen, wie Strom fließt und woher er kommt. Schritt für Schritt erklärt, mit Quellen belegt und mit Stift und Papier nachzurechnen. Empfohlen ab Jahrgangsstufe 9. Neu für Klasse 3 und 4: die Zorgs.</p>
+        <p class="sub">Schritt für Schritt erklärt und mit Stift und Papier zu lösen. Für die Grundschule mit den Zorgs, für die Klassen 9 und 10 mit Quellen belegt und zum Nachrechnen.</p>
+    <div class="stufen">
+      <div class="stufe klein"><h2>Klasse 3 und 4</h2><p>Die Zorgs: spielen, schneiden, knobeln</p>
+        <div class="inhalt"><div class="bilder"><img src="assets/img/zorgs-01-de-v1.webp" width="900" height="1273" alt="Deckblatt von Band 1 der Zorgs: Byte und Ping sitzen auf ihren Briefkästen, ein Brief mit Herz fliegt zu Ping."></div><ul><li><b>Band 1 · erscheint in Kürze</b><a href="#zorgs-band-1">Warum landet Bytes Post bei Ping?</a></li><li><b>Band 2 · in Arbeit</b><a href="#ausblick">Warum bleibt Pings Lampe dunkel?</a></li></ul></div>
+        <div class="buttons"><a class="btn btn-voll" href="#zorgs-band-1">Zu den Zorgs</a><a class="btn btn-linie" href="assets/downloads/Zorgs_Band_1_Leseprobe_DE.pdf">Leseprobe (PDF)</a></div></div>
+      <div class="stufe gross"><h2>Klasse 9 und 10</h2><p>Technik und KI von Grund auf, zum Nachrechnen</p>
+        <div class="inhalt"><div class="bilder"><img src="assets/img/lernheft-01-de-v6.webp" width="900" height="1273" alt="Deckblatt von Heft 1 mit einer Zeichnung von Gottfried Wilhelm Leibniz mit weißer Lockenperücke und orangen Kopfhörern vor einer Stadtsilhouette."><img src="assets/img/lernheft-02-de-v1.webp" width="900" height="1273" alt="Deckblatt von Heft 2: Ein Junge mit Kappe fährt auf dem Skateboard eine Kurve hinunter, an der die Zahlen 4, 2 und 1 und ein Fragezeichen stehen."><img src="assets/img/lernheft-03-de-v1.webp" width="900" height="1273" alt="Deckblatt der deutschen Ausgabe von Heft 3: Master Ohm, eine Figur aus Kupferdraht, und ein kleines grünes Wesen in einer leuchtenden LED"><img src="assets/img/lernheft-04-de-v1.webp" width="900" height="1273" alt="Deckblatt der deutschen Ausgabe von Heft 4: Ein Mädchen mit Kopfhörern sitzt auf einer Mauer und lädt ihr Handy, dahinter Strommasten und Windräder"></div><ul><li><b>Heft 1</b><a href="#heft-1">Leipzig, Leibniz und die Milliarden Transistoren</a></li><li><b>Heft 2</b><a href="#heft-2">Die Maschine, die aus Fehlern lernt</a></li><li><b>Heft 3</b><a href="#heft-3">Strom: Wie er fließt und wer ihn bremst</a></li><li><b>Heft 4</b><a href="#heft-4">Strom: Woher er kommt und warum er nie Pause macht</a></li></ul></div>
+        <div class="buttons"><a class="btn btn-voll" href="#heft-1">Zu Heft 1 bis 4</a><a class="btn btn-linie" href="#bestellen">Hefte bestellen</a></div></div>
+    </div>
         <div class="warum">
           <h2>Warum diese Hefte entstehen</h2>
           <p>In der Schule habe ich häufig Dinge übersprungen und konnte sie mir später nicht erklären. Manche Lehrer haben mich erreicht, ihnen bin ich bis heute dankbar. Anderen konnte ich nicht folgen. Aus dieser Motivation sind diese Hefte entstanden, und es entstehen weitere: Sie sollen Schülerinnen und Schüler fesseln und sie Schritt für Schritt nachvollziehen lassen, wie die Dinge zusammenhängen.</p>
           <p><span class="signatur-name">Thomas Marcus Köhler</span> <a href="#motivation">Ganze Geschichte lesen</a></p>
         </div>
-        <div class="buttons">
-          <a class="btn btn-voll" href="#zorgs-band-1">Klasse 3 und 4: Die Zorgs</a>
-          <a class="btn btn-voll" href="#heft-1">Ab Klasse 9: Heft 1 bis 4</a>
-          <a class="btn btn-linie" href="#bestellen">Hefte bestellen</a>
-        </div>
-      </div>
-      <div class="heft-cover zwei"><img src="assets/img/lernheft-01-de-v6.webp" width="900" height="1273" alt="Deckblatt von Heft 1 mit einer Zeichnung von Gottfried Wilhelm Leibniz mit weißer Lockenperücke und orangen Kopfhörern vor einer Stadtsilhouette."><img src="assets/img/lernheft-02-de-v1.webp" width="900" height="1273" alt="Deckblatt von Heft 2: Ein Junge mit Kappe fährt auf dem Skateboard eine Kurve hinunter, an der die Zahlen 4, 2 und 1 und ein Fragezeichen stehen."><img src="assets/img/lernheft-03-de-v1.webp" width="900" height="1273" alt="Deckblatt der deutschen Ausgabe von Heft 3: Master Ohm, eine Figur aus Kupferdraht, und ein kleines grünes Wesen in einer leuchtenden LED"><img src="assets/img/lernheft-04-de-v1.webp" width="900" height="1273" alt="Deckblatt der deutschen Ausgabe von Heft 4: Ein Mädchen mit Kopfhörern sitzt auf einer Mauer und lädt ihr Handy, dahinter Strommasten und Windräder"></div>
-    </div>
   </div>
 </section>
 
@@ -189,8 +195,9 @@
         <h3 class="titel">Warum landet Bytes Post bei Ping?</h3>
         <p class="marke">Erscheint in Kürze · 7,90 €</p>
         <p>Byte wartet auf Omas Keksrezept, doch der Brief landet bei Ping. Adas Sortiermaschine hat auf das falsche Merkmal geachtet. Band 1 der neuen Reihe zeigt Kindern, wie eine Maschine lernt und warum sie danebenliegt.</p>
-        <p class="sprachen"><b>Sprache:</b> Deutsch</p>
+        <p class="sprachen"><b>Sprachen:</b> Deutsch, Englisch und Ukrainisch</p>
         <div class="buttons"><a class="btn btn-voll" href="assets/downloads/Zorgs_Band_1_Leseprobe_DE.pdf">Leseprobe (PDF, 6 Seiten)</a></div>
+        <p class="proben">Leseprobe auch auf <a href="assets/downloads/Zorgs_Band_1_Leseprobe_EN.pdf">Englisch</a> und <a href="assets/downloads/Zorgs_Band_1_Leseprobe_UA.pdf">Ukrainisch</a>.</p>
       </div>
     </div>
     <dl class="steps punkte">
